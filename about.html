@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="卷间武韵：依托古籍典籍、数字人视频与导引动作交互，追寻属于中国人的身体文化记忆。">
+  <meta name="theme-color" content="#2C4A40">
+  <title>项目说明与资料来源 · 卷间武韵</title>
+
+  <!-- Tailwind CSS：单文件开发版通过 CDN 加载，需要网络。
+       页面核心布局另有下方 CSS 兜底，CDN 不可用时仍可阅读。
+       正式上线时可把编译后的 Tailwind CSS 内联到本文件。 -->
+
+  <!-- 字体：思源宋体 / 思源黑体对应的 Noto CJK 字体系列。
+       无网络时使用已安装的思源字体，再回退到系统宋体、黑体。
+       若需要完全离线，可用 @font-face 指向 assets/fonts/ 中的本地字体。 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#2C4A40;--bamboo:#E2EDE9;--rust:#A85A38;--text:#222222;--muted:#555555;--paper:#F7F8F7;--line:rgba(44,74,64,.16)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--text);font-family:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}button{font:inherit}svg{display:block}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--rust);outline-offset:6px}.serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif}.shell{width:min(1320px,calc(100% - 96px));margin-inline:auto}.skip-link{position:fixed;left:20px;top:-70px;z-index:100;background:white;padding:10px 20px}.skip-link:focus{top:12px}
+    /* 固定导航：桌面横向，小屏幕切换为可展开菜单。 */
+    .site-header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid var(--line);background:rgba(247,248,247,.96);backdrop-filter:blur(12px)}.header-inner{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:42px;height:46px;border:1px solid var(--ink);color:var(--ink);display:grid;place-items:center;font-size:25px;border-radius:3px}.brand-title{font-size:20px;letter-spacing:.14em;color:var(--ink);font-weight:600}.brand-subtitle{font-size:12px;color:var(--muted);letter-spacing:.1em}.desktop-nav{display:flex;gap:32px;align-items:center;white-space:nowrap;font-size:15px;color:var(--ink)}.desktop-nav a{position:relative;padding:12px 0}.desktop-nav a::after{content:"";height:1px;background:var(--rust);position:absolute;bottom:4px;left:0;right:100%;transition:right .2s}.desktop-nav a:hover::after{right:0}.menu-button{display:none;border:1px solid var(--line);background:transparent;padding:6px 12px;border-radius:6px;color:var(--ink)}.mobile-nav{padding:10px 24px 18px;border-top:1px solid var(--line)}.mobile-nav a{display:block;padding:10px;color:var(--ink)}[hidden]{display:none!important}
+    /* 首屏背景：内联静态山形，独立于图片资源；没有粒子、闪光或自动动画。 */
+    main{padding-top:92px}.hero{position:relative;isolation:isolate;min-height:610px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#eef2ef 0%,#F7F8F7 100%)}.landscape{position:absolute;inset:auto 0 0;width:100%;height:82%;z-index:-2;pointer-events:none}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(247,248,247,.32),rgba(247,248,247,.08),rgba(247,248,247,.32));pointer-events:none}.hero-content{text-align:center;position:relative;padding:78px 0 90px}.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--rust);font-size:13px;letter-spacing:.25em}.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:var(--rust);opacity:.55}.hero h1{margin:26px 0 0;color:var(--ink);font-weight:500;line-height:1.4}.hero-title{display:block;font-size:clamp(48px,6vw,82px);letter-spacing:.19em;padding-left:.19em}.hero-subtitle{display:block;font-size:clamp(20px,2.1vw,29px);letter-spacing:.12em;margin-top:17px}.hero-slogan{font-size:16px;color:var(--muted);letter-spacing:.28em;margin:25px 0 0}.hero-divider{width:1px;height:34px;background:var(--rust);opacity:.55;margin:26px auto} .hero-description{max-width:620px;margin:0 auto;color:var(--text);font-size:15px;line-height:2.1}.hero-note{position:absolute;bottom:28px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px;font-size:12px;letter-spacing:.13em;color:var(--ink)}.hero-note i{height:3px;width:3px;border-radius:50%;background:var(--rust)}
+    /* 典籍图片替换位置 A：此浅淡边景仅作氛围衬托；删去 img 不影响布局。
+       如需换图，请修改下方 HTML 中 src，使用 assets/image/ 相对路径。 */
+    .archive-image{position:absolute;width:340px;height:230px;object-fit:contain;right:-65px;bottom:65px;opacity:.08;mix-blend-mode:multiply;transform:rotate(-8deg);pointer-events:none;z-index:-1}
+    /* 四个入口：桌面四列 / 平板两列 / 手机一列。 */
+    .portals{padding:62px 0 76px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.section-heading h2{font-size:27px;font-weight:500;letter-spacing:.12em;color:var(--ink);margin:0}.section-heading p{margin:0;color:var(--muted);font-size:14px}.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.portal-card{position:relative;display:flex;flex-direction:column;min-height:330px;padding:29px 27px 24px;background:var(--bamboo);border:1px solid rgba(44,74,64,.22);box-shadow:0 4px 16px rgba(44,74,64,.07);border-radius:12px;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.portal-card:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(44,74,64,.13);border-color:rgba(44,74,64,.38)}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.card-icon{width:44px;height:44px;color:var(--ink);stroke-width:1.35}.card-tag{color:var(--muted);font-size:12px;letter-spacing:.16em;border-bottom:1px solid var(--line);padding-bottom:3px}.portal-card h3{color:var(--ink);font-size:25px;letter-spacing:.13em;font-weight:600;margin:0 0 6px}.card-subtitle{font-size:14px;color:var(--ink);font-weight:500;margin:0 0 13px;line-height:1.8;min-height:25px} .card-description{font-size:14px;color:var(--text);line-height:1.95;margin:0 0 24px}.card-bottom{display:flex;align-items:center;gap:8px;margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--rust);font-size:13px;letter-spacing:.08em}.card-bottom::before{content:"";display:block;width:17px;height:1px;background:var(--rust)}
+    /* 页脚与可访问的占位提示。后续链接完成时删除 data-placeholder 即可。 */
+    .site-footer{border-top:1px solid var(--line);padding:28px 0 30px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}.footer-brand{font-size:19px;color:var(--ink);letter-spacing:.16em;white-space:nowrap}.footer-copy{font-size:12px;color:var(--muted);max-width:760px;text-align:right;margin:0;line-height:2}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);z-index:80;background:var(--ink);color:white;border-radius:8px;padding:12px 22px;font-size:14px;box-shadow:0 8px 28px #0002;width:max-content;max-width:calc(100% - 32px);text-align:center}
+    /* 色彩与字重强化：不改变字号、间距、栅格或页面结构。 */
+    .desktop-nav,.mobile-nav{font-weight:600}
+    .desktop-nav a:hover,.desktop-nav a:focus-visible,.mobile-nav a:hover,.mobile-nav a:focus-visible{color:var(--rust)}
+    .hero-title{font-weight:700}
+    .hero-subtitle,.section-heading h2{font-weight:600}
+    .portal-card:hover .card-icon,.portal-card:focus-visible .card-icon{color:var(--rust)}
+    /* 远山仅增强淡墨层次，仍保持静态；分隔圆点沿用赭石红。 */
+    .landscape path:nth-child(1){opacity:.04}
+    .landscape path:nth-child(2){opacity:.055}
+    .landscape path:nth-child(3){opacity:.065}
+    .landscape path:nth-child(4){opacity:.16}
+    /* 宣纸质感：内嵌静态纹理，透明度仅 2.5%，无需下载图片。
+       纹理置于文字下层，不接收点击，不播放动画。 */
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%232C4A40' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+    @media(min-width:1280px){.header-inner{gap:38px}.brand-title{font-size:21px}}
+    @media(max-width:1100px){.shell{width:calc(100% - 48px)}.desktop-nav{gap:20px}.brand-title{font-size:16px;letter-spacing:.04em}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-card{min-height:300px}}
+    @media(max-width:760px){.header-inner{min-height:80px}.brand-title{font-size:17px}.brand-long{display:none}.brand-subtitle{font-size:11px;letter-spacing:.03em}.brand-mark{width:35px;height:40px;font-size:23px}.desktop-nav{display:none}.menu-button{display:block}main{padding-top:80px}.hero{min-height:560px}.hero-content{padding:62px 0 90px}.hero-subtitle{font-size:20px;max-width:300px;margin:18px auto 0;line-height:1.9}.hero-description{font-size:14px;max-width:440px}.hero-slogan{font-size:14px;letter-spacing:.13em}.archive-image{right:-170px;opacity:.055}.section-heading{align-items:start;flex-direction:column;gap:8px}.portals{padding:40px 0 48px}.footer-inner{align-items:start;flex-direction:column;gap:10px}.footer-copy{text-align:left}.eyebrow{font-size:12px}}
+    @media(max-width:520px){.shell{width:calc(100% - 36px)}.cards-grid{grid-template-columns:1fr;gap:16px}.portal-card{min-height:285px;padding:26px}.hero-title{font-size:48px}.card-top{margin-bottom:18px}.section-heading h2{font-size:24px}.hero-note{gap:12px;font-size:11px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.portal-card:hover{transform:none}}
+  </style>
+<link rel="stylesheet" href="css/enhance.css">
+</head><body><a class="skip-link" href="#main-content">跳转到主要内容</a><header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="brand" aria-label="卷间武韵：首页">
+        <span class="brand-mark serif" aria-hidden="true">武</span>
+        <div><div class="brand-title serif">卷间武韵<span class="brand-long">：追寻属于中国人的身体文化记忆</span></div><div class="brand-subtitle">一场跨越书卷的身体修行</div></div>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="history.html">武脉溯源</a>
+        <a href="theatre.html">武影观演</a>
+        <a href="practice.html">武身习练</a>
+        <a href="reflection.html">武礼存思</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div><button type="button" class="menu-button" id="menu-toggle" aria-controls="mobile-nav" aria-expanded="false">菜单</button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="history.html">武脉溯源</a><a href="theatre.html">武影观演</a><a href="practice.html">武身习练</a><a href="reflection.html">武礼存思</a>
+    </nav>
+  </header><main class="shell about-main" id="main-content"><div class="eyebrow">项目方法 · 材料档案</div><h1 class="serif">项目说明与资料来源</h1><p class="about-lead">古籍如何记录身体？数字技术又能呈现什么、遗漏什么？卷间武韵从图像、文字与演示之间的差异出发，让观看成为一次有依据的思考。</p><nav class="chapter-nav" aria-label="本页章节"><a href="#method">研究方法</a><a href="#case">材料分析案例</a><a href="#sources">素材档案</a><a href="#making">开发与说明</a></nav>
+<section class="about-section" id="method"><h2 class="serif">从材料出发，不把相似当作传承</h2><p>本项目选择汉至近现代的十份图像与文字材料，按照养生导引、技击器械、表演与传播三个主题组织。时间线用于定位材料，主题标签用于比较用途；两者都不预设已经得到证明的师承关系。</p><div class="journey-grid"><article><h3>整理</h3><p>把作品名称、时代、来源、文件与解释关联起来，区分原文、图录说明和项目导读。</p></article><article><h3>比较</h3><p>先选定人物、部位和视频时刻，再观察姿态。说明视角、媒介与动作阶段的差异。</p></article><article><h3>反思</h3><p>通过选择题与开放手札，让用户区分可见事实、解释和仍需补充的证据。</p></article></div></section>
+<section class="about-section" id="case"><h2 class="serif">一个案例：虎戏图与现代演示</h2><div class="case-grid"><figure><img src="assets/image/img_qing_wanshouxianshu_tiger.png" alt="万寿仙书虎戏图" loading="lazy"><figcaption>《万寿仙书》虎戏图，识典古籍影印页；底本与叶码尚未确认。</figcaption></figure><div><h3>材料是什么？</h3><p>项目保存了虎戏图像及配套文字页。两页应共同阅读：图像提供位置关系，文字提供当时描述身体的词汇。</p><h3>我们如何观察？</h3><p>先描述肩、肘、手与躯干的位置，不因“虎”字就补想抓握强度。再暂停现代共享演示，检查是否为相近视角和相近动作阶段。</p><h3>能提出什么解释？</h3><p>这份材料提示图像、动物意象与口诀共同参与了身体知识的组织。现代视频增加了连续时间，却仍不能替代对版本与传授关系的核对。</p><h3>证据到哪里为止？</h3><p>共享演示尚未逐禽匹配，不能称为这幅图的准确复原。静态图也不能独立证明动作顺序、呼吸和用力。姿态相似是研究线索，不是直接传承的结论。</p><a class="about-link" href="history.html?record=wanshou&amp;journey=1">开始这个案例</a></div></div></section>
+<section class="about-section" id="sources"><h2 class="serif">素材档案</h2><p>以下登记以本项目已有文件、下载截图与来源说明为据。未取得的版本、叶码和发布者信息明确保留为未确认，不用推测补齐。</p><h3>历史图像与文本</h3><details class="source-entry"><summary>马王堆《导引图》</summary><p>西汉 · 湖南博物院（据已有素材记录；具体下载页与图像性质待核）</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.hnmuseum.com/" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_han_daoyintu_full.jpg</code></p></details><details class="source-entry"><summary>东吴棍术技击图漆盘</summary><p>三国 · 东吴（222—280） · 中国体育博物馆在线展厅；1984年安徽马鞍山出土</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.olympic.cn/museum/online/ancient/04ws.html" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_dongwu_lacquer_gunshu01.jpg</code></p></details><details class="source-entry"><summary>棍术泥俑</summary><p>唐（618—907） · 中国体育博物馆在线展厅；新疆吐鲁番阿斯塔纳出土</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.olympic.cn/museum/online/ancient/04ws.html" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_tang_figurine_gunshu01.jpg</code></p></details><details class="source-entry"><summary>《宪宗元宵行乐图》局部</summary><p>明 · 中国体育博物馆在线展厅；页面标注“中国历史博物馆藏品”</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.olympic.cn/museum/online/ancient/04ws.html" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_ming_yuanxiao_wushu_detail01.jpg</code></p></details><details class="source-entry"><summary>崇善寺枪术技击图壁画</summary><p>明 · 中国体育博物馆在线展厅；山西太原崇善寺壁画</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.olympic.cn/museum/online/ancient/04ws.html" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_ming_chongshansi_qiangshu01.jpg</code></p></details><details class="source-entry"><summary>《万寿仙书》五禽戏</summary><p>清 · 曹无极编纂 · 识典古籍《万寿仙书》影印页（据此前下载截图）；卷叶与底本待补</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.shidianguji.com/book/NA08651/chapter/1l0f7awjq3h97" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_qing_wanshouxianshu_tiger.png<br>assets/image/img_qing_wanshouxianshu_tiger_text.png<br>assets/image/img_qing_wanshouxianshu_deer.png<br>assets/image/img_qing_wanshouxianshu_deer_text.png<br>assets/image/img_qing_wanshouxianshu_bear.png<br>assets/image/img_qing_wanshouxianshu_bear_text.png<br>assets/image/img_qing_wanshouxianshu_ape.png<br>assets/image/img_qing_wanshouxianshu_ape_text.png<br>assets/image/img_qing_wanshouxianshu_bird.png<br>assets/image/img_qing_wanshouxianshu_bird_text.png</code></p></details><details class="source-entry"><summary>《万寿仙书》八段锦坐功</summary><p>清 · 识典古籍《万寿仙书》卷一影印页（据此前下载截图）</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.shidianguji.com/book/NA08651/chapter/1l0f7awjq3h97" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_qing_wanshouxianshu_baduanjin01.png<br>assets/image/img_qing_wanshouxianshu_baduanjin02.png<br>assets/image/img_qing_wanshouxianshu_baduanjin03.png</code></p></details><details class="source-entry"><summary>拳术纹青花瓷壶</summary><p>清 · 中国体育博物馆藏；图片据该馆在线展厅</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.olympic.cn/museum/online/ancient/04ws.html" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_qing_porcelain_quanshu01.jpg</code></p></details><details class="source-entry"><summary>《冰嬉图》</summary><p>清 · 故宫博物院（据已有素材说明）；本地图对应画卷版本待核</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://www.dpm.org.cn/journal_detail/258449.html" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_qing_bingxi_full01.jpg</code></p></details><details class="source-entry"><summary>《简化太极拳挂图》</summary><p>现代 · 此印本为1974年 · Chinese Posters（chineseposters.net），条目 e17-247；1974年4月第18次印刷</p><p>图像作为文献线索展示；本页不将素材文件名作为版本或年代的证明。</p><a href="https://chineseposters.net/posters/e17-247" target="_blank" rel="noopener">原来源／参考入口</a><p><code>assets/image/img_modern_1974_taiji24_chart01.jpg</code></p></details><h3>现代导引视频</h3><p>八段锦八式、五禽戏共享演示、马王堆导引术演示由项目作者提供。现有记录未包含可逐一核验的原发布页、版本及许可信息，因此不将它们称为古代动作的准确复原或专业标准示范。</p><p>视频观察帧从对应本地视频抽取，仅用于定位画面；截帧不能证明动作规范性。文件与来源状态详见项目 readme.md。</p><h3>AI 数字展演</h3><p>八段视频由项目作者使用 AI 生成，内容为长拳、南拳、太极拳、太极扇、剑术、棍术、枪术和刀术。封面取自各段实际画面。生成工具、版本、提示词与生成日期尚未提供，不虚构制作参数。</p><p>数字人呈现的是视觉表达，可能出现肢体或器械形变；观察题仅针对画面可见特征，不将生成影像用于证明历史传承或认证技术标准。</p><h3>参考文献 · 本地 PDF</h3><ul><li><a href="assets/docs/unesco_ich_convention_2003_zh.pdf" target="_blank" rel="noopener">《保护非物质文化遗产公约》中文版</a></li><li><a href="assets/docs/national_ich_list_2006.pdf" target="_blank" rel="noopener">第一批国家级非物质文化遗产名录通知</a></li><li><a href="assets/docs/luo_anxian_laozi_ziran_web.pdf" target="_blank" rel="noopener">罗安宪《论老子哲学中的“自然”》网页存档</a></li><li><a href="assets/docs/csb_zhigeweiwu_web.pdf" target="_blank" rel="noopener">《止戈为武》网页存档</a></li><li><a href="assets/docs/qunshu_zhiyao_lunyu_weilinggong_web.pdf" target="_blank" rel="noopener">《群书治要》所引《论语·卫灵公》网页存档</a></li></ul></section>
+<section class="about-section" id="making"><h2 class="serif">开发过程与使用说明</h2><p>开发采用 HTML、CSS 与原生 JavaScript：整理素材和结构化条目，建立时间线及观察任务，再加入姿态对照、文化思辨与本地手札。代码与界面在 AI 辅助下迭代；图文导读属于项目解释，不能替代原典核验。</p><p>中文、英语和日语共用同一套素材与交互。译文由本项目借助 AI 辅助编写，用于阅读理解，未经专业译审；古籍原文保留中文，外语解释不是历史原文。PDF 保留原语言，用户手札不会被自动翻译。</p><p>答题和手札保存在当前浏览器、当前网站地址下。切换语言不会清空记录；跨设备或从本地改用公开网址不会自动迁移，可先导出 TXT 备份。</p><p>摄像头只在八段锦页面主动开启后使用，画面在浏览器内处理，不上传、不保存。模型首次使用需要网络；权限或加载失败时，仍可读图、看视频与答题。</p><p>古籍图像、视频与数字人用于课程文化体验，不作专业教学依据。练习量力而行，身体不适立即停止。素材的来源登记不等于取得了再发布许可。</p></section></main><p class="translation-note" id="translation-note" hidden></p><footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand serif">卷间武韵</span><p class="footer-copy">本项目为数字人文课程作业，太极拳等武术项目已列入国家级非物质文化遗产名录；<br>视频、图像仅供文化体验学习，不作为专业教学依据。</p><nav class="footer-links" aria-label="项目资料"><a href="about.html">项目说明与资料来源</a><a href="about.html#case">阅读一个材料分析案例</a></nav></div></footer>  <div class="toast" id="placeholder-notice" role="status" aria-live="polite" hidden></div>
+  <script>
+    // 原生 JavaScript：移动端菜单与首页占位入口提示，无框架、无数据上传。
+    const menuButton = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const notice = document.getElementById('placeholder-notice');
+    let noticeTimer;
+    function closeMenu() {
+      mobileNav.hidden = true;
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '菜单';
+    }
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? '收起' : '菜单';
+      mobileNav.hidden = !open;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobileNav.hidden) { closeMenu(); menuButton.focus(); }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+    // 后续接入子页面：替换 href="#"，并删除对应的 data-placeholder 属性即可。
+    document.querySelectorAll('[data-placeholder]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const fromMobile = mobileNav.contains(link);
+        closeMenu();
+        if (fromMobile) menuButton.focus();
+        clearTimeout(noticeTimer);
+        notice.textContent = `「${link.dataset.placeholder}」即将开放，敬请期待。`;
+        notice.hidden = false;
+        noticeTimer = setTimeout(() => { notice.hidden = true; }, 2800);
+      });
+    });
+  </script>
+<script src="js/enhance.js"></script>
+<script src="js/locales.js"></script>
+<script src="js/i18n.js"></script>
+</body>
+</html>
