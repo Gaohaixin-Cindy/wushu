@@ -52,7 +52,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.portal-card:hover{transform:none}}
   </style>
 <link rel="stylesheet" href="css/enhance.css">
-</head>
+<link rel="stylesheet" href="css/guide.css"></head>
 <body class="antialiased">
   <a class="skip-link" href="#main-content">跳转到主要内容</a>
   <!-- 顶部固定导航。所有子页面入口均为 href="#"，后续替换为实际文件名。 -->
@@ -64,65 +64,21 @@
       </a>
       <nav class="desktop-nav" aria-label="主导航">
         <a href="history.html">武脉溯源</a>
-        <a href="theatre.html">武影观演</a>
+        <a href="theatre.html">习武观影</a>
         <a href="practice.html">武身习练</a>
         <a href="reflection.html">武礼存思</a>
       </nav>
       <div class="lang-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div><button type="button" class="menu-button" id="menu-toggle" aria-controls="mobile-nav" aria-expanded="false">菜单</button>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-      <a href="history.html">武脉溯源</a><a href="theatre.html">武影观演</a><a href="practice.html">武身习练</a><a href="reflection.html">武礼存思</a>
+      <a href="history.html">武脉溯源</a><a href="theatre.html">习武观影</a><a href="practice.html">武身习练</a><a href="reflection.html">武礼存思</a>
     </nav>
   </header>
 
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-heading">
-      <!-- 静态矢量山形：可删除整个 SVG，换成自己的淡色背景图片。 -->
-      <svg class="landscape" viewBox="0 0 1600 560" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 310 Q100 240 170 280 T330 230 Q410 160 480 220 T650 235 Q760 150 850 220 T1050 230 Q1150 125 1260 220 T1430 175 L1600 270 V560 H0Z" fill="#2C4A40" opacity=".025"/>
-        <path d="M0 395 Q100 300 215 355 T410 300 Q520 250 640 340 T880 295 Q1000 220 1130 310 T1390 280 L1600 350 V560 H0Z" fill="#2C4A40" opacity=".035"/>
-        <path d="M0 470 Q150 385 270 430 T570 400 Q720 340 900 430 T1230 390 Q1410 340 1600 430 V560 H0Z" fill="#2C4A40" opacity=".035"/>
-        <path d="M0 468 Q160 412 320 445 T650 430 M1040 438 Q1300 387 1600 431" fill="none" stroke="#2C4A40" stroke-width="1" opacity=".12"/>
-      </svg>
-      <!-- 图片替换位置 A：本地《导引图》。可换成任何典籍图片；此图纯装饰，正文史料以后放子页面。 -->
-      <img class="archive-image" src="assets/image/img_han_daoyintu_full.jpg" alt="" aria-hidden="true" loading="lazy" onerror="this.hidden=true">
-      <div class="shell hero-content">
-        <div class="eyebrow">武术非遗 · 数字人文</div>
-        <h1 id="hero-heading" class="serif"><span class="hero-title">卷间武韵</span><span class="hero-subtitle">追寻属于中国人的身体文化记忆</span></h1>
-        <p class="hero-slogan">一场跨越书卷的身体修行</p>
-        <div class="hero-divider" aria-hidden="true"></div>
-        <p class="hero-description">从古籍图像到数字展演，从一招一式到身体感知。<br class="hidden sm:block">依托典籍、数字人视频与导引动作交互，探索武术非遗的活态传承。</p>
-      </div>
-      <div class="hero-note" aria-hidden="true"><span>读典籍</span><i></i><span>观武韵</span><i></i><span>习身法</span><i></i><span>存所思</span></div>
-    </section>
-
-    <section class="shell"><div class="research-banner"><h2 class="serif">古籍如何记录身体？<br>数字技术又能呈现什么、遗漏什么？</h2><p>从一幅古图、一段影像，到你自己的观察与判断。我们把材料、解释和证据边界放在一起，探索身体文化如何被记录、理解与传承。</p></div><div class="journey-home"><h2 class="serif">第一次来？跟着一份材料走</h2><p>以《万寿仙书》虎戏图为起点，完成一次读图、比较与思考。</p><div class="journey-grid"><a href="history.html?record=wanshou&amp;journey=1"><strong>读图 · 找到线索</strong><span>看虎戏图与配套文字，辨认材料能够说明什么。</span></a><a href="practice.html?group=wuqin&amp;action=tiger&amp;journey=1#knowledge-region"><strong>观演 · 作出判断</strong><span>结合讲解回答问题，区分姿态相似与直接传承。</span></a><a href="reflection.html?journey=1#closing"><strong>存思 · 留下理解</strong><span>写下你的结语，保存成一张个人文字卡。</span></a></div></div></section><section class="portals shell" aria-labelledby="portals-heading">
-      <div class="section-heading"><h2 class="serif" id="portals-heading">由此入卷</h2><p>循着你的兴趣，开启一段身体文化之旅。</p></div>
-      <div class="cards-grid">
-        <!-- 入口一。图片替换位置 B：可用 <img src="assets/image/你的典籍图片.jpg" alt="具体史料名称"> 替换图标 SVG。
-             如增加封面图，建议 style="width:100%;height:140px;object-fit:contain"，避免裁切古籍文字。 -->
-        <a href="history.html" class="portal-card group" aria-labelledby="history-title"><img class="portal-cover" src="assets/image/img_han_daoyintu_full.jpg" alt="导引图局部装饰" loading="lazy">
-          <div class="card-top"><svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 10h14c3 0 4 2 4 4v26c0-3-2-5-5-5H7V10Zm34 0H29c-3 0-4 2-4 4v26c0-3 2-5 5-5h11V10Z"/><path d="M12 17h7m-7 6h7m12-6h5m-5 6h5"/></svg><span class="card-tag">典籍 · 史迹</span></div>
-          <h3 class="serif" id="history-title">武脉溯源</h3><p class="card-subtitle">中国武术历史文化</p><p class="card-description">翻阅历代典籍图像，梳理武术文化的源流与演变</p><span class="card-bottom">翻阅武术史迹</span>
-        </a>
-        <!-- 入口二：将来可用数字人视频截图替换下面的 SVG，首页不自动播放视频。 -->
-        <a href="theatre.html" class="portal-card group" aria-labelledby="theatre-title"><img class="portal-cover person" src="assets/image/poster_ai_taijiquan.jpg" alt="AI太极拳视频静帧" loading="lazy">
-          <div class="card-top"><svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6" y="9" width="36" height="27" rx="2"/><path d="m20 16 11 7-11 7V16Zm-7 25h22M24 36v5"/></svg><span class="card-tag">光影 · 拳械</span></div>
-          <h3 class="serif" id="theatre-title">武影观演</h3><p class="card-subtitle">武术竞赛套路数字人展厅</p><p class="card-description">欣赏数字人演绎的传统竞赛拳械套路</p><span class="card-bottom">欣赏数字展演</span>
-        </a>
-        <!-- 入口三：将来可用八段锦、五禽戏或导引图局部替换 SVG。 -->
-        <a href="practice.html" class="portal-card group" aria-labelledby="practice-title"><img class="portal-cover person" src="assets/image/img_qing_wanshouxianshu_tiger.png" alt="虎戏图装饰封面" loading="lazy">
-          <div class="card-top"><svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="10" r="4"/><path d="M24 15v13m0-9-10 3-7-7m17 4 10 3 7-7M24 28l-9 12m9-12 9 12M8 43h32"/></svg><span class="card-tag">导引 · 身法</span></div>
-          <h3 class="serif" id="practice-title">武身习练</h3><p class="card-subtitle">经典养生导引学习</p><p class="card-description">八段锦、五禽戏、马王堆导引术，动作拆解 + 姿态互动练习</p><span class="card-bottom">认识导引动作</span>
-        </a>
-        <!-- 入口四：文化阅读、真实答题记录与个人手札。 -->
-        <a href="reflection.html" class="portal-card group" aria-labelledby="notes-title"><div class="portal-cover note-cover"><span>观之 · 思之</span><small>我的身体文化手札</small></div>
-          <div class="card-top"><svg class="card-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 27v14H9V8h19M15 15h9m-9 7h6m-6 12h11m-1-9L38 9l5 5-16 16-7 2 2-7Z"/><path d="m34 13 5 5"/></svg><span class="card-tag">记录 · 回望</span></div>
-          <h3 class="serif" id="notes-title">武礼存思</h3><p class="card-subtitle">武术文化与我的思考</p><p class="card-description">理解武术文化，回看答题记录，留下自己的思考</p><span class="card-bottom">留存习武所思</span>
-        </a>
-      </div>
-    </section>
-  </main>
+  <main id="main-content"><section class="shell guide home-guide">
+  <div class="folio vol0"><div class="folio-copy"><small>中国武术 · 数字人文导览</small><h1 class="serif">卷间武韵</h1><h2 class="serif">追寻属于中国人的身体文化记忆</h2><p>古画里的一个姿势，到了今天会怎样动起来？从汉代帛画走到数字展厅，看一段演武，试一次导引，把自己的发现留在手札里。</p><div class="g-actions"><a href="#volumes">四卷导览</a><a href="#route">初访路线</a></div></div>
+  <div class="paint"></div></div><p class="g-credit">封面为 AI 创作插画</p>
+  <div class="g-head" id="volumes"><h2 class="serif">选择一卷，开始探索</h2><p>四卷可独立体验。全站共 43 道研习题，答题后可读解析、收藏知识，回到手札复习。</p></div><div class="g-grid"><a class="vol1" href="history.html"><span class="paint"></span><article><small>卷一 · 史料</small><strong class="serif">武脉溯源</strong><p>沿时间线读古图，在古今对照台寻找姿态线索，再动手给文物排年代。</p></article></a><a class="vol2" href="theatre.html"><span class="paint"></span><article><small>卷二 · 展演</small><strong class="serif">习武观影</strong><p>看八段数字人展演，定格一个瞬间，再同屏慢放长拳与南拳。</p></article></a><a class="vol3" href="practice.html"><span class="paint"></span><article><small>卷三 · 导引</small><strong class="serif">武身习练</strong><p>读五禽古图，观看马王堆导引术，跟着八段锦视频体验摄像头姿态对照。</p></article></a><a class="vol4" href="reflection.html"><span class="paint"></span><article><small>卷四 · 手札</small><strong class="serif">武礼存思</strong><p>读经典、辨武德，查阅五份文献，回看答题记录，保存一张自己的结语卡。</p></article></a></div></section><section class="shell"><div class="research-banner"><h2 class="serif">古籍如何记录身体？<br>数字技术又能呈现什么、遗漏什么？</h2><p>从一幅古图、一段影像，到你自己的观察与判断。我们把材料、解释和证据边界放在一起，探索身体文化如何被记录、理解与传承。</p></div><div class="journey-home" id="route"><h2 class="serif">第一次来？跟着一份材料走</h2><p>以《万寿仙书》虎戏图为起点，完成一次读图、比较与思考。</p><div class="journey-grid"><a href="history.html?record=wanshou&amp;journey=1"><strong>读图 · 找到线索</strong><span>看虎戏图与配套文字，辨认材料能够说明什么。</span></a><a href="practice.html?group=wuqin&amp;action=tiger&amp;journey=1#knowledge-region"><strong>观演 · 作出判断</strong><span>结合讲解回答问题，区分姿态相似与直接传承。</span></a><a href="reflection.html?journey=1#closing"><strong>存思 · 留下理解</strong><span>写下你的结语，保存成一张个人文字卡。</span></a></div></div></section></main>
   <p class="translation-note" id="translation-note" hidden></p><footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand serif">卷间武韵</span><p class="footer-copy">本项目为数字人文课程作业，太极拳等武术项目已列入国家级非物质文化遗产名录；<br>视频、图像仅供文化体验学习，不作为专业教学依据。</p><nav class="footer-links" aria-label="项目资料"><a href="about.html">项目说明与资料来源</a><a href="about.html#case">阅读一个材料分析案例</a></nav></div></footer>
   <div class="toast" id="placeholder-notice" role="status" aria-live="polite" hidden></div>
   <script>
@@ -162,6 +118,6 @@
   </script>
 <script src="js/enhance.js"></script>
 <script src="js/locales.js"></script>
-<script src="js/i18n.js"></script>
+<script>Object.assign(window.WUSHU_LOCALES,{"卷间武韵": ["Wushu in the Pages", "巻間武韻"], "追寻属于中国人的身体文化记忆": ["Exploring Chinese embodied cultural memory", "中国の身体文化の記憶をたどる"], "中国武术 · 数字人文导览": ["Chinese martial arts · Visitor guide", "中国武術・デジタル展示ガイド"], "古画里的一个姿势，到了今天会怎样动起来？从汉代帛画走到数字展厅，看一段演武，试一次导引，把自己的发现留在手札里。": ["How might a pose on ancient silk move today? Follow it from the Han dynasty to a digital gallery. Watch, try daoyin and keep a journal of your discoveries.", "古い絹絵の姿勢が今、どう動き出すのでしょう。漢代の絵からデジタル展示へ。演武を観て、導引を体験し、発見を手帳に残しましょう。"], "四卷导览": ["Explore the four chapters", "四巻のご案内"], "初访路线": ["First visit", "初めての方へ"], "选择一卷，开始探索": ["Choose where to begin", "気になる巻から始めよう"], "四卷可独立体验。全站共 43 道研习题，答题后可读解析、收藏知识，回到手札复习。": ["Explore in any order. Across 43 tasks, read explanations, bookmark findings and revisit your answers in the journal.", "どの巻からでも楽しめます。全43問の解説を読み、学びを保存し、手帳で復習できます。"], "封面为 AI 创作插画": ["AI-generated cover illustrations", "表紙はAIによる創作画"], "卷一 · 史料": ["I · Sources", "巻一・史料"], "武脉溯源": ["History & Sources", "武術の歴史と史料"], "沿时间线读古图，在古今对照台寻找姿态线索，再动手给文物排年代。": ["Read a timeline, compare poses across time and arrange artefacts by date.", "年表をたどり、古今の姿勢を比較し、文物を年代順に並べます。"], "卷二 · 展演": ["II · Performance", "巻二・演武"], "习武观影": ["Digital Performances", "デジタル演武"], "看八段数字人展演，定格一个瞬间，再同屏慢放长拳与南拳。": ["Watch eight AI films, freeze a moment and compare two styles in slow motion.", "AI演武全8本を観て、静止画や二画面のスロー再生で比べます。"], "卷三 · 导引": ["III · Daoyin", "巻三・導引"], "武身习练": ["Guided Practice", "養生導引を学ぶ"], "读五禽古图，观看马王堆导引术，跟着八段锦视频体验摄像头姿态对照。": ["Match animal drawings, watch daoyin and try a camera comparison for Baduanjin.", "五禽図を読み、導引映像を観て、カメラで八段錦の姿勢を比較。"], "卷四 · 手札": ["IV · Journal", "巻四・手帳"], "武礼存思": ["Culture & Reflections", "武術文化と思索"], "读经典、辨武德，查阅五份文献，回看答题记录，保存一张自己的结语卡。": ["Read five sources, reflect on ethics, review answers and save a personal card.", "五つの資料から武徳を考え、解答を振り返り、結びのカードを保存。"]})</script><script src="js/i18n.js"></script>
 </body>
 </html>
