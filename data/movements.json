@@ -1,0 +1,233 @@
+[
+  {
+    "id": "W01",
+    "title": "长拳",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_changquan.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W02",
+    "title": "刀术",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_daoshu.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W03",
+    "title": "棍术",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_gunshu.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W04",
+    "title": "剑术",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_jianshu.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W05",
+    "title": "南拳",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_nanquan.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W06",
+    "title": "枪术",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_qiangshu.mp4",
+    "fps": 30.0,
+    "totalFrames": 418,
+    "duration": 13.933,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W07",
+    "title": "太极拳",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_taijiquan.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "W08",
+    "title": "太极扇",
+    "group": "武术套路",
+    "video": "assets/video/vid_ai_taijishan.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": null,
+    "book": null
+  },
+  {
+    "id": "B01",
+    "title": "双手托天理三焦",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_01_tuotian.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "01_tuotian",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B02",
+    "title": "左右开弓似射雕",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_02_kaigong.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "02_kaigong",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B03",
+    "title": "调理脾胃须单举",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_03_danju.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "03_danju",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B04",
+    "title": "五劳七伤往后瞧",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_04_houqiao.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "04_houqiao",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B05",
+    "title": "摇头摆尾去心火",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_05_yaotoubaiwei.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "05_yaotoubaiwei",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B06",
+    "title": "两手攀足固肾腰",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_06_panzu.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "06_panzu",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B07",
+    "title": "攒拳怒目增气力",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_07_cuanquan.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "07_cuanquan",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "B08",
+    "title": "背后七颠百病消",
+    "group": "八段锦",
+    "video": "assets/video/vid_baduanjin_08_qidian.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "08_qidian",
+    "book": "assets/image/img_qing_wanshouxianshu_baduanjin01.png"
+  },
+  {
+    "id": "F01",
+    "title": "虎戏",
+    "group": "五禽戏",
+    "video": "assets/video/vid_wuqin_01_huxi.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "tiger",
+    "book": "assets/image/img_qing_wanshouxianshu_tiger.png"
+  },
+  {
+    "id": "F02",
+    "title": "鹿戏",
+    "group": "五禽戏",
+    "video": "assets/video/vid_wuqin_02_luxi.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "deer",
+    "book": "assets/image/img_qing_wanshouxianshu_deer.png"
+  },
+  {
+    "id": "F03",
+    "title": "熊戏",
+    "group": "五禽戏",
+    "video": "assets/video/vid_wuqin_03_xiongxi.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "bear",
+    "book": "assets/image/img_qing_wanshouxianshu_bear.png"
+  },
+  {
+    "id": "F04",
+    "title": "猿戏",
+    "group": "五禽戏",
+    "video": "assets/video/vid_wuqin_04_yuanxi.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "ape",
+    "book": "assets/image/img_qing_wanshouxianshu_ape.png"
+  },
+  {
+    "id": "F05",
+    "title": "鸟戏",
+    "group": "五禽戏",
+    "video": "assets/video/vid_wuqin_05_niaoxi.mp4",
+    "fps": 24.0,
+    "totalFrames": 361,
+    "duration": 15.042,
+    "action": "bird",
+    "book": "assets/image/img_qing_wanshouxianshu_bird.png"
+  }
+]

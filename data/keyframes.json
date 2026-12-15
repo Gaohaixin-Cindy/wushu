@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "W01",
+    "group": "武术套路",
+    "title": "长拳",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wushu/W01-01.webp",
+    "stage": "双膝弯曲",
+    "description": "一高一低，上身前倾，双膝弯曲",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ae",
+      "bc"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W01",
+    "group": "武术套路",
+    "title": "长拳",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/wushu/W01-02.webp",
+    "stage": "膝盖抬起",
+    "description": "单臂前伸，躯干侧向，膝盖抬起",
+    "part": "下肢",
+    "codes": [
+      "f",
+      "ab",
+      "bf"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W01",
+    "group": "武术套路",
+    "title": "长拳",
+    "number": 3,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/wushu/W01-03.webp",
+    "stage": "双手高举",
+    "description": "双手高举，背向镜头，双脚离地",
+    "part": "手臂",
+    "codes": [
+      "g",
+      "ac",
+      "bh"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W01",
+    "group": "武术套路",
+    "title": "长拳",
+    "number": 4,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/wushu/W01-04.webp",
+    "stage": "宽步低蹲",
+    "description": "单臂前伸，上身前倾，宽步低蹲",
+    "part": "下肢",
+    "codes": [
+      "f",
+      "ae",
+      "bd"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W01",
+    "group": "武术套路",
+    "title": "长拳",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/wushu/W01-05.webp",
+    "stage": "单臂前伸",
+    "description": "单臂前伸，身体斜转，膝盖抬起",
+    "part": "手臂",
+    "codes": [
+      "f",
+      "ad",
+      "bf"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W01",
+    "group": "武术套路",
+    "title": "长拳",
+    "number": 6,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/wushu/W01-06.webp",
+    "stage": "俯身近水平",
+    "description": "两臂垂落，俯身近水平，后腿抬起",
+    "part": "头与躯干",
+    "codes": [
+      "a",
+      "af",
+      "bg"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W02",
+    "group": "武术套路",
+    "title": "刀术",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wushu/W02-01.webp",
+    "stage": "前屈后伸",
+    "description": "一高一低，身体斜转，前屈后伸",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ad",
+      "be"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W02",
+    "group": "武术套路",
+    "title": "刀术",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/wushu/W02-02.webp",
+    "stage": "双手高举",
+    "description": "双手高举，身体斜转，前屈后伸",
+    "part": "手臂",
+    "codes": [
+      "g",
+      "ad",
+      "be"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W02",
+    "group": "武术套路",
+    "title": "刀术",
+    "number": 3,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/wushu/W02-03.webp",
+    "stage": "躯干侧向",
+    "description": "双臂斜展，躯干侧向，两脚交错",
+    "part": "头与躯干",
+    "codes": [
+      "h",
+      "ab",
+      "bj"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W02",
+    "group": "武术套路",
+    "title": "刀术",
+    "number": 4,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/wushu/W02-04.webp",
+    "stage": "深俯低头",
+    "description": "双臂前垂，深俯低头，前屈后伸",
+    "part": "头与躯干",
+    "codes": [
+      "n",
+      "ag",
+      "be"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W02",
+    "group": "武术套路",
+    "title": "刀术",
+    "number": 5,
+    "time": 12,
+    "srcFrame": 288,
+    "image": "assets/frames/wushu/W02-05.webp",
+    "stage": "一腿侧伸",
+    "description": "一高一低，身体斜转，一腿侧伸",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ad",
+      "bi"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W02",
+    "group": "武术套路",
+    "title": "刀术",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 312,
+    "image": "assets/frames/wushu/W02-06.webp",
+    "stage": "两腿横开贴地",
+    "description": "双臂斜展，上身前倾，两腿横开贴地",
+    "part": "下肢",
+    "codes": [
+      "h",
+      "ae",
+      "bk"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W03",
+    "group": "武术套路",
+    "title": "棍术",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wushu/W03-01.webp",
+    "stage": "一高一低",
+    "description": "一高一低，正面直立，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "m",
+      "aa",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W03",
+    "group": "武术套路",
+    "title": "棍术",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/wushu/W03-02.webp",
+    "stage": "双臂平展",
+    "description": "双臂平展，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "i",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W03",
+    "group": "武术套路",
+    "title": "棍术",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/wushu/W03-03.webp",
+    "stage": "宽步低蹲",
+    "description": "一高一低，背向镜头，宽步低蹲",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ac",
+      "bd"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W03",
+    "group": "武术套路",
+    "title": "棍术",
+    "number": 4,
+    "time": 10,
+    "srcFrame": 240,
+    "image": "assets/frames/wushu/W03-04.webp",
+    "stage": "前屈后伸",
+    "description": "双臂平展，身体斜转，前屈后伸",
+    "part": "下肢",
+    "codes": [
+      "i",
+      "ad",
+      "be"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W03",
+    "group": "武术套路",
+    "title": "棍术",
+    "number": 5,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/wushu/W03-05.webp",
+    "stage": "双脚离地",
+    "description": "双手高举，正面直立，双脚离地",
+    "part": "下肢",
+    "codes": [
+      "g",
+      "aa",
+      "bh"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W03",
+    "group": "武术套路",
+    "title": "棍术",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/wushu/W03-06.webp",
+    "stage": "背向镜头",
+    "description": "双手近腰，背向镜头，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "b",
+      "ac",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W04",
+    "group": "武术套路",
+    "title": "剑术",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wushu/W04-01.webp",
+    "stage": "腹前相合",
+    "description": "腹前相合，正面直立，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "c",
+      "aa",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W04",
+    "group": "武术套路",
+    "title": "剑术",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/wushu/W04-02.webp",
+    "stage": "双臂平展",
+    "description": "双臂平展，躯干侧向，一足在前",
+    "part": "手臂",
+    "codes": [
+      "i",
+      "ab",
+      "bs"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W04",
+    "group": "武术套路",
+    "title": "剑术",
+    "number": 3,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/wushu/W04-03.webp",
+    "stage": "一足在前",
+    "description": "双手近腰，身体斜转，一足在前",
+    "part": "下肢",
+    "codes": [
+      "b",
+      "ad",
+      "bs"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W04",
+    "group": "武术套路",
+    "title": "剑术",
+    "number": 4,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/wushu/W04-04.webp",
+    "stage": "膝盖抬起",
+    "description": "肘弯近胸，背向镜头，膝盖抬起",
+    "part": "下肢",
+    "codes": [
+      "k",
+      "ac",
+      "bf"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W04",
+    "group": "武术套路",
+    "title": "剑术",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/wushu/W04-05.webp",
+    "stage": "上身前倾",
+    "description": "双臂斜展，上身前倾，两脚交错",
+    "part": "头与躯干",
+    "codes": [
+      "h",
+      "ae",
+      "bj"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W04",
+    "group": "武术套路",
+    "title": "剑术",
+    "number": 6,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/wushu/W04-06.webp",
+    "stage": "前屈后伸",
+    "description": "单臂前伸，躯干侧向，前屈后伸",
+    "part": "下肢",
+    "codes": [
+      "f",
+      "ab",
+      "be"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W05",
+    "group": "武术套路",
+    "title": "南拳",
+    "number": 1,
+    "time": 1,
+    "srcFrame": 24,
+    "image": "assets/frames/wushu/W05-01.webp",
+    "stage": "胸前交叉",
+    "description": "胸前交叉，身体斜转，宽步低蹲",
+    "part": "手臂",
+    "codes": [
+      "j",
+      "ad",
+      "bd"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W05",
+    "group": "武术套路",
+    "title": "南拳",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/wushu/W05-02.webp",
+    "stage": "肘弯近胸",
+    "description": "肘弯近胸，正面直立，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "k",
+      "aa",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W05",
+    "group": "武术套路",
+    "title": "南拳",
+    "number": 3,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/wushu/W05-03.webp",
+    "stage": "双臂前伸",
+    "description": "双臂前伸，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "d",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W05",
+    "group": "武术套路",
+    "title": "南拳",
+    "number": 4,
+    "time": 8,
+    "srcFrame": 192,
+    "image": "assets/frames/wushu/W05-04.webp",
+    "stage": "双臂斜展",
+    "description": "双臂斜展，躯干侧向，前屈后伸",
+    "part": "手臂",
+    "codes": [
+      "h",
+      "ab",
+      "be"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W05",
+    "group": "武术套路",
+    "title": "南拳",
+    "number": 5,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/wushu/W05-05.webp",
+    "stage": "两脚交错",
+    "description": "双臂前伸，转面向画左，两脚交错",
+    "part": "下肢",
+    "codes": [
+      "d",
+      "al",
+      "bj"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W05",
+    "group": "武术套路",
+    "title": "南拳",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 312,
+    "image": "assets/frames/wushu/W05-06.webp",
+    "stage": "背向镜头",
+    "description": "单臂前伸，背向镜头，宽步低蹲",
+    "part": "头与躯干",
+    "codes": [
+      "f",
+      "ac",
+      "bd"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W06",
+    "group": "武术套路",
+    "title": "枪术",
+    "number": 1,
+    "time": 1,
+    "srcFrame": 30,
+    "image": "assets/frames/wushu/W06-01.webp",
+    "stage": "单臂前伸",
+    "description": "单臂前伸，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "f",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W06",
+    "group": "武术套路",
+    "title": "枪术",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 90,
+    "image": "assets/frames/wushu/W06-02.webp",
+    "stage": "上身前倾",
+    "description": "双臂前伸，上身前倾，步幅缩小",
+    "part": "头与躯干",
+    "codes": [
+      "d",
+      "ae",
+      "br"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W06",
+    "group": "武术套路",
+    "title": "枪术",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 180,
+    "image": "assets/frames/wushu/W06-03.webp",
+    "stage": "双脚离地",
+    "description": "双臂平展，背向镜头，双脚离地",
+    "part": "下肢",
+    "codes": [
+      "i",
+      "ac",
+      "bh"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W06",
+    "group": "武术套路",
+    "title": "枪术",
+    "number": 4,
+    "time": 8,
+    "srcFrame": 240,
+    "image": "assets/frames/wushu/W06-04.webp",
+    "stage": "双手高举",
+    "description": "双手高举，背向镜头，双脚离地",
+    "part": "手臂",
+    "codes": [
+      "g",
+      "ac",
+      "bh"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W06",
+    "group": "武术套路",
+    "title": "枪术",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 270,
+    "image": "assets/frames/wushu/W06-05.webp",
+    "stage": "单膝近地",
+    "description": "一高一低，上身前倾，单膝近地",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ae",
+      "bl"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W06",
+    "group": "武术套路",
+    "title": "枪术",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 390,
+    "image": "assets/frames/wushu/W06-06.webp",
+    "stage": "正面直立",
+    "description": "两臂垂落，正面直立，步幅缩小",
+    "part": "头与躯干",
+    "codes": [
+      "a",
+      "aa",
+      "br"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W07",
+    "group": "武术套路",
+    "title": "太极拳",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wushu/W07-01.webp",
+    "stage": "一高一低",
+    "description": "一高一低，身体斜转，前屈后伸",
+    "part": "手臂",
+    "codes": [
+      "m",
+      "ad",
+      "be"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W07",
+    "group": "武术套路",
+    "title": "太极拳",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/wushu/W07-02.webp",
+    "stage": "宽步低蹲",
+    "description": "肘弯近胸，身体斜转，宽步低蹲",
+    "part": "下肢",
+    "codes": [
+      "k",
+      "ad",
+      "bd"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W07",
+    "group": "武术套路",
+    "title": "太极拳",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/wushu/W07-03.webp",
+    "stage": "面部回正",
+    "description": "一高一低，面部回正，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "m",
+      "am",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W07",
+    "group": "武术套路",
+    "title": "太极拳",
+    "number": 4,
+    "time": 8,
+    "srcFrame": 192,
+    "image": "assets/frames/wushu/W07-04.webp",
+    "stage": "背向镜头",
+    "description": "一高一低，背向镜头，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "m",
+      "ac",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "W07",
+    "group": "武术套路",
+    "title": "太极拳",
+    "number": 5,
+    "time": 10,
+    "srcFrame": 240,
+    "image": "assets/frames/wushu/W07-05.webp",
+    "stage": "膝盖抬起",
+    "description": "双手近腰，背向镜头，膝盖抬起",
+    "part": "下肢",
+    "codes": [
+      "b",
+      "ac",
+      "bf"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W07",
+    "group": "武术套路",
+    "title": "太极拳",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 312,
+    "image": "assets/frames/wushu/W07-06.webp",
+    "stage": "前屈后伸",
+    "description": "一高一低，躯干侧向，前屈后伸",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ab",
+      "be"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W08",
+    "group": "武术套路",
+    "title": "太极扇",
+    "number": 1,
+    "time": 0.5,
+    "srcFrame": 12,
+    "image": "assets/frames/wushu/W08-01.webp",
+    "stage": "膝盖抬起",
+    "description": "肘弯近胸，躯干侧向，膝盖抬起",
+    "part": "下肢",
+    "codes": [
+      "k",
+      "ab",
+      "bf"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W08",
+    "group": "武术套路",
+    "title": "太极扇",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/wushu/W08-02.webp",
+    "stage": "两脚交错",
+    "description": "一高一低，转面向画右，两脚交错",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "ak",
+      "bj"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W08",
+    "group": "武术套路",
+    "title": "太极扇",
+    "number": 3,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/wushu/W08-03.webp",
+    "stage": "前屈后伸",
+    "description": "单臂前伸，躯干侧向，前屈后伸",
+    "part": "下肢",
+    "codes": [
+      "f",
+      "ab",
+      "be"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "W08",
+    "group": "武术套路",
+    "title": "太极扇",
+    "number": 4,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/wushu/W08-04.webp",
+    "stage": "双臂斜展",
+    "description": "双臂斜展，身体斜转，前屈后伸",
+    "part": "手臂",
+    "codes": [
+      "h",
+      "ad",
+      "be"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W08",
+    "group": "武术套路",
+    "title": "太极扇",
+    "number": 5,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/wushu/W08-05.webp",
+    "stage": "一高一低",
+    "description": "一高一低，正面直立，一足在前",
+    "part": "手臂",
+    "codes": [
+      "m",
+      "aa",
+      "bs"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "W08",
+    "group": "武术套路",
+    "title": "太极扇",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/wushu/W08-06.webp",
+    "stage": "并足站立",
+    "description": "腹前相合，正面直立，并足站立",
+    "part": "下肢",
+    "codes": [
+      "c",
+      "aa",
+      "bb"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B01",
+    "group": "八段锦",
+    "title": "双手托天理三焦",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B01-01.webp",
+    "stage": "双手近腰",
+    "description": "双手近腰，正面直立，双膝弯曲",
+    "part": "手臂",
+    "codes": [
+      "b",
+      "aa",
+      "bc"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B01",
+    "group": "八段锦",
+    "title": "双手托天理三焦",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/baduanjin/B01-02.webp",
+    "stage": "腹前相合",
+    "description": "腹前相合，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "c",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B01",
+    "group": "八段锦",
+    "title": "双手托天理三焦",
+    "number": 3,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/baduanjin/B01-03.webp",
+    "stage": "两肘分开",
+    "description": "两肘分开，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "e",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B01",
+    "group": "八段锦",
+    "title": "双手托天理三焦",
+    "number": 4,
+    "time": 7,
+    "srcFrame": 168,
+    "image": "assets/frames/baduanjin/B01-04.webp",
+    "stage": "掌心上托",
+    "description": "掌心上托，正面直立，两腿伸直",
+    "part": "手臂",
+    "codes": [
+      "u",
+      "aa",
+      "bq"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B01",
+    "group": "八段锦",
+    "title": "双手托天理三焦",
+    "number": 5,
+    "time": 12,
+    "srcFrame": 288,
+    "image": "assets/frames/baduanjin/B01-05.webp",
+    "stage": "双臂斜展",
+    "description": "双臂斜展，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "h",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B01",
+    "group": "八段锦",
+    "title": "双手托天理三焦",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/baduanjin/B01-06.webp",
+    "stage": "手臂低展",
+    "description": "手臂低展，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "l",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B02",
+    "group": "八段锦",
+    "title": "左右开弓似射雕",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B02-01.webp",
+    "stage": "双手近腰",
+    "description": "双手近腰，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "b",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B02",
+    "group": "八段锦",
+    "title": "左右开弓似射雕",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/baduanjin/B02-02.webp",
+    "stage": "胸前交叉",
+    "description": "胸前交叉，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "j",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B02",
+    "group": "八段锦",
+    "title": "左右开弓似射雕",
+    "number": 3,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/baduanjin/B02-03.webp",
+    "stage": "屈臂对拉",
+    "description": "屈臂对拉，转面向画右，宽步低蹲",
+    "part": "手臂",
+    "codes": [
+      "x",
+      "ak",
+      "bd"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B02",
+    "group": "八段锦",
+    "title": "左右开弓似射雕",
+    "number": 4,
+    "time": 7,
+    "srcFrame": 168,
+    "image": "assets/frames/baduanjin/B02-04.webp",
+    "stage": "一臂侧展",
+    "description": "一臂侧展，转面向画右，宽步低蹲",
+    "part": "手臂",
+    "codes": [
+      "y",
+      "ak",
+      "bd"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B02",
+    "group": "八段锦",
+    "title": "左右开弓似射雕",
+    "number": 5,
+    "time": 10,
+    "srcFrame": 240,
+    "image": "assets/frames/baduanjin/B02-05.webp",
+    "stage": "一腿侧伸",
+    "description": "双臂平展，转面向画左，一腿侧伸",
+    "part": "下肢",
+    "codes": [
+      "i",
+      "al",
+      "bi"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B02",
+    "group": "八段锦",
+    "title": "左右开弓似射雕",
+    "number": 6,
+    "time": 12,
+    "srcFrame": 288,
+    "image": "assets/frames/baduanjin/B02-06.webp",
+    "stage": "并足站立",
+    "description": "两臂垂落，正面直立，并足站立",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "aa",
+      "bb"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B03",
+    "group": "八段锦",
+    "title": "调理脾胃须单举",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B03-01.webp",
+    "stage": "双膝弯曲",
+    "description": "双手近腰，正面直立，双膝弯曲",
+    "part": "下肢",
+    "codes": [
+      "b",
+      "aa",
+      "bc"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B03",
+    "group": "八段锦",
+    "title": "调理脾胃须单举",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/baduanjin/B03-02.webp",
+    "stage": "一高一低",
+    "description": "一高一低，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "m",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B03",
+    "group": "八段锦",
+    "title": "调理脾胃须单举",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/baduanjin/B03-03.webp",
+    "stage": "画左手高举",
+    "description": "画左手高举，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "v",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B03",
+    "group": "八段锦",
+    "title": "调理脾胃须单举",
+    "number": 4,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/baduanjin/B03-04.webp",
+    "stage": "肘弯近胸",
+    "description": "肘弯近胸，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "k",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B03",
+    "group": "八段锦",
+    "title": "调理脾胃须单举",
+    "number": 5,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/baduanjin/B03-05.webp",
+    "stage": "画右手高举",
+    "description": "画右手高举，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "w",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B03",
+    "group": "八段锦",
+    "title": "调理脾胃须单举",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/baduanjin/B03-06.webp",
+    "stage": "身体回正",
+    "description": "一高一低，身体回正，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "m",
+      "ap",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B04",
+    "group": "八段锦",
+    "title": "五劳七伤往后瞧",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B04-01.webp",
+    "stage": "正面直立",
+    "description": "双手近腰，正面直立，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "b",
+      "aa",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B04",
+    "group": "八段锦",
+    "title": "五劳七伤往后瞧",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/baduanjin/B04-02.webp",
+    "stage": "手臂低展",
+    "description": "手臂低展，正面直立，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "l",
+      "aa",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B04",
+    "group": "八段锦",
+    "title": "五劳七伤往后瞧",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/baduanjin/B04-03.webp",
+    "stage": "转面向画右",
+    "description": "手臂低展，转面向画右，下肢未全入镜",
+    "part": "头与躯干",
+    "codes": [
+      "l",
+      "ak",
+      "bm"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B04",
+    "group": "八段锦",
+    "title": "五劳七伤往后瞧",
+    "number": 4,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/baduanjin/B04-04.webp",
+    "stage": "面部回正",
+    "description": "手臂低展，面部回正，下肢未全入镜",
+    "part": "头与躯干",
+    "codes": [
+      "l",
+      "am",
+      "bm"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B04",
+    "group": "八段锦",
+    "title": "五劳七伤往后瞧",
+    "number": 5,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/baduanjin/B04-05.webp",
+    "stage": "转面向画左",
+    "description": "手臂低展，转面向画左，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "l",
+      "al",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B04",
+    "group": "八段锦",
+    "title": "五劳七伤往后瞧",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/baduanjin/B04-06.webp",
+    "stage": "身体回正",
+    "description": "两臂垂落，身体回正，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "a",
+      "ap",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B05",
+    "group": "八段锦",
+    "title": "摇头摆尾去心火",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B05-01.webp",
+    "stage": "双手近腰",
+    "description": "双手近腰，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "b",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B05",
+    "group": "八段锦",
+    "title": "摇头摆尾去心火",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/baduanjin/B05-02.webp",
+    "stage": "宽步低蹲",
+    "description": "双手近膝，上身前倾，宽步低蹲",
+    "part": "下肢",
+    "codes": [
+      "o",
+      "ae",
+      "bd"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B05",
+    "group": "八段锦",
+    "title": "摇头摆尾去心火",
+    "number": 3,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/baduanjin/B05-03.webp",
+    "stage": "侧倾向画右",
+    "description": "双手近膝，侧倾向画右，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "o",
+      "ai",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B05",
+    "group": "八段锦",
+    "title": "摇头摆尾去心火",
+    "number": 4,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/baduanjin/B05-04.webp",
+    "stage": "侧倾向画左",
+    "description": "双手近膝，侧倾向画左，宽步低蹲",
+    "part": "头与躯干",
+    "codes": [
+      "o",
+      "aj",
+      "bd"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B05",
+    "group": "八段锦",
+    "title": "摇头摆尾去心火",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/baduanjin/B05-05.webp",
+    "stage": "深俯低头",
+    "description": "双手近膝，深俯低头，宽步低蹲",
+    "part": "头与躯干",
+    "codes": [
+      "o",
+      "ag",
+      "bd"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B05",
+    "group": "八段锦",
+    "title": "摇头摆尾去心火",
+    "number": 6,
+    "time": 12,
+    "srcFrame": 288,
+    "image": "assets/frames/baduanjin/B05-06.webp",
+    "stage": "仰面上望",
+    "description": "双手近膝，仰面上望，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "o",
+      "an",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B06",
+    "group": "八段锦",
+    "title": "两手攀足固肾腰",
+    "number": 1,
+    "time": 1,
+    "srcFrame": 24,
+    "image": "assets/frames/baduanjin/B06-01.webp",
+    "stage": "双臂前伸",
+    "description": "双臂前伸，正面直立，双膝弯曲",
+    "part": "手臂",
+    "codes": [
+      "d",
+      "aa",
+      "bc"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B06",
+    "group": "八段锦",
+    "title": "两手攀足固肾腰",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/baduanjin/B06-02.webp",
+    "stage": "双手高举",
+    "description": "双手高举，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "g",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B06",
+    "group": "八段锦",
+    "title": "两手攀足固肾腰",
+    "number": 3,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/baduanjin/B06-03.webp",
+    "stage": "两臂向后",
+    "description": "两臂向后，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "t",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B06",
+    "group": "八段锦",
+    "title": "两手攀足固肾腰",
+    "number": 4,
+    "time": 8,
+    "srcFrame": 192,
+    "image": "assets/frames/baduanjin/B06-04.webp",
+    "stage": "深俯低头",
+    "description": "双臂前垂，深俯低头，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "n",
+      "ag",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B06",
+    "group": "八段锦",
+    "title": "两手攀足固肾腰",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/baduanjin/B06-05.webp",
+    "stage": "俯身近水平",
+    "description": "双臂斜展，俯身近水平，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "h",
+      "af",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B06",
+    "group": "八段锦",
+    "title": "两手攀足固肾腰",
+    "number": 6,
+    "time": 11,
+    "srcFrame": 264,
+    "image": "assets/frames/baduanjin/B06-06.webp",
+    "stage": "身体回正",
+    "description": "双手高举，身体回正，两腿伸直",
+    "part": "头与躯干",
+    "codes": [
+      "g",
+      "ap",
+      "bq"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B07",
+    "group": "八段锦",
+    "title": "攒拳怒目增气力",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B07-01.webp",
+    "stage": "宽步低蹲",
+    "description": "两拳近腰，正面直立，宽步低蹲",
+    "part": "下肢",
+    "codes": [
+      "p",
+      "aa",
+      "bd"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B07",
+    "group": "八段锦",
+    "title": "攒拳怒目增气力",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/baduanjin/B07-02.webp",
+    "stage": "肘弯近胸",
+    "description": "肘弯近胸，正面直立，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "k",
+      "aa",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B07",
+    "group": "八段锦",
+    "title": "攒拳怒目增气力",
+    "number": 3,
+    "time": 3.5,
+    "srcFrame": 84,
+    "image": "assets/frames/baduanjin/B07-03.webp",
+    "stage": "一拳前伸",
+    "description": "一拳前伸，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "q",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B07",
+    "group": "八段锦",
+    "title": "攒拳怒目增气力",
+    "number": 4,
+    "time": 8,
+    "srcFrame": 192,
+    "image": "assets/frames/baduanjin/B07-04.webp",
+    "stage": "两拳近腰",
+    "description": "两拳近腰，微微俯首，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "p",
+      "ao",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B07",
+    "group": "八段锦",
+    "title": "攒拳怒目增气力",
+    "number": 5,
+    "time": 10.5,
+    "srcFrame": 252,
+    "image": "assets/frames/baduanjin/B07-05.webp",
+    "stage": "面部回正",
+    "description": "一拳前伸，面部回正，下肢未全入镜",
+    "part": "头与躯干",
+    "codes": [
+      "q",
+      "am",
+      "bm"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B07",
+    "group": "八段锦",
+    "title": "攒拳怒目增气力",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 312,
+    "image": "assets/frames/baduanjin/B07-06.webp",
+    "stage": "掌指下垂",
+    "description": "掌指下垂，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "z",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "B08",
+    "group": "八段锦",
+    "title": "背后七颠百病消",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/baduanjin/B08-01.webp",
+    "stage": "并足站立",
+    "description": "两臂垂落，正面直立，并足站立",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "aa",
+      "bb"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B08",
+    "group": "八段锦",
+    "title": "背后七颠百病消",
+    "number": 2,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/baduanjin/B08-02.webp",
+    "stage": "双踵抬起",
+    "description": "两臂垂落，头肩升高，双踵抬起",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "ar",
+      "bn"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B08",
+    "group": "八段锦",
+    "title": "背后七颠百病消",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/baduanjin/B08-03.webp",
+    "stage": "双踵落下",
+    "description": "两臂垂落，头肩略低，双踵落下",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "aq",
+      "bo"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B08",
+    "group": "八段锦",
+    "title": "背后七颠百病消",
+    "number": 4,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/baduanjin/B08-04.webp",
+    "stage": "头肩升高",
+    "description": "两臂垂落，头肩升高，双踵抬起",
+    "part": "头与躯干",
+    "codes": [
+      "a",
+      "ar",
+      "bn"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "B08",
+    "group": "八段锦",
+    "title": "背后七颠百病消",
+    "number": 5,
+    "time": 12,
+    "srcFrame": 288,
+    "image": "assets/frames/baduanjin/B08-05.webp",
+    "stage": "双踵抬起",
+    "description": "两臂垂落，正面直立，双踵抬起",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "aa",
+      "bn"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "B08",
+    "group": "八段锦",
+    "title": "背后七颠百病消",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/baduanjin/B08-06.webp",
+    "stage": "双踵落下",
+    "description": "两臂垂落，身体回正，双踵落下",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "ap",
+      "bo"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F01",
+    "group": "五禽戏",
+    "title": "虎戏",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wuqin/F01-01.webp",
+    "stage": "双膝弯曲",
+    "description": "双手近腰，微微俯首，双膝弯曲",
+    "part": "下肢",
+    "codes": [
+      "b",
+      "ao",
+      "bc"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F01",
+    "group": "五禽戏",
+    "title": "虎戏",
+    "number": 2,
+    "time": 1,
+    "srcFrame": 24,
+    "image": "assets/frames/wuqin/F01-02.webp",
+    "stage": "仰面上望",
+    "description": "双手高举，仰面上望，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "g",
+      "an",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F01",
+    "group": "五禽戏",
+    "title": "虎戏",
+    "number": 3,
+    "time": 1.75,
+    "srcFrame": 42,
+    "image": "assets/frames/wuqin/F01-03.webp",
+    "stage": "俯身近水平",
+    "description": "双臂前伸，俯身近水平，两腿伸直",
+    "part": "头与躯干",
+    "codes": [
+      "d",
+      "af",
+      "bq"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F01",
+    "group": "五禽戏",
+    "title": "虎戏",
+    "number": 4,
+    "time": 3,
+    "srcFrame": 72,
+    "image": "assets/frames/wuqin/F01-04.webp",
+    "stage": "上身后仰",
+    "description": "双手近脸，上身后仰，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "s",
+      "ah",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F01",
+    "group": "五禽戏",
+    "title": "虎戏",
+    "number": 5,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/wuqin/F01-05.webp",
+    "stage": "双手高举",
+    "description": "双手高举，转面向画右，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "g",
+      "ak",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F01",
+    "group": "五禽戏",
+    "title": "虎戏",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/wuqin/F01-06.webp",
+    "stage": "身体回正",
+    "description": "双手近腰，身体回正，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "b",
+      "ap",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F02",
+    "group": "五禽戏",
+    "title": "鹿戏",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wuqin/F02-01.webp",
+    "stage": "单足支撑",
+    "description": "双手近腰，躯干侧向，单足支撑",
+    "part": "下肢",
+    "codes": [
+      "b",
+      "ab",
+      "bp"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F02",
+    "group": "五禽戏",
+    "title": "鹿戏",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/wuqin/F02-02.webp",
+    "stage": "上身前倾",
+    "description": "双臂前伸，上身前倾，一足在前",
+    "part": "头与躯干",
+    "codes": [
+      "d",
+      "ae",
+      "bs"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F02",
+    "group": "五禽戏",
+    "title": "鹿戏",
+    "number": 3,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/wuqin/F02-03.webp",
+    "stage": "深俯低头",
+    "description": "双臂前垂，深俯低头，双膝弯曲",
+    "part": "头与躯干",
+    "codes": [
+      "n",
+      "ag",
+      "bc"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F02",
+    "group": "五禽戏",
+    "title": "鹿戏",
+    "number": 4,
+    "time": 7,
+    "srcFrame": 168,
+    "image": "assets/frames/wuqin/F02-04.webp",
+    "stage": "宽步低蹲",
+    "description": "双臂前伸，正面直立，宽步低蹲",
+    "part": "下肢",
+    "codes": [
+      "d",
+      "aa",
+      "bd"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F02",
+    "group": "五禽戏",
+    "title": "鹿戏",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/wuqin/F02-05.webp",
+    "stage": "双臂斜展",
+    "description": "双臂斜展，背向镜头，前屈后伸",
+    "part": "手臂",
+    "codes": [
+      "h",
+      "ac",
+      "be"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F02",
+    "group": "五禽戏",
+    "title": "鹿戏",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 312,
+    "image": "assets/frames/wuqin/F02-06.webp",
+    "stage": "背向镜头",
+    "description": "肘弯近胸，背向镜头，前屈后伸",
+    "part": "头与躯干",
+    "codes": [
+      "k",
+      "ac",
+      "be"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F03",
+    "group": "五禽戏",
+    "title": "熊戏",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wuqin/F03-01.webp",
+    "stage": "上身后仰",
+    "description": "腹前相合，上身后仰，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "c",
+      "ah",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F03",
+    "group": "五禽戏",
+    "title": "熊戏",
+    "number": 2,
+    "time": 2,
+    "srcFrame": 48,
+    "image": "assets/frames/wuqin/F03-02.webp",
+    "stage": "腹前相合",
+    "description": "腹前相合，微微俯首，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "c",
+      "ao",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F03",
+    "group": "五禽戏",
+    "title": "熊戏",
+    "number": 3,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/wuqin/F03-03.webp",
+    "stage": "侧倾向画左",
+    "description": "腹前相合，侧倾向画左，两脚分立",
+    "part": "头与躯干",
+    "codes": [
+      "c",
+      "aj",
+      "ba"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F03",
+    "group": "五禽戏",
+    "title": "熊戏",
+    "number": 4,
+    "time": 7,
+    "srcFrame": 168,
+    "image": "assets/frames/wuqin/F03-04.webp",
+    "stage": "膝盖抬起",
+    "description": "双手近腰，躯干侧向，膝盖抬起",
+    "part": "下肢",
+    "codes": [
+      "b",
+      "ab",
+      "bf"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F03",
+    "group": "五禽戏",
+    "title": "熊戏",
+    "number": 5,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/wuqin/F03-05.webp",
+    "stage": "单膝近地",
+    "description": "手臂低展，上身后仰，单膝近地",
+    "part": "下肢",
+    "codes": [
+      "l",
+      "ah",
+      "bl"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F03",
+    "group": "五禽戏",
+    "title": "熊戏",
+    "number": 6,
+    "time": 12,
+    "srcFrame": 288,
+    "image": "assets/frames/wuqin/F03-06.webp",
+    "stage": "面部回正",
+    "description": "两臂垂落，面部回正，一足在前",
+    "part": "头与躯干",
+    "codes": [
+      "a",
+      "am",
+      "bs"
+    ],
+    "focus": 1
+  },
+  {
+    "id": "F04",
+    "group": "五禽戏",
+    "title": "猿戏",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wuqin/F04-01.webp",
+    "stage": "腹前相合",
+    "description": "腹前相合，转面向画左，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "c",
+      "al",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F04",
+    "group": "五禽戏",
+    "title": "猿戏",
+    "number": 2,
+    "time": 5,
+    "srcFrame": 120,
+    "image": "assets/frames/wuqin/F04-02.webp",
+    "stage": "双臂平展",
+    "description": "双臂平展，身体斜转，一腿侧伸",
+    "part": "手臂",
+    "codes": [
+      "i",
+      "ad",
+      "bi"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F04",
+    "group": "五禽戏",
+    "title": "猿戏",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/wuqin/F04-03.webp",
+    "stage": "一手近额",
+    "description": "一手近额，上身后仰，双膝弯曲",
+    "part": "手臂",
+    "codes": [
+      "r",
+      "ah",
+      "bc"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F04",
+    "group": "五禽戏",
+    "title": "猿戏",
+    "number": 4,
+    "time": 8,
+    "srcFrame": 192,
+    "image": "assets/frames/wuqin/F04-04.webp",
+    "stage": "一足在前",
+    "description": "一高一低，仰面上望，一足在前",
+    "part": "下肢",
+    "codes": [
+      "m",
+      "an",
+      "bs"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F04",
+    "group": "五禽戏",
+    "title": "猿戏",
+    "number": 5,
+    "time": 10,
+    "srcFrame": 240,
+    "image": "assets/frames/wuqin/F04-05.webp",
+    "stage": "肘弯近胸",
+    "description": "肘弯近胸，转面向画右，双膝弯曲",
+    "part": "手臂",
+    "codes": [
+      "k",
+      "ak",
+      "bc"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F04",
+    "group": "五禽戏",
+    "title": "猿戏",
+    "number": 6,
+    "time": 13,
+    "srcFrame": 312,
+    "image": "assets/frames/wuqin/F04-06.webp",
+    "stage": "双膝弯曲",
+    "description": "一手近额，身体斜转，双膝弯曲",
+    "part": "下肢",
+    "codes": [
+      "r",
+      "ad",
+      "bc"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F05",
+    "group": "五禽戏",
+    "title": "鸟戏",
+    "number": 1,
+    "time": 0,
+    "srcFrame": 0,
+    "image": "assets/frames/wuqin/F05-01.webp",
+    "stage": "双手高举",
+    "description": "双手高举，正面直立，两脚分立",
+    "part": "手臂",
+    "codes": [
+      "g",
+      "aa",
+      "ba"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F05",
+    "group": "五禽戏",
+    "title": "鸟戏",
+    "number": 2,
+    "time": 4,
+    "srcFrame": 96,
+    "image": "assets/frames/wuqin/F05-02.webp",
+    "stage": "双臂斜展",
+    "description": "双臂斜展，转面向画左，双膝弯曲",
+    "part": "手臂",
+    "codes": [
+      "h",
+      "al",
+      "bc"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F05",
+    "group": "五禽戏",
+    "title": "鸟戏",
+    "number": 3,
+    "time": 6,
+    "srcFrame": 144,
+    "image": "assets/frames/wuqin/F05-03.webp",
+    "stage": "双臂平展",
+    "description": "双臂平展，身体斜转，下肢未全入镜",
+    "part": "手臂",
+    "codes": [
+      "i",
+      "ad",
+      "bm"
+    ],
+    "focus": 0
+  },
+  {
+    "id": "F05",
+    "group": "五禽戏",
+    "title": "鸟戏",
+    "number": 4,
+    "time": 9,
+    "srcFrame": 216,
+    "image": "assets/frames/wuqin/F05-04.webp",
+    "stage": "后腿抬起",
+    "description": "双臂平展，上身前倾，后腿抬起",
+    "part": "下肢",
+    "codes": [
+      "i",
+      "ae",
+      "bg"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F05",
+    "group": "五禽戏",
+    "title": "鸟戏",
+    "number": 5,
+    "time": 11.5,
+    "srcFrame": 276,
+    "image": "assets/frames/wuqin/F05-05.webp",
+    "stage": "单足支撑",
+    "description": "双臂平展，正面直立，单足支撑",
+    "part": "下肢",
+    "codes": [
+      "i",
+      "aa",
+      "bp"
+    ],
+    "focus": 2
+  },
+  {
+    "id": "F05",
+    "group": "五禽戏",
+    "title": "鸟戏",
+    "number": 6,
+    "time": 14,
+    "srcFrame": 336,
+    "image": "assets/frames/wuqin/F05-06.webp",
+    "stage": "并足站立",
+    "description": "两臂垂落，身体回正，并足站立",
+    "part": "下肢",
+    "codes": [
+      "a",
+      "ap",
+      "bb"
+    ],
+    "focus": 2
+  }
+]
