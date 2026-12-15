@@ -19,7 +19,7 @@ const names={history:'武脉探案|Investigating sources|史料を探る',watch:
 const levels=['入门 · 识其名|Foundations|入門・名称','进阶 · 明其理|Analysis|応用・理解','研思 · 辨其义|Inquiry|探究・考察'];
 const han='assets/image/img_han_daoyintu_full.jpg',book='assets/image/img_qing_wanshouxianshu_',animal=['tiger','deer','bear','ape','bird'],animals=['虎戏','鹿戏','熊戏','猿戏','鸟戏'];
 function picture(p,src,l){let b=btn(p,null,()=>{let d=node(document.body,'dialog',null,'study-dialog');d.dataset.i18nIgnore='';btn(d,'关闭 ×|Close ×|閉じる ×',()=>d.close());node(d,'img').src=src;d.onclose=()=>d.remove();d.showModal()},'study-img');let i=node(b,'img');i.src=src;i.alt='';node(b,'span',l||'放大查看|Enlarge|拡大');return b}
-function film(p,src){let v=node(p,'video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=src;return v}
+function film(p,src){let v=node(p,'video');v.controls=true;v.preload='metadata';v.playsInline=true;const c=Object.values(WushuClips).find(c=>c.src===src);if(c)v.poster=c.poster;v.src=src;return v}
 let deck=[],pos=0,body,nav,topic;
 function add(id,level,label,draw){deck.push({id,level,label,draw})}
 function render(){
@@ -54,17 +54,13 @@ function quiz(id,lv,label,q,opts,correct,ex,media,extra){
 function order(id,lv,title,q,labels,imgs,ex,extra){
  add(id,lv,title,p=>{node(p,'h3',q);node(p,'p','依次点击排出顺序，点已选项可撤回。|Select in order. Tap a selection to undo it.|順番に選び、選択済みの項目を押すと取り消せます。');
  let ids=labels.map((_,i)=>i),mix=shuffle(ids),picked=[];if(ids.length>2&&mix.every((x,i)=>x===i))mix.reverse();
- // Capture two stills locally. If decoding fails the labelled ordering task remains usable.
+ // Use the same native-aspect stills as the watch page.
  let frames=[];
- if(id.startsWith('v-')){
+ if(id.startsWith('v2-')){
   frames=item.cues.map(c=>{
-   let canvas=document.createElement('canvas'),src=document.createElement('video');
-   canvas.width=480;canvas.height=270;canvas.hidden=true;
-   src.muted=true;src.playsInline=true;src.preload='metadata';
-   src.onloadedmetadata=()=>{src.currentTime=c.time};
-   src.onseeked=()=>{canvas.getContext('2d').drawImage(src,0,0,480,270);canvas.hidden=false;src.onloadedmetadata=null;src.onseeked=null;src.removeAttribute('src');src.load()};
-   src.src=item.src;return canvas
-  })
+   const image=document.createElement('img');
+   image.src=c.img;image.alt='';image.style.objectFit='contain';return image
+  });
  }
  let pool=grid(p,'tiles'),out=row(p),submit=btn(p,'核对顺序|Check order|順序を確認',()=>{
  let ok=picked.every((x,i)=>x===i);pool.remove();submit.remove();let line=grid(p,'tiles');ids.forEach(i=>{let a=node(line,'div');if(frames[i])a.append(frames[i]);if(imgs)picture(a,imgs[i],labels[i]);else node(a,'strong',labels[i])});
@@ -88,14 +84,15 @@ function historyDeck(){
  quiz('h1',0,'读图|Read|図を読む','马王堆《导引图》主要记录哪类身体实践？|Which practice does the Mawangdui chart primarily document?|馬王堆の図が主に記録した身体活動は？',['军旅训练|Military drills|軍事訓練','养生导引|Daoyin exercises|養生導引','宫廷礼舞|Court dance|宮廷舞踊','百戏竞技|Acrobatic contests|曲芸競技'],1,'西汉图中人物各自屈伸，部分姿态借用动物意象。辨读时结合题记与出土背景，区分导引练习和集体表演。|Individuals stretch and bend in this Western Han chart. Some evoke animals. Captions and archaeological context help distinguish daoyin from group performance.|西漢の図には個々の屈伸や動物を思わせる姿が見られます。題記や出土背景も合わせて導引と集団演技を区別します。',p=>picture(p,han,labels[0]),p=>{picture(p,han,'查看古籍原图|View original|原図を見る');link(p,'返回历史节点|Return to source|史料に戻る','history.html?record=daoyin#record-title')});
  order('h2',1,'年代排序|Timeline|年代順','将四件材料从早到晚排列|Arrange the four sources from earliest to latest|四つの史料を古い順に並べる',labels,imgs,'西汉 · 帛画记录导引 → 东吴 · 漆盘表现双人活动 → 唐 · 泥俑凝固人物姿态 → 清 · 瓷器纹饰展现拳术。年代顺序有助于考察不同媒介怎样表现身体。|Western Han silk chart → Eastern Wu paired scene on lacquer → Tang clay figure → Qing boxing motifs on porcelain. Each medium frames movement differently.|西漢の帛画 → 東呉の漆盤の二人像 → 唐の泥人形 → 清の磁器の拳術文様。媒体による表現の違いを比べます。',p=>{[ '西汉|Western Han|西漢','东吴|Eastern Wu|東呉','唐','清'].forEach((a,i)=>{let cell=p.previousElementSibling.children[i];cell.prepend(node(cell,'b',a))})});
  match('h3',1,'史料配对|Source pairs|史料照合','为每件材料选择最适合研究的问题|Match each object to a research question|各史料に合う研究課題を選ぶ',labels,imgs,['平面上多种姿态如何排列？|How are poses arranged on a flat sheet?|平面上の姿勢の配置は？','盘心怎样安排两人关系？|How are two figures placed in a dish?|盤の中央の二人の関係は？','立体人物如何表现姿态？|How does sculpture capture posture?|立体像は姿勢をどう示すか？','曲面纹饰如何组织拳姿？|How are poses arranged on a curved vessel?|曲面に拳の姿をどう配すか？'],'先辨载体，再确定观察单位。平面、盘心、立体与曲面限制了可见范围。|The medium defines what is visible and what can be counted.|平面、盤面、立体、曲面によって観察できる範囲が異なります。');
- quiz('h4',2,'三证合读|Three sources|三資料を読む','并读三份材料，哪项结论可由现有证据支持？|Which claim do these three sources support?|三つの資料から裏付けられるのは？',['不同年代可见动物意象，表达媒介有别|Animal imagery recurs across media and periods|時代や媒体を越えて動物のイメージが見られる','清代仅改名，完整保留了汉代的编排|Qing editors only renamed the Han sequence|清代は漢代の順序を維持し名称だけ変えた','图像传授在先，口授始于近代|Oral teaching began in modern times|口伝は近代に始まった','两份古籍足以确定现代演示的顺序|Both old sources establish the modern sequence|古い二資料で現代の順序を確定できる'],0,'A 可比较动物意象与媒介。B 缺少历代版本衔接。C 图像留存不能给口授定年。D 单幅姿态缺少前后次序，共享演示也未逐式核对。|A compares imagery and media. B lacks intervening editions. C surviving images cannot date oral teaching. D still poses lack sequence and the film is not matched pose by pose.|Aは動物表現と媒体の比較。Bは中間の版本が不足。Cは図から口伝の開始を特定できません。Dは順序と映像の対応が未確認です。',p=>{let r=grid(p,'three');picture(r,han,labels[0]);picture(r,book+'tiger.png','《万寿仙书》虎戏图|Qing Tiger image|清の虎戯図');film(r,'assets/video/vid_wuqin_traditional.mp4')})
+ quiz('h4',2,'三证合读|Three sources|三資料を読む','并读三份材料，哪项结论可由现有证据支持？|Which claim do these three sources support?|三つの資料から裏付けられるのは？',['不同年代可见动物意象，表达媒介有别|Animal imagery recurs across media and periods|時代や媒体を越えて動物のイメージが見られる','清代仅改名，完整保留了汉代的编排|Qing editors only renamed the Han sequence|清代は漢代の順序を維持し名称だけ変えた','图像传授在先，口授始于近代|Oral teaching began in modern times|口伝は近代に始まった','两份古籍足以确定现代演示的顺序|Both old sources establish the modern sequence|古い二資料で現代の順序を確定できる'],0,'A 可比较动物意象与媒介。B 缺少历代版本衔接。C 图像留存不能给口授定年。D 单幅姿态缺少前后次序，虎戏动画为当代创作。|A compares imagery and media. B lacks intervening editions. C surviving images cannot date oral teaching. D still poses lack sequence and the animation is a modern interpretation.|Aは動物表現と媒体の比較。Bは中間の版本が不足。Cは図から口伝の開始を特定できません。Dは順序が不明で、映像は現代の創作です。',p=>{let r=grid(p,'three');picture(r,han,labels[0]);picture(r,book+'tiger.png','《万寿仙书》虎戏图|Qing Tiger image|清の虎戯図');let a=node(r,'div');film(a,WushuClips.vid_wuqin_01_huxi.src);node(a,'p','虎戏 · AI 卡通演示|Tiger · AI animation|虎戯・AIアニメ')})
+ addHanResearch();
 }
 const excerpts=['低头捻拳','转头顾尾','左右摆脚','一只脚','如鸟飞'];
 const gloss=['低头与握拳表现虎的威势。|Lowered head and clenched fists evoke a tiger’s power.|頭と拳で虎の威勢を表します。','回头望向身后，借鹿回顾表现转向。|Looking back evokes a deer turning.|振り返る鹿の姿を表します。','留意左右摆动与熊的体态。|Side-to-side shifts evoke a bear.|左右の揺れと熊の姿に注目します。','一脚抬起，借支撑变化写猿的轻捷。|A raised foot suggests the ape’s agility.|片足を上げて猿の身軽さを示します。','借飞翔形容展翅的形态。|Flight evokes spreading wings.|飛翔を翼の広がりに重ねます。'];
 function wuqin(){
  let imgs=animal.map(a=>book+a+'.png');
  const reveal=p=>{node(p,'p','《万寿仙书》节录 · 简体转写，释义为本项目导读。|Wanshou Xianshu • simplified excerpts and project readings.|『万寿仙書』抜粋・簡体字と本企画の解説。');
- animals.forEach((a,i)=>{let d=node(p,'details');node(d,'summary',a);let r=grid(d);picture(r,imgs[i],a);picture(r,book+animal[i]+'_text.png','原文页|Text page|本文');node(d,'b','「'+excerpts[i]+'」');node(d,'p',gloss[i]);link(d,'回看共享演示（未逐禽核定）|Shared film (not individually matched)|共通映像（各動物と未照合）','practice.html?group=wuqin&action='+animal[i]+'#demo-heading')})};
+ animals.forEach((a,i)=>{let d=node(p,'details');node(d,'summary',a);let r=grid(d);picture(r,imgs[i],a);picture(r,book+animal[i]+'_text.png','原文页|Text page|本文');node(d,'b','「'+excerpts[i]+'」');node(d,'p',gloss[i]);link(d,'回看这一禽的动画|Watch this animal’s animation|この動物のアニメを見る','practice.html?group=wuqin&action='+animal[i]+'#demo-heading')})};
  match('w1',0,'识图寻禽|Identify|動物を当てる','第一轮 · 放大古图，匹配五禽名称|Round 1 · Match each figure to an animal|第1問・図と動物名を合わせる',animals,imgs,animals,'把人物的视线、手形和支撑姿态放在一起观察。展开下方条目查看原文。|Compare gaze, hands and support. Open each entry to read the text.|視線、手の形、支え方を比べ、各項目の本文を読みましょう。',reveal);
  const descriptions=[
  '上身前倾，头低垂，双手一起伸向前下方。|Leans forward, head down, both hands reaching low in front.|前傾して頭を下げ、両手を斜め前下方に伸ばす。',
@@ -106,7 +103,7 @@ function wuqin(){
  match('w-pose',1,'观姿辨形|Read poses|姿勢を読む','第二题 · 放大观察，哪段描述最符合图中人物的姿态？|Which description best fits each figure? Tap to enlarge.|第2問・拡大して各人物の姿勢に合う説明を選びましょう。',animals,imgs,descriptions,'虎形与鹿形的双手都在低处，区别在于低头和回望。熊形与猿形的双臂都一高一低，试着再看人物露出的是胸口还是后背。鸟形的双手在头顶相合，上身侧弯。|Tiger and deer differ in gaze. Bear shows the back and ape the chest. Bird brings both hands together overhead.|虎と鹿は視線、熊と猿は背と胸の向きに注目。鳥は頭上で両手を合わせます。',p=>{let r=row(p);animals.forEach((a,i)=>picture(r,imgs[i],a))});
 }
 const features=[
-'两手由胸前移向头顶|Both hands move from chest to overhead|両手が胸前から頭上へ',
+'两手从腹前升到头顶上方|Both hands rise from the abdomen to overhead|両手が腹の前から頭上へ',
 '屈膝开步与两臂左右分展|Bent knees and arms spreading sideways|膝を曲げ両腕を左右に開く',
 '一手上举，另一手位置较低|One hand rises while the other stays low|片手が上がり反対の手は低い',
 '头部转向侧后，双臂仍在低位|Head turns back, both arms remain low|頭を後方へ向け、両腕は低い',
@@ -127,12 +124,15 @@ function baduan(){
  '第二帧面向有变化，观察头与肩线的关系，区分转头和躯干侧倾。|Compare face direction with shoulder line in frame 2 to distinguish turning from tilting.|第2場面で顔の向きと肩の線を比べ、回旋と側屈を区別します。',
  '第二、三帧下肢保持较宽支撑，躯干角度变化明显。|Frames 2 and 3 show a wide base with a changing trunk angle.|第2・3場面は広い支持面で上体の角度が変わります。',
  '第二帧上举、第三帧俯身。只截取上举一刻易与第一式混淆。|An overhead lift precedes the fold. Frame 2 alone resembles form one.|第2場面だけなら第一式に似ますが、第3場面は前屈です。',
- '比较第一、二帧拳与躯干的相对位置，同时看膝部高度。|Compare fist position relative to torso and knee height in frames 1 and 2.|第1・2場面で拳と上体の位置、膝の高さを比べます。',
- '三个画面都接近直立。要核实起落次数，需要连续回看足跟，不能直接按式名计数。|All frames are upright. Review continuous heel motion to count rises rather than relying on the title.|直立した三場面です。回数は名称で決めず踵の連続映像で確認します。'][i],p=>{let r=grid(p,'three');m.steps.forEach(s=>picture(r,s.img,s.time.toFixed(1)+' s ↗'))},p=>link(p,'回看演示|Replay|映像へ','#demo-heading'));
- quiz('bcompare',2,'坐与立|Seated vs standing|坐式と立式','对照《万寿仙书》八段锦坐功与本站站式，哪项描述最准确？|What distinguishes the seated text and standing demonstration?|坐功の資料と立式映像の相違は？',['姿势基础与动作编排均有差别|Both posture and arrangement differ|姿勢と構成が異なる','各式顺序一致，仅口诀措辞变化|Same order with revised wording|順序は同じで口訣のみ異なる','式名相同，仅起始姿势不同|Same titles, different starting position|式名は同じで開始姿勢のみ異なる','以站姿为主，坐指结束后的休息|Both are standing with a seated rest|共に立式で坐は休息を指す'],0,'古页开篇为“闭目冥心坐”，还列出叩齿等内容。站式以双手托天开始。体位与具体项目都不同，共用名称并不保证逐式对应。|The text starts seated with closed eyes and mentions tapping teeth. The standing set starts with raising both hands. A shared title does not align individual forms.|古書は閉目して座り歯を鳴らす記述から、立式は両手を上げる動作から始まります。同名でも各式は対応しません。',p=>{let r=grid(p);picture(r,book+'baduanjin01.png','坐功文字页 1');film(r,m.src)});
+ '首帧可见宽步屈膝。第二帧镜头推近，一侧拳在身前，第三帧双手收回。|The first frame shows a wide stance. The close-up shows one fist forward, then both hands return.|最初は両膝が曲がっています。次の近景で片方の拳が前に出て、最後に両手が戻ります。',
+ '三个画面都接近直立。要核实起落次数，需要连续回看足跟，不能直接按式名计数。|All frames are upright. Review continuous heel motion to count rises rather than relying on the title.|直立した三場面です。回数は名称で決めず踵の連続映像で確認します。'][i],p=>{let r=grid(p,'three');m.steps.forEach(s=>{
+ const f=window.ScrollData.frames.find(f=>f.id==='B0'+(i+1)&&f.time===s.time);
+ picture(r,f.image,'0'+f.number+' · '+f.time+' s ↗')
+})},p=>link(p,'回看六帧长卷|Review all six frames|六場面を見直す','#steps-region'));
+ quiz('bcompare',2,'坐与立|Seated vs standing|坐式と立式','对照《万寿仙书》八段锦坐功与本站站式，哪项描述最准确？|What distinguishes the seated text and standing demonstration?|坐功の資料と立式映像の相違は？',['姿势基础与动作编排均有差别|Both posture and arrangement differ|姿勢と構成が異なる','各式顺序一致，仅口诀措辞变化|Same order with revised wording|順序は同じで口訣のみ異なる','式名相同，仅起始姿势不同|Same titles, different starting position|式名は同じで開始姿勢のみ異なる','以站姿为主，坐指结束后的休息|Both are standing with a seated rest|共に立式で坐は休息を指す'],0,'古页开篇为“闭目冥心坐”，还列出叩齿等内容。站式以双手托天开始。体位与具体项目都不同，共用名称并不保证逐式对应。|The text starts seated with closed eyes and mentions tapping teeth. The standing set starts with raising both hands. A shared title does not align individual forms.|古書は閉目して座り歯を鳴らす記述から、立式は両手を上げる動作から始まります。同名でも各式は対応しません。',p=>{let r=grid(p);picture(r,book+'baduanjin01.png','坐功文字页 1');film(r,WushuClips.vid_baduanjin_01_tuotian.src)});
  order('bseq',1,'排八式|All eight|八式を並べる','按本站站式视频的顺序排列八式|Order the eight standing forms|立式八つを映像順に並べる',titles,null,'先看开头的托天与开弓，再找最后的攒拳与七颠，用中间四式核对完整顺序。|Anchor the first and last pairs, then check the middle four.|最初と最後の二式を手掛かりに中央の四式を確認します。',sequence)
 }
-function daoyin(){
+function addHanResearch(){
  const pics=p=>picture(p,han,'马王堆《导引图》');
  quiz('d1',0,'观察单位|Units|観察単位','统计画中屈身人物的比例，分母应选什么？|What denominator measures the share of bending figures among classifiable figures?|判別可能な人物のうち前屈した割合の分母は？',['全图题记数|All captions|題記数','可判断躯干姿态的人物数|Figures with readable trunk posture|上体を判別できる人数','所有手臂轮廓数|All arm outlines|腕の輪郭数','现代复原动作数|Modern reconstructions|現代の復元数'],1,'一人一条记录，另报无法判断的人数。把残损人物记成直立会压低屈身比例。|Record each person once. Report unknowns separately. Coding damage as upright biases the ratio down.|一人一件とし、不明は別記。欠損を直立とすると割合が低くなります。',pics);
  quiz('d2',1,'残损标注|Missing data|欠損','某人物手旁残损，无法确认是否持物，如何编码便于复核？|Damage obscures a hand. How should object presence be coded?|手元が欠損した人物の持物をどう記録しますか？',['无持物|Absent|なし','参照邻人填入|Copy neighbour|隣の像で補う','不明，附局部位置和原因|Unknown with location and reason|不明とし位置と理由を記録','从统计表删除该人物|Delete the figure|人物を削除'],2,'未见与确认没有含义不同。为“有、无、未知”分别编码，保留原图位置可供第二人复核。|Use present, absent and unknown codes. Keep coordinates for independent review.|有・無・不明を区別し、別の人が確認できるよう位置を残します。',pics);
@@ -146,7 +146,7 @@ function watchDeck(){
  btn(c,'同步播放|Play both|同時再生',async()=>{find('#performance-video').pause();if(v.some(x=>x.ended))v.forEach(x=>x.currentTime=0);sync();try{await Promise.all(v.map(x=>x.play()))}catch{pause();msg.textContent=t('请用播放器分别播放|Use individual controls|個別に再生してください')}});btn(c,'暂停|Pause|一時停止',pause);btn(c,'从头|Reset|先頭',()=>{pause();v.forEach(x=>x.currentTime=0)});for(let rate of [0.5,1])btn(c,rate+'×',()=>v.forEach(x=>x.playbackRate=rate));
  };
  let cues=item.cues;
- order('v-'+item.id,0,'定格辨序|Frame order|場面の順序','对照原片，按出现次序排列两个观察时刻|Order these two observations as seen in the clip|映像に現れる順に二場面を並べる',cues.map(x=>x.title),null,'定格帮助辨认姿态，连续画面帮助判断过渡。以下时间以本站 AI 短片为准。|Still frames show poses, motion reveals transitions. Times refer only to this AI film.|静止画は姿勢、連続映像は移行を示します。時刻は本AI映像のものです。',p=>{cues.forEach(c=>{btn(p,c.time+' s ↗',()=>{seekPause(c.time);video.scrollIntoView({block:'center'})});node(p,'p',c.note)})});
+ order('v2-'+item.id,0,'定格辨序|Frame order|場面の順序','对照原片，按出现次序排列两个观察时刻|Order these two observations as seen in the clip|映像に現れる順に二場面を並べる',cues.map(x=>x.title),null,'定格帮助辨认姿态，连续画面帮助判断过渡。以下时间以本站 AI 短片为准。|Still frames show poses, motion reveals transitions. Times refer only to this AI film.|静止画は姿勢、連続映像は移行を示します。時刻は本AI映像のものです。',p=>{cues.forEach(c=>{btn(p,c.time+' s ↗',()=>{seekPause(c.time);video.scrollIntoView({block:'center'})});node(p,'p',c.note)})});
  quiz('vstyle',1,'双片对读|Compare films|二本を比較','按代表性运动风格，哪组依次对应长拳和南拳？|Which pair describes Changquan then Nanquan?|長拳・南拳の順で代表的な特徴を選ぶ',[
  '紧凑沉实 ／ 舒展腾跃|Compact and grounded / expansive leaps|重厚で緊密 ／ 伸びやかな跳躍','舒展多变 ／ 步稳势烈|Expansive and varied / grounded and vigorous|伸びやかで多彩 ／ 安定し力強い','圆活匀缓 ／ 轻盈腾跃|Slow circles / light leaps|円滑で緩やか ／ 軽快な跳躍','低稳紧凑 ／ 圆转连绵|Low and compact / flowing circles|低く緊密 ／ 連続した円運動'],1,'长拳重舒展和节奏变化，南拳常见稳定步势与紧凑动作。A 将二者对调，C、D 混入太极拳的常见描述。这是风格概括，个别镜头可能例外。|Changquan favours reach and rhythmic contrast. Nanquan often appears compact and grounded. A reverses them. C and D mix in Taijiquan traits. Clips can vary.|長拳は伸びと緩急、南拳は安定と緊密さ。Aは逆、CとDは太極拳の特徴を含みます。個々の映像には例外があります。',dual,p=>{let r=row(p);link(r,'回看长拳|Changquan|長拳','watch.html?id=changquan');link(r,'回看南拳|Nanquan|南拳','watch.html?id=nanquan')});
  match('vpair',1,'风格匹配|Style pairs|特徴照合','将三种拳术与代表性审美特征配对|Match the three forms to their typical qualities|三拳種と特徴を合わせる',['长拳','南拳','太极拳'],null,['腾跃与开合的反差|Leaps and expansive contrasts|跳躍と開合の対比','步稳与短促节奏|Stable base and short accents|安定と短い拍子','圆转与虚实转换|Circular flow and weight shifts|円運動と虚実の転換'],'特征用于概括套路风格。分析一段具体影像时，仍需说明观察时段和镜头变化。|These describe styles. When analysing a film, specify the interval and cuts.|流派の概括と映像分析を区別し、時間帯とカットを明記します。');
@@ -164,9 +164,9 @@ function culture(){
 }
 let journal;
 function report(){
- if(!journal)return;
+ if(!journal)return;window.studyExport=()=>'';
  journal.replaceChildren();node(journal,'h3','研习记录与收藏|Study history & bookmarks|学習記録と保存');
- let rows=Object.entries(db).filter(([id])=>!['w2','w3'].includes(id)).map(([,v])=>v).filter(a=>a?.label&&typeof a.href==='string'&&/^(history|watch|practice|reflection)\.html\?/.test(a.href));
+ let rows=Object.entries(db).filter(([id])=>!['w2','w3'].includes(id)).map(([id,v])=>id.startsWith('v-')?{...v,label:'旧片记录 · 查看新版|Earlier film · View update|旧映像の記録・新版へ',href:'watch.html?id='+encodeURIComponent(id.slice(2))+'#study'}:/^d[123]$/.test(id)?{...v,topic:'图像与年代|Images and dates|図像と年代',href:'history.html?study='+id+'#study'}:v).filter(a=>a?.label&&typeof a.href==='string'&&/^(history|watch|practice|reflection)\.html\?/.test(a.href));
  if(!rows.length){node(journal,'p','完成一道研习题后，这里会保留首次与最近结果。|Your first and latest results will appear here.|初回と直近の結果が表示されます。');return}
  rows.sort((a,b)=>Number(!!b.star)-Number(!!a.star));
  let r=row(journal);node(r,'strong','首次答对|Correct first time|初回正解');node(r,'span',rows.filter(x=>x.first).length+' / '+rows.length);node(r,'strong','待复习|To revisit|要復習');node(r,'span',rows.filter(x=>!x.ok).length+'');
@@ -175,9 +175,9 @@ function report(){
 }
 function build(initial){
  deck=[];pos=0;
- if(page==='practice'){topic=action().title;({baduanjin:baduan,wuqin,daoyin})[groupId]()}
+ if(page==='practice'){topic=action().title;({baduanjin:baduan,wuqin})[groupId]()}
  else ({history:historyDeck,watch:watchDeck,reflection:culture})[page]();
- if(initial)pos=Math.max(0,deck.findIndex(a=>a.id===new URLSearchParams(location.search).get('study')));
+ if(initial)pos=Math.max(0,deck.findIndex(a=>a.id===(new URLSearchParams(location.search).get('study')||'').replace(/^v-/,'v2-')));
  render()
 }
 if(page==='practice'){
