@@ -69,7 +69,7 @@ function booklet(m,idx,animal){
  const b=by('body-read'),q=by('excerpt'),c=by('culture'),a=by('match');
  for(const el of [b,q,c,a]){el.hidden=el===a?!animal:!!animal;el.replaceChildren()}
  document.querySelectorAll('.section-jump [data-region]').forEach(n=>n.hidden=by(n.dataset.region).hidden);
- if(animal)return;
+ if(animal){window.inkQuiz?window.inkQuiz(a,m.id,animal,animals):document.addEventListener('DOMContentLoaded',()=>{if(!a.hidden&&!a.childElementCount)window.inkQuiz?.(a,m.id,animal,animals)},{once:true});return;}
  add(q,'strong','serif','《万寿仙书》卷一 · 坐功文字页 1|Wanshou Xianshu · I · Seated practice, image 1|『万寿仙書』巻一・坐功の図版1');
  add(q,'blockquote','', '「閉目冥心坐」').lang='zh';
  add(q,'p','','闭上双眼，静心坐定。这是坐功篇的开头，供八式共读。下方站式沿用本站视频题名。|Close the eyes and sit quietly. This opening line of the seated text is shared by all eight entries. Standing titles follow the films.|目を閉じて静かに座る。八式で共読する坐功冒頭の一節です。立式名は映像の題に従います。');
@@ -77,32 +77,6 @@ function booklet(m,idx,animal){
  add(b,'p','',archive[idx][0]);const caution=add(b,'p','flow-warn');
  add(caution,'strong','','容易看错的地方　|Look closely　|観察の注意　');add(caution,'span','',archive[idx][1]);
  add(c,'h3','serif','06　人文小知识|06　Cultural note|06　文化メモ');add(c,'p','',archive[idx][2])
-}
-function challenge(m,animal,rows,pick){
- const a=by('match');a.style.setProperty('--tone',animal[1]);
- add(a,'h3','serif','04　古画动起来|04　Bring the print to life|04　古図を動かす');
- add(a,'p','',animal[3]);
- const pair=add(a,'div','flow-pair');
- const old=btn(pair,'',()=>zoom(m.book,m.title));img(add(old,'span','flow-detail'),m.book);add(old,'span','','局部 · 查看古籍原图 ↗|Detail · Full print ↗|部分・原図を見る ↗');
- const modern=btn(pair,'',()=>zoom(rows[chosen].image,m.title));const still=img(modern,rows[0].image),cap=add(modern,'span');
- add(a,'strong','','哪一帧最像古图？选一个瞬间，再选比较依据。|Which still comes closest? Choose a moment and a point of comparison.|どの場面が似ていますか。場面と比較の根拠を選びましょう。');
- const choices=add(a,'div','flow-picks'),tools=line(a),answer=add(a,'div','flow-result');answer.setAttribute('aria-live','polite');
- let chosen=0,basis=0;
- const buttons=rows.map((r,i)=>{const n=btn(choices,'',()=>{pick(i);select(i)});img(n,r.image);add(n,'span','',num(i+1));return n});
- function select(i){
-  chosen=i;still.src=rows[i].image;label(cap,num(i+1)+' · '+rows[i].time+' s ↗');
-  buttons.forEach((n,j)=>n.setAttribute('aria-pressed',String(j===i)));answer.replaceChildren()
- }
- const criteria=parts.map((part,i)=>btn(tools,part,()=>focus(i)));
- function focus(i){basis=i;criteria.forEach((n,j)=>n.setAttribute('aria-pressed',String(j===i)));answer.replaceChildren()}
- btn(tools,'确认比较 →|Compare →|比較する →',()=>{
-  answer.replaceChildren();queueMicrotask(()=>window.inkQuiz(answer,m.id,animal,animals));const table=add(answer,'table');
-  for(const [j,txt] of [['','古图|Print|古図','动画|Animation|アニメ'],...parts.map((p,i)=>[p,animal[4+i],v[rows[chosen].codes[i]]])].entries()){
-   const r=add(table,'tr',j===basis+1?'marked':'');txt.forEach((s,i)=>add(r,j&&i?'td':'th','',s))
-  }
-  add(answer,'p','','古图用衣褶和线条提示动势，动画可以前后回放。相似之处取决于你选择的部位，不能据此推断直接传承。|Folds and outlines suggest motion in a print. A film shows transitions. Similarity depends on the feature chosen and cannot establish direct transmission.|古図では衣のひだや輪郭が動きを示し、動画では前後を確認できます。似ている点だけで直接の伝承は断定できません。')
- },'solid');
- focus(0);select(0);return select
 }
 function refresh(){
  session?.abort();session=new AbortController();const signal=session.signal;
@@ -149,7 +123,7 @@ function refresh(){
  }
  const from=endpoint('从|From|始点',0),to=endpoint('到|To|終点',rows.length-1);
  const repeat=btn(loop,'循环片段|Loop range|区間再生',()=>{if(ab)stop();else{if(watch)setLoop(false);ab=true;if(practice){by('demo-loop').checked=false;film.loop=false}film.currentTime=rows[+from.value].time;updateLoop();start()}});
- let ab=false,cur=-1,raf=0,selectPair,queued=null,captureAt=null;
+ let ab=false,cur=-1,raf=0,queued=null,captureAt=null;
  function updateLoop(){
   label(repeat,ab?'结束循环|End loop|解除':'循环片段|Loop range|区間再生');repeat.setAttribute('aria-pressed',String(ab));
   repeat.disabled=film.readyState<1;
@@ -172,11 +146,14 @@ function refresh(){
   captureAt=null;by('capture-reference').click();by('pose-region').scrollIntoView({block:'start'})
  }
  const footer=line(root);footer.classList.add('flow-foot');
+ link(footer,'动作轨迹|Trajectory|軌跡','workshop.html#trace/'+m.id);
+ btn(footer,'收入武藏囊|Collect|収集',()=>window.inkCollect(m.id));
+ if(practice)btn(footer,'记为已练|Log practice|練習を記録',()=>window.inkCollect(m.id,'practice'));
  if(practice){
   const list=group().actions;
   const change=i=>{actionId=list[i].id;renderAction();by('steps-region').scrollIntoView({block:'start'})};
   btn(footer,'← 上一式|← Previous form|← 前の式',()=>change(idx-1)).disabled=!idx;
-  if(animal){selectPair=challenge(m,animal,rows,pick);link(footer,'古画动起来 ↓|Compare with print ↓|古図と比較 ↓','#match')}
+
   btn(footer,'下一式 →|Next form →|次の式 →',()=>change(idx+1)).disabled=idx===list.length-1;
  }
  if(historyPage){
@@ -216,7 +193,7 @@ function refresh(){
  function pick(i){
   if(i<0||i>=rows.length)return;lastPaint=-1;
   stop();if(watch)setLoop(false);if(practice)hasPickedFrame=true;
-  captureAt=null;film.pause();queued=i;highlight(i);selectPair?.(i);
+  captureAt=null;film.pause();queued=i;highlight(i);
   if(historyPage)resetObservation();
   if(film.readyState>=1){film.currentTime=rows[i].time;queued=null}preview()
  }
@@ -238,7 +215,11 @@ function refresh(){
  updateLoop();highlight(0);
  if(practice){
   const url=new URL(location.href);url.searchParams.set('group',groupId);url.searchParams.set('action',actionId);url.searchParams.delete('frame');
-  try{history.replaceState(null,'',url)}catch{}
+  if(!window.restoring23)try{
+ if(window.flowReady23&&url.href!==location.href)history.pushState({},'',url)
+ else history.replaceState(history.state,'',url)
+ window.flowReady23=true
+ }catch{}
  }
  window.stopScrollLoop=stop;
 }
