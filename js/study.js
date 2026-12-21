@@ -24,14 +24,25 @@ let deck=[],pos=0,body,nav,topic;
 function add(id,level,label,draw){deck.push({id,level,label,draw})}
 function render(){
  root.querySelectorAll('video').forEach(v=>v.pause());root.replaceChildren();
- let head=row(root);node(head,'h2',names[page],'serif');node(head,'small',topic);
+ let head=row(root);node(head,'h2',names[page],'serif');node(head,'small',page==='history'?(pos+1)+' / '+deck.length:topic);
+ const museum=a=>a.id.startsWith('museum-');
+ if(page==='history'){
+  const groups=row(root);
+  groups.classList.add('study-tabs','case-groups');
+  [topic,'馆藏研判|Museum studies|収蔵品の分析'].forEach((title,k)=>{
+   const first=deck.findIndex(a=>museum(a)===!!k);
+   const button=btn(groups,title,()=>{if(museum(deck[pos])!==!!k){pos=first;render()}});
+   button.setAttribute('aria-pressed',museum(deck[pos])===!!k);
+  });
+
+ }
  nav=row(root);nav.classList.add('study-tabs');
- deck.forEach((a,i)=>{let b=btn(nav,null,()=>{pos=i;render()});node(b,'span',String(i+1).padStart(2,'0')+(db[a.id]?.ok?' ✓ ': ' · '));node(b,'span',a.label);b.setAttribute('aria-pressed',i===pos)});
+ deck.forEach((a,i)=>{let b=btn(nav,null,()=>{pos=i;render()});b.hidden=museum(a)!==museum(deck[pos]);node(b,'span',String(i+1).padStart(2,'0')+(db[a.id]?.ok?' ✓ ': ' · '));node(b,'span',a.label);b.setAttribute('aria-pressed',i===pos)});
  body=node(root,'div',null,'study-body');let a=deck[pos];node(body,'small',levels[a.level]);a.draw(body);
  if(!local)node(body,'p','浏览器存储不可用，本次记录仅保留在页面内。|Storage unavailable. Records last for this page only.|保存できないためこのページのみで記録します。')
 }
 function finish(p,ok,ex,extra,answer){
- let a=deck[pos],old=db[a.id]||{};db[a.id]={...old,first:old.first??ok,ok,answer,attempts:(old.attempts||0)+1,label:a.label,topic,href:page+'.html?'+new URLSearchParams({study:a.id,...(page==='practice'?{group:groupId,action:actionId}:page==='watch'?{id:item.id}:{})})+'#'+root.id};save();
+ let a=deck[pos],old=db[a.id]||{};db[a.id]={...old,first:old.first??ok,ok,answer,attempts:(old.attempts||0)+1,label:a.label,topic:a.id.startsWith('museum-')?'馆藏研判|Museum studies|収蔵品の分析':topic,href:page+'.html?'+new URLSearchParams({study:a.id,...(page==='practice'?{group:groupId,action:actionId}:page==='watch'?{id:item.id}:{})})+'#'+root.id};save();
  nav.children[pos].firstChild.dataset.word=nav.children[pos].firstChild.textContent=String(pos+1).padStart(2,'0')+(ok?' ✓ ':' · ');
  let box=node(p,'div',null,'study-result');box.setAttribute('role','status');
  node(box,'strong',ok?'回答正确 · 知识卡|Correct · Reading notes|正解・学びのメモ':'再看一处线索 · 解析|Review the evidence|解説を確認');node(box,'p',ex);extra?.(box);
@@ -78,6 +89,59 @@ function match(id,lv,title,q,labels,imgs,choices,ex,extra){
  node(p,'p','每项只能用一次，全部配对后提交。|Use each answer once before submitting.|各選択肢を一度ずつ使ってください。');
  let submit=btn(p,'核对配对|Check pairs|照合する',()=>{submit.remove();mix.forEach((i,j)=>{let r=list.children[j];r.querySelector('select').disabled=true;node(r,'b',+picked[i]===i?'✓':'✗');node(r,'span',id==='w-pose'?choices[i].split('|').map((v,k)=>(animals[i].split('|')[k]||t(animals[i]))+' · '+v).join('|'):choices[i])});finish(p,ids.every(i=>+picked[i]===i),ex,extra,ids.map(i=>choices[picked[i]]))},'primary');submit.disabled=true})
 }
+function museumCases(){
+ function task(id,lv,label,ids,q,opts,correct,ex){
+  const items=ids.split(' ').map(byId);
+  const choices=shuffle(opts); quiz('museum-'+id,lv,label,q,choices,choices.indexOf(opts[correct]),ex,p=>{
+   const g=grid(p,items.length===4?'tiles':items.length===3?'three':'');
+   items.forEach(r=>picture(g,r.img,r.title));
+  },p=>{
+   const links=row(p);
+   items.forEach(r=>link(links,r.title+' · '+r.date,'history.html?record='+encodeURIComponent(r.id)+'#record-title'));
+  });
+ }
+ task('units',0,'剑与鞘|Sword & scabbard|剣と鞘','dp230567 1995.246',
+ '按馆藏条目统计，“有鞘剑”和“匕首与鞘”合计应录入几条？|How many catalogue entries do these two sets represent?|所蔵記録を単位にすると、合計何件？',
+ ['四条，兵刃与鞘分别计数|Four, counting parts|刃と鞘を分けて4件','两条，按各自的馆藏编号计数|Two, by catalogue ID|登録番号ごとに計2件','一条，都带有鞘|One, both have sheaths|鞘付きなので1件'],1,
+ '两馆各著录一条。研究器物构成时，可以在每条之下另记兵刃和鞘，避免把部件数当成馆藏条目数。|Each museum lists one entry. Record components separately within each entry.|各館に1件ずつ。刃と鞘は各記録の内訳にします。');
+ task('tips',1,'三尖一器|Counting points|三尖の数え方','1955.665 1955.664 1955.666 1915.619',
+ '这四条记录中，定名为“三尖矛”的占比是多少？|What share of these entries are labelled three-pointed spears?|三尖の矛と記された資料の割合は？',
+ ['3/4','1/3','1/4'],2,
+ '三尖描述一件器物的形态。四条记录中只有一条定名为三尖矛，占 25%。这个比例只适用于眼前的样本。|Three points belong to one object. One of four entries qualifies, only in this sample.|三つの先端で1件。ここでの4件のうち1件、25％です。');
+ task('ge',1,'戈形辨名|Reading labels|戈の名称','1983.2 1972.155 1937.25 1952.580',
+ '只按这四条定名编码，明确标出礼仪或佩饰属性的有几条？|How many labels explicitly name ritual or ornamental roles?|名称に儀礼または装身の性格が明記されたものは？',
+ ['两条|Two|2件','三条|Three|3件','四条|Four|4件'],0,
+ '兽面纹礼仪戈与戈形佩饰符合条件。另两件仅标作“戈”，用途仍需结合出土环境等材料判断。|The ceremonial ge and pendant qualify. The other two names alone do not establish use.|儀礼用の戈と佩飾の2件。他の2件は名称だけで用途を断定できません。');
+ task('hunt',1,'猎景入画|Hunting scenes|狩猟の図像','1975.62 dp233342 dp233329',
+ '按“承载射猎图像的作品”计数，下列哪种分组保留了载体差异？|How should works showing hunts be grouped by medium?|狩猟図を載せる媒体の違いをどう分類する？',
+ ['三幅画|Three paintings|絵画3点','一件壶、两幅画|One vessel and two paintings|壺1点と絵画2点','三件弓箭实物|Three actual bows|弓の実物3点'],1,
+ '壶上的纹饰与两幅清代绘画都能提供射猎图像。比较表现手法时，还要考虑器表曲面与平面构图的差异。|Compare the curved surface of the vessel with the two flat paintings.|壺の曲面の文様と清代の絵画2点では構図の条件が異なります。');
+ task('bows',0,'弓的归属|Ownership|弓の来歴','dp233091 dp228830',
+ '仅凭定名，哪一件可以标注为乾隆帝御用？|Which title explicitly names imperial use by Qianlong?|名称から乾隆帝御用と分かるのは？',
+ ['两件都是|Both|両方','仅木黑牛角金桃皮弓|Only the black horn bow|黒牛角の弓のみ','仅木吉庆锦纹桦皮乾隆帝御用弓|Only the birch-bark bow naming Qianlong|乾隆帝御用とある樺皮の弓のみ'],2,
+ '“乾隆帝御用”指向具体使用者。另一件的清代断代只能提供时代信息，不能据此确定主人。|A Qing date alone cannot identify an owner.|清代という年代だけでは使用者を特定できません。');
+ task('blades',0,'同式异名|Two sabres|二振りの腰刀','dp234709 dp247436',
+ '两件腰刀定名中的哪组词最能区分它们？|Which words distinguish the two sabres?|二振りの名称で異なる部分は？',
+ ['孔纯、寒锋|Kongchun and Hanfeng|孔純と寒鋒','玉柄、玉柄|Jade hilts|玉柄','金桃皮鞘、金桃皮鞘|Matching scabbard terms|金桃皮鞘'],0,
+ '两件都以“玉柄金桃皮鞘”开头。检索可用共同特征，区分具体藏品则应保留专名和编号。|Shared terms aid search. Keep distinct names and IDs for identification.|共通語で検索し、固有名と番号で個体を識別します。');
+ task('dates',1,'三剑断代|Dating swords|剣の年代','1992.393 dp230196 1915.232',
+ '按馆藏断代从早到晚，哪一组顺序正确？|Which sequence runs from earliest to latest?|年代の古い順は？',
+ ['汉代剑 → 越王剑 → 清代小剑|Han → Yue → Qing|漢 → 越 → 清','越王剑 → 汉代剑 → 清代小剑|Yue → Han → Qing|越 → 漢 → 清','清代小剑 → 汉代剑 → 越王剑|Qing → Han → Yue|清 → 漢 → 越'],1,
+ '越王者旨於赐剑属春秋后期，随后是汉代剑、清代小剑。馆藏编号中的年份不能代替器物断代。|Late Spring and Autumn precedes Han, then Qing. Accession numbers do not date manufacture.|春秋後期、漢、清の順。登録番号を製作年代と混同しないようにします。');
+ task('armor',1,'甲与像|Armour in art|甲冑と像','1915.626 1958.335 1918.560',
+ '研究武士形象中的甲胄表现，按题名应先选哪些材料？|Which titles identify depictions of armoured warriors?|甲冑を着た武士の表現を調べる資料は？',
+ ['只选礼仪服饰|The ceremonial garment only|礼服のみ','三件都当作出土甲胄|All three as excavated armour|すべて出土甲冑','金属甲与皮甲武士形象|Both warrior figures|金属甲と革甲の武士像'],2,
+ '两件武士形象可比较甲胄的视觉表现。礼仪服饰可另作服饰研究，不能把三者都计为甲胄实物。|Both figures show armour. A garment and two figures are not three suits of armour.|武士像2件は甲冑表現の資料です。礼服とは区別します。');
+ task('figures',2,'人物与剑|Figure studies|人物と剣','1938.12 1918.544 1964.193',
+ '要判断三件人物作品中是否出现剑，怎样标注便于复核？|How can sword presence be documented reliably?|剣の有無を検証できる記録方法は？',
+ ['逐件核图，记录可见位置，遮挡处标为不明|Check each image, note location and flag uncertainty|各図の位置を記録し、不明も区別','按人物身份推定都持剑|Infer from identity alone|身分だけで推定','题名不含剑就记作无剑|Use title absence as proof|題名に剣がなければ無し'],0,
+ '“持剑人物”直接点明器械，另两件以人物命名。核图时要区分“未见”“看不清”和“题名未提”。|Separate what is absent, unclear or simply unnamed.|見当たらない場合、判別不能、題名での省略を区別します。');
+ task('sample',2,'样本边界|Sample limits|標本の範囲','dp233091 dp234709 dp247436',
+ '这组三件清宫武备中有两件腰刀，可以得出什么结论？|Two of these three items are sabres. What follows?|3件中2件が腰刀です。何が言える？',
+ ['清军三分之二的人佩刀|Two thirds of Qing troops wore sabres|清軍の3分の2が帯刀','本组条目中腰刀占三分之二|Sabres make up two thirds of this selection|この3件では腰刀が3分の2','清宫所有武备中腰刀占三分之二|Two thirds of all palace arms were sabres|清宮武具全体の3分の2が腰刀'],1,
+ '这里只选了一张弓、两件腰刀。要估计整个馆藏的构成，还需明确收录范围、抽样方式和重复条目的处理办法。|One bow and two sabres describe this selection only. Broader claims require a sampling plan.|弓1件と腰刀2件の比率です。全体を論じるには抽出方法の検討が必要です。');
+}
+
 function historyDeck(){
  topic='图像与年代|Images and dates|図像と年代';
  const labels=['马王堆《导引图》','棍术技击图漆盘|Lacquer plate|漆盤','棍术泥俑|Clay figurine|泥人形','拳术纹青花瓷壶|Porcelain pot|青花磁器壺'],imgs=[han,...['dongwu','tang','porcelain'].map(i=>byId(i).img)];
@@ -86,6 +150,7 @@ function historyDeck(){
  match('h3',1,'史料配对|Source pairs|史料照合','为每件材料选择最适合研究的问题|Match each object to a research question|各史料に合う研究課題を選ぶ',labels,imgs,['平面上多种姿态如何排列？|How are poses arranged on a flat sheet?|平面上の姿勢の配置は？','盘心怎样安排两人关系？|How are two figures placed in a dish?|盤の中央の二人の関係は？','立体人物如何表现姿态？|How does sculpture capture posture?|立体像は姿勢をどう示すか？','曲面纹饰如何组织拳姿？|How are poses arranged on a curved vessel?|曲面に拳の姿をどう配すか？'],'先辨载体，再确定观察单位。平面、盘心、立体与曲面限制了可见范围。|The medium defines what is visible and what can be counted.|平面、盤面、立体、曲面によって観察できる範囲が異なります。');
  quiz('h4',2,'三证合读|Three sources|三資料を読む','并读三份材料，哪项结论可由现有证据支持？|Which claim do these three sources support?|三つの資料から裏付けられるのは？',['不同年代可见动物意象，表达媒介有别|Animal imagery recurs across media and periods|時代や媒体を越えて動物のイメージが見られる','清代仅改名，完整保留了汉代的编排|Qing editors only renamed the Han sequence|清代は漢代の順序を維持し名称だけ変えた','图像传授在先，口授始于近代|Oral teaching began in modern times|口伝は近代に始まった','两份古籍足以确定现代演示的顺序|Both old sources establish the modern sequence|古い二資料で現代の順序を確定できる'],0,'A 可比较动物意象与媒介。B 缺少历代版本衔接。C 图像留存不能给口授定年。D 单幅姿态缺少前后次序，虎戏动画为当代创作。|A compares imagery and media. B lacks intervening editions. C surviving images cannot date oral teaching. D still poses lack sequence and the animation is a modern interpretation.|Aは動物表現と媒体の比較。Bは中間の版本が不足。Cは図から口伝の開始を特定できません。Dは順序が不明で、映像は現代の創作です。',p=>{let r=grid(p,'three');picture(r,han,labels[0]);picture(r,book+'tiger.png','《万寿仙书》虎戏图|Qing Tiger image|清の虎戯図');let a=node(r,'div');film(a,WushuClips.vid_wuqin_01_huxi.src);node(a,'p','虎戏 · AI 卡通演示|Tiger · AI animation|虎戯・AIアニメ')})
  addHanResearch();
+ museumCases();
 }
 const excerpts=['低头捻拳','转头顾尾','左右摆脚','一只脚','如鸟飞'];
 const gloss=['低头与握拳表现虎的威势。|Lowered head and clenched fists evoke a tiger’s power.|頭と拳で虎の威勢を表します。','回头望向身后，借鹿回顾表现转向。|Looking back evokes a deer turning.|振り返る鹿の姿を表します。','留意左右摆动与熊的体态。|Side-to-side shifts evoke a bear.|左右の揺れと熊の姿に注目します。','一脚抬起，借支撑变化写猿的轻捷。|A raised foot suggests the ape’s agility.|片足を上げて猿の身軽さを示します。','借飞翔形容展翅的形态。|Flight evokes spreading wings.|飛翔を翼の広がりに重ねます。'];
@@ -134,7 +199,7 @@ function baduan(){
 }
 function addHanResearch(){
  const pics=p=>picture(p,han,'马王堆《导引图》');
- quiz('d1',0,'观察单位|Units|観察単位','统计画中屈身人物的比例，分母应选什么？|What denominator measures the share of bending figures among classifiable figures?|判別可能な人物のうち前屈した割合の分母は？',['全图题记数|All captions|題記数','可判断躯干姿态的人物数|Figures with readable trunk posture|上体を判別できる人数','所有手臂轮廓数|All arm outlines|腕の輪郭数','现代复原动作数|Modern reconstructions|現代の復元数'],1,'一人一条记录，另报无法判断的人数。把残损人物记成直立会压低屈身比例。|Record each person once. Report unknowns separately. Coding damage as upright biases the ratio down.|一人一件とし、不明は別記。欠損を直立とすると割合が低くなります。',pics);
+ quiz('d1',0,'观察单位|Units|観察単位','统计画中屈身人物的比例，分母应选什么？|What denominator measures the share of bending figures among classifiable figures?|判別可能な人物のうち前屈した割合の分母は？',['全图题记数|All captions|題記数','可判断躯干姿态的人物数|Figures with readable trunk posture|上体を判別できる人数','所有手臂轮廓数|All arm outlines|腕の輪郭数','现代复原动作数|Modern reconstructions|現代の復元数'],1,'一人一条记录，另报无法判断的人数。把残损人物记成直立会压低屈身比例。|Record each person once. Report unknowns separately. Coding damage as upright biases the ratio down.|一人一件とし、不明は別記。欠損を直立とすると割合が低くなります。',pics,p=>btn(p,'换件文物试试 · 剑与鞘 →|Try counting museum entries →|剣と鞘で試す →',()=>{pos=deck.findIndex(a=>a.id==='museum-units');render();root.scrollIntoView()}));
  quiz('d2',1,'残损标注|Missing data|欠損','某人物手旁残损，无法确认是否持物，如何编码便于复核？|Damage obscures a hand. How should object presence be coded?|手元が欠損した人物の持物をどう記録しますか？',['无持物|Absent|なし','参照邻人填入|Copy neighbour|隣の像で補う','不明，附局部位置和原因|Unknown with location and reason|不明とし位置と理由を記録','从统计表删除该人物|Delete the figure|人物を削除'],2,'未见与确认没有含义不同。为“有、无、未知”分别编码，保留原图位置可供第二人复核。|Use present, absent and unknown codes. Keep coordinates for independent review.|有・無・不明を区別し、別の人が確認できるよう位置を残します。',pics);
  quiz('d3',2,'数字研究|Research|デジタル研究','比较全图不同身体姿态的分布，哪套标注方案最可复核？|Which scheme best supports replicable pose analysis?|姿勢分布を再検証できる方法は？',['以衣色划组推算运动强度|Infer intensity from clothing|衣色から強度を推定','人物编号，记录肢体方向、姿态与可见器物|Index figures and code orientation, pose and objects|人物番号と四肢の向き・姿勢・器物を記録','以现代功法名称代替姿态字段|Use modern exercise names as pose labels|現代の功法名で分類','合并数字补绘与原始图像后统计|Pool reconstructions with original traces|復元と原図を合算'],1,'编号让标注可以回到原图。衣色不能直接测量强度，现代名称会预设分类，补绘应分层记录。|IDs link observations to the source. Colour cannot measure effort. Modern names impose categories. Keep reconstruction separate.|番号で原図に戻れます。色から強度は測れず、現代名は分類を先取りします。補筆は別層に記録します。',pics)
 }
