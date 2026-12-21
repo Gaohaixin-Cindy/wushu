@@ -69,7 +69,7 @@
 </style>
 <link rel="stylesheet" href="css/action-flow.css"><link rel="stylesheet" href="css/daily.css"></head>
 
-<body class="antialiased"><a class="skip-link" href="#main-content">跳转到主要内容</a><header class="site-header" id="site-header">
+<link rel="stylesheet" href="guide23.css?v=plan24"><body class="antialiased"><a class="skip-link" href="#main-content">跳转到主要内容</a><header class="site-header" id="site-header">
     <div class="shell header-inner">
       <a href="index.html" class="brand" aria-label="卷间武韵：首页">
         <span class="brand-mark serif" aria-hidden="true">武</span>
@@ -93,7 +93,7 @@
   <div class="g-grid"><a class="vol3" href="practice.html?group=baduanjin#practice-panel"><article><small>01</small><strong class="serif">八段锦</strong><p>逐式看分解画面，自选对照帧。摄像头体验可跳过。</p></article></a><a class="vol3" href="practice.html?group=wuqin#practice-panel"><article><small>02</small><strong class="serif">五禽戏</strong><p>选一禽，看古图与卡通演示，再试试辨认画中姿态。</p></article></a></div></section>
 <div class="practice-entries" id="practice-entries" role="tablist" aria-label="选择导引功法"></div>
 <section class="practice-panel" id="practice-panel" role="tabpanel"><div class="panel-heading"><h2 class="serif" id="practice-title"></h2><span class="panel-count" id="practice-count"></span></div><p class="context-note" id="context-note"></p><div class="action-tabs" id="action-tabs" role="group" aria-label="选择动作或观察片段"></div>
-<nav class="section-jump" aria-label="学习区域跳转"><a href="#book-heading">古籍图文</a><a href="#demo-heading">演示视频</a><a href="#steps-region" data-region="steps-region"><span data-i18n-ignore data-tr="数字动作长卷|Movement scroll|動作絵巻">数字动作长卷</span></a><a href="#body-read" data-region="body-read"><span data-i18n-ignore data-tr="身体观察|Body study|身体観察">身体观察</span></a><a href="#match" data-region="match"><span data-i18n-ignore data-tr="古画动起来|Animate the print|古図を動かす">古画动起来</span></a><a href="#pose-region" data-region="pose-region">姿态互动</a><a href="#lecture-region" data-region="lecture-region">动作讲解</a><a href="#culture" data-region="culture"><span data-i18n-ignore data-tr="人文小知识|Cultural note|文化メモ">人文小知识</span></a><a href="#knowledge-region">研习题</a></nav><div class="source-video-grid"><section class="practice-block" aria-labelledby="book-heading"><h3 class="serif" id="book-heading"><span class="block-num">01</span>古籍图文</h3>
+<nav class="section-jump" aria-label="学习区域跳转"><a href="#book-heading">古籍图文</a><a href="#demo-heading">演示视频</a><a href="#steps-region" data-region="steps-region"><span data-i18n-ignore data-tr="数字动作长卷|Movement scroll|動作絵巻">数字动作长卷</span></a><a href="#body-read" data-region="body-read"><span data-i18n-ignore data-tr="身体观察|Body study|身体観察">身体观察</span></a><a href="#match" data-region="match"><span data-i18n-ignore data-tr="印章小问|Seal quiz|印の問い">印章小问</span></a><a href="#pose-region" data-region="pose-region">姿态互动</a><a href="#lecture-region" data-region="lecture-region">动作讲解</a><a href="#culture" data-region="culture"><span data-i18n-ignore data-tr="人文小知识|Cultural note|文化メモ">人文小知识</span></a><a href="#knowledge-region">研习题</a></nav><div class="source-video-grid"><section class="practice-block" aria-labelledby="book-heading"><h3 class="serif" id="book-heading"><span class="block-num">01</span>古籍图文</h3>
 <!-- 【此处替换为本地下载的典籍图片】groups.actions.images 使用 assets/image/ 相对路径，并同步登记来源。 -->
 <img class="book-image" id="book-image" alt=""><div class="book-switch" id="book-switch"></div><button class="practice-button" id="enlarge-book">放大查看图文</button><p class="source-copy" id="book-source"></p><a class="source-link" id="book-source-link" target="_blank" rel="noopener noreferrer">来源网站／参考入口 ↗</a><p class="media-note" id="book-error" role="status"></p><div id="excerpt" class="scroll-quote" data-i18n-ignore></div></section>
 <section class="practice-block" aria-labelledby="demo-heading"><h3 class="serif" id="demo-heading"><span class="block-num">02</span>演示视频</h3><p class="source-copy" id="demo-title"></p>
@@ -105,7 +105,7 @@
 <section id="pose-region" class="practice-block pose-block" aria-labelledby="pose-heading"><h3 class="serif" id="pose-heading"><span class="block-num">05</span>姿态互动 · 基础对照</h3><p class="pose-intro">先将上方视频暂停在人物清晰的时刻，点击“设为对照帧”，再开启摄像头。只比较所选部位的二维关节外形，提示“动作对齐／存在偏移”；不做评分，不判断发力、呼吸或练习是否安全。</p>
 <!-- MediaPipe Pose：开启摄像头，对比用户姿态和标准导引动作，给出简单文字提示（动作对齐/偏移）。本项目视频未经专业标准核验，因此实际参照标为“演示对照帧”，不可作为动作认证。使用官方 FilesetResolver + PoseLandmarker，IMAGE / VIDEO 分别处理对照帧与摄像头。 -->
 <div class="pose-layout"><div><p class="view-label">演示对照帧 · 不是专业标准模板</p><div class="pose-view"><canvas id="reference-canvas" class="reference-canvas" hidden></canvas><span class="pose-placeholder" id="reference-placeholder">从上方演示中选一个清晰时刻</span></div><div class="pose-tools"><button class="practice-button" id="capture-reference">设为对照帧</button><span class="pose-detail" id="reference-time"></span></div></div><div><p class="view-label">摄像头画面 · 镜像预览</p><div class="pose-view"><video id="camera-video" autoplay muted playsinline></video><canvas id="camera-overlay" class="pose-overlay"></canvas><span class="pose-placeholder" id="camera-placeholder">摄像头尚未开启</span></div><div class="pose-tools"><button class="practice-button primary" id="camera-start">开启摄像头</button><button class="practice-button" id="camera-stop" disabled>关闭摄像头</button></div></div></div>
-<div class="pose-tools"><label for="pose-part">比较部位 <select id="pose-part"><option value="arms">手臂</option><option value="trunk">躯干</option><option value="legs">下肢</option></select></label><label><input type="checkbox" id="mirror-compare" checked> 左右镜像对照</label></div><div class="pose-result" id="pose-result" role="status" aria-live="polite">先设置对照帧；识别不清晰时会提示重新选帧，不猜测动作。</div><p class="pose-detail">摄像头仅在点击后请求权限；画面在浏览器内处理，不上传、不保存。首次使用需联网加载 MediaPipe 与模型。推荐通过 localhost 或 HTTPS 打开；权限被拒绝或设备不支持时，仍可观看视频和答题。</p><p class="pose-detail"><a class="source-link" href="https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker?tab=Web" target="_blank" rel="noopener noreferrer">MediaPipe 官方接入说明 ↗</a></p></section>
+<div class="pose-tools"><label for="pose-part">比较部位 <select id="pose-part"><option value="arms">手臂</option><option value="trunk">躯干</option><option value="legs">下肢</option></select></label><label><input type="checkbox" id="mirror-compare" checked> 左右镜像对照</label></div><div class="pose-result" id="pose-result" role="status" aria-live="polite">先设置对照帧；识别不清晰时会提示重新选帧，不猜测动作。</div><p class="pose-detail">摄像头仅在点击后请求权限；画面在浏览器内处理，不上传、不保存。MediaPipe 与模型随本站加载。推荐通过 localhost 或 HTTPS 打开；权限被拒绝或设备不支持时，仍可观看视频和答题。</p><p class="pose-detail"><a class="source-link" href="https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker?tab=Web" target="_blank" rel="noopener noreferrer">MediaPipe 官方接入说明 ↗</a></p></section>
 
 <!-- 五禽戏使用讲解与选择题；同时展示长卷和古今图像对照。 -->
 <section class="practice-block lecture-block" id="lecture-region" aria-labelledby="lecture-heading" hidden><h3 class="serif" id="lecture-heading"><span class="block-num">05</span>动作观察与讲解</h3><p class="lecture-lead" id="lecture-lead"></p><div class="lecture-points" id="lecture-points"></div><p class="source-copy">本区为结合图像开展观察的学习提示，不是对具体古谱动作的完整复原，也不提供发力、呼吸或功效判定。</p></section>
@@ -158,8 +158,8 @@ function answerKey(){return groupId+':'+actionId;}
 // 官方 MediaPipe Tasks Vision Web 接入；按需下载，JS 与 WASM 固定同一版本。
 // 识别在本机完成；不上传摄像头帧，也不将检测结果保存进 localStorage。
 const VISION_VERSION='0.10.18';
-const VISION_BASE='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+VISION_VERSION;
-const MODEL_URL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const VISION_BASE='./vision';
+const MODEL_URL='./vision/pose.task';
 let imageModel=null,cameraModel=null,modelPromise=null,reference=null,stream=null,cameraGeneration=0,rafId=0,lastFrame=-1,lastTick=0,starting=false,lastMessage='';
 function poseMessage(message){if(message!==lastMessage){text('pose-result',message);lastMessage=message;}}
 // Download the shared weights once. The live detector is only needed after opt-in.
@@ -174,7 +174,7 @@ async function ensureModels(live=false){
      return response.arrayBuffer();
     })
    ]);
-   const files=await FilesetResolver.forVisionTasks(VISION_BASE+'/wasm');
+   const files=await FilesetResolver.forVisionTasks(VISION_BASE);
    const create=runningMode=>PoseLandmarker.createFromOptions(files,{
     baseOptions:{modelAssetBuffer:new Uint8Array(weights.slice(0)),delegate:'CPU'},
     numPoses:2,minPoseDetectionConfidence:.6,minPosePresenceConfidence:.6,minTrackingConfidence:.6,runningMode
@@ -223,6 +223,8 @@ if(requestedGroup==='daoyin'){
  location.replace(/^d[123]$/.test(q)?'history.html?study='+q+'#study':'history.html?record=daoyin#record-title');
 }
 selectGroup(groups.some(g=>g.id===requestedGroup)?requestedGroup:'baduanjin');const requestedAction=requested.get('action');if(group().actions.some(a=>a.id===requestedAction)){actionId=requestedAction;renderAction();}
+ window.addEventListener('popstate',()=>{const q=new URLSearchParams(location.search),id=q.get('group'),a=q.get('action');if(!id||!groups.some(g=>g.id===id))return
+ window.restoring23=true;try{selectGroup(id);if(group().actions.some(x=>x.id===a)){actionId=a;renderAction()}}finally{window.restoring23=false}});
 
 </script>
   <div class="toast" id="placeholder-notice" role="status" aria-live="polite" hidden></div>
@@ -264,5 +266,5 @@ selectGroup(groups.some(g=>g.id===requestedGroup)?requestedGroup:'baduanjin');co
 <script src="js/enhance.js"></script>
 <script src="js/locales.js?v=sources2"></script>
 <script>Object.assign(window.WUSHU_LOCALES,{"研习题": ["Study tasks", "研習問題"]})</script><script>Object.assign(window.WUSHU_LOCALES,{"卷间武韵": ["Wushu in the Pages", "巻間武韻"], "追寻属于中国人的身体文化记忆": ["Exploring Chinese embodied cultural memory", "中国の身体文化の記憶をたどる"], "清代《万寿仙书》节录": ["Wanshou Xianshu · Qing dynasty", "清代『万寿仙書』抜粋"], "看古图与演示": ["View drawing & film", "古図と映像を見る"], "低头时，手又是什么形状？在古图里找一找，画家怎样用人的姿态表现虎的神气。": ["Look at the lowered head and the shape of the hands. How does a human figure suggest a tiger?", "頭の傾きと手の形に注目。人の姿に虎らしさがどう表れていますか。"], "人没有鹿尾，“顾尾”要怎么看？留意图中人物的视线与肩膀朝向。": ["Humans have no deer tail. What does looking back mean here? Follow the gaze and shoulders.", "人には鹿の尾がありません。「顧尾」を視線と肩の向きから読みましょう。"], "“左右”写出了交替的节奏。一幅静止的图，能让你看见几次变化？": ["The words suggest an alternating rhythm. How much of it can a single picture show?", "「左右」は交互のリズム。静止画からはどこまで読み取れますか。"], "这三个字把注意力引向了脚。看看古图里哪只脚着地，再想想画面怎样表现轻巧。": ["Which foot touches the ground? Look for the artist’s way of suggesting lightness.", "どちらの足が地面についていますか。軽やかさを示す工夫を探しましょう。"], "一个“如”字，把人的手臂和鸟的翅膀连在了一起。古图中的双臂是怎样展开的？": ["The word “like” connects arms to wings. How does the drawing show that resemblance?", "「如」の一字が腕と翼を結びます。古図の両腕はどう広がっていますか。"], "封面为 AI 创作插画": ["AI-generated cover illustrations", "表紙はAIによる創作画"], "武脉溯源": ["History & Sources", "武術の歴史と史料"], "习武观影": ["Digital Performances", "デジタル演武"], "卷三 · 导引": ["III · Daoyin", "巻三・導引"], "武身习练": ["Guided Practice", "養生導引を学ぶ"], "虎伸腰，鹿回首，人怎样学？": ["How do people echo animal gestures?", "虎の伸び、鹿の振り返りをどう写す？"], "点画中标记，读《万寿仙书》里的五禽戏。逐禽观看卡通短片，或从八段锦中选一式，定格观察自己的姿态。": ["Explore the Five Animals in Wanshou Xianshu. Watch each animation or choose a Baduanjin frame to compare with your pose.", "絵の印から『万寿仙書』の五禽戯へ。動物別の映像を見たり、八段錦の一場面と自分の姿勢を比べたりできます。"], "武礼存思": ["Culture & Reflections", "武術文化と思索"], "八段锦": ["Baduanjin", "八段錦"], "逐式看分解画面，自选对照帧。摄像头体验可跳过。": ["Study each form and choose a reference frame. Camera optional.", "各式を分解して比較場面を選択。カメラは任意です。"], "五禽戏": ["Five Animals", "五禽戯"], "选一禽，看古图与卡通演示，再试试辨认画中姿态。": ["Choose an animal, compare the print and animation, then identify the pose.", "動物を選び、古図とアニメを見比べて姿勢を読み解きます。"]})</script><script src="js/flow-data.js"></script><script src="js/i18n.js"></script><script src="js/study.js?v=scroll2"></script>
-<script src="js/action-flow.js?v=daily&x="></script><script src="js/daily-data.js"></script><script src="js/daily.js"></script></body>
+<script src="js/action-flow.js?v=23?v=plan24&x="></script><script src="js/daily-data.js?v=plan24"></script><script src="js/daily.js?v=plan24"></script><script src="js/bridge.js?v=plan24"></script></body>
 </html>

@@ -1,0 +1,45 @@
+#way23{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;width:min(1170px,92%);margin:14px auto 0;color:#31584a;font:15px/1.6 "Microsoft Yahei",sans-serif}
+#way23 button,#way23 a{background:transparent;color:inherit;cursor:pointer;border:0;padding:4px 0;text-decoration:none;font:inherit}
+#way23 button{color:#943f24;font-weight:600}#way23 span{border-left:1px solid #cfc8ae;padding-left:16px}
+#way23 a:last-child{margin-left:auto}#way23 a:hover{text-decoration:underline}
+#way23 .float23{position:fixed;bottom:20px;left:12px;background:#fffaf0;box-shadow:0 4px 18px #143b302b;padding:8px 14px;border-radius:22px;z-index:90}
+#volumes{scroll-margin-top:95px}
+#paths23{display:grid;grid-template-columns:repeat(4,1fr);background:#fbf9f0;border:1px solid #d5cfbb;border-radius:14px;padding:18px 0;margin:22px auto;color:#22473d}
+#paths23 div{padding:0 20px;border-left:1px solid #e4dac5}#paths23 div:first-child{border:0}
+#paths23 b{display:block;color:#994526;font:600 17px/2 serif}
+#paths23 a{display:inline-block;margin-right:14px;font-size:15px;line-height:2.2;color:#23483d;text-decoration:none}
+#paths23 a:hover{color:#a44228;text-decoration:underline}
+.lineage{border-top:1px solid #dcd4bf;margin:14px 0;padding-top:12px}.lineage h3{font:600 22px/1.5 SimSun,serif;margin:0 0 18px}.lineage strong{color:#9b492e;letter-spacing:.11em;font-size:14px}.lineage p{line-height:1.9;margin:4px 0 16px;font-size:16px}
+.mirror h1{margin:6px 0;font-size:clamp(34px,4vw,52px)}.mirror h2{font-size:26px;margin:10px 0}.mirror p{font-size:15px;line-height:1.8;color:#536357}
+.mirror .twin{display:grid;grid-template-columns:1fr 1.18fr;gap:20px;margin:18px 0}
+.mirror .twin section,#scrolls,#report{min-width:0;padding:20px;background:#fffcf4;border:1px solid #d8d4bd;border-radius:16px}
+.mirror .row{margin:10px 0;gap:8px}.mirror button,.mirror select{font-family:inherit;line-height:1.5;padding:8px 12px;font-size:15px;max-width:100%}
+.mirror .on{background:#235345;color:white}.mirror [hidden]{display:none!important}
+.mirror canvas,.mirror #old{display:block;width:100%;border-radius:9px;margin:10px 0}.mirror #screen,.mirror #old{height:clamp(240px,24vw,345px);object-fit:contain;background:#f0ecdf}
+#stills{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#stills button{padding:3px;font-size:12px}#stills img{width:100%;display:block}
+#nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#nums div{background:#eff2e9;padding:10px;border-radius:6px;font-size:14px}#nums strong{display:block;font-size:19px}
+#scrolls>div{display:flex;overflow:auto;gap:12px}#scrolls figure{flex:1 0 145px;margin:8px 0}#scrolls img{width:100%;height:240px;object-fit:contain}#scrolls{text-align:center;margin-top:15px}
+#report{scroll-margin-top:12px}#msg{color:#97472b;font-size:14px}#gest{width:auto;accent-color:#245447}
+@media(max-width:800px){#paths23{grid-template-columns:1fr 1fr;row-gap:12px}#paths23 div{padding:0 12px}#paths23 a{font-size:14px}.mirror .twin{grid-template-columns:1fr}.mirror .twin section,#report{padding:12px}#nums{grid-template-columns:1fr 1fr}#way23{gap:5px 10px;font-size:14px}.mirror select{max-width:100%}#way23 span{padding-left:8px}}
+
+#way23.belowHeader{margin-top:0;padding-top:calc(var(--site-header-height,100px) + 12px)}
+body #way23.belowHeader+main{padding-top:12px!important}
+#way23{min-height:34px}
+.mirror #scrolls img{background:#f0ecdf}
+.mirror #old{cursor:zoom-in}
+#scrolls figure:only-child img{height:62vh}
+header a[aria-current=page]{color:#954026}
+#daily .plan24{background:#fffcf4;border:1px solid #cecdb8;border-radius:18px;padding:clamp(16px,3vw,38px);margin:16px 0 22px}
+#daily .plan24 h2:focus{outline:none}#daily .plan24 h2{font-size:clamp(24px,3vw,36px);margin:8px 0;color:#204a3f}
+#daily .plan24 p{margin:8px 0;line-height:1.8}
+.plan24 .steps24{display:grid;grid-template-columns:1fr 2fr 1fr;gap:14px;margin:20px 0}
+.plan24 .steps24>div{padding:16px;border-radius:10px;background:#eef2e8;border-top:3px solid #618372;min-width:0}
+.plan24 .steps24>div:nth-child(2){background:#f8eedb;border-color:#af633d}
+.plan24 .steps24 b{display:block;color:#8c4227;font-size:17px}
+.plan24 .steps24 a{display:block;background:#fffaf1;margin-top:8px;padding:10px;border:1px solid #decead;border-radius:8px;line-height:1.6}
+.plan24 .steps24 small{display:block;color:#475c54}
+.plan24 .steps24 a:hover{border-color:#9c4829}
+#daily .plan24 .links{margin:12px 0}
+#daily .plan24 .links button{margin:0}
+#daily details>summary{cursor:pointer}
+@media(max-width:760px){.plan24 .steps24{grid-template-columns:1fr;gap:8px}.plan24 .steps24>div{padding:12px}}
