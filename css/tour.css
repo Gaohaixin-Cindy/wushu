@@ -1,0 +1,38 @@
+:host{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));right:16px;max-width:calc(100vw - 32px);width:max-content;display:block;z-index:85;font:14px/1.65 "Microsoft YaHei",sans-serif;letter-spacing:0;color:#1c3d33;text-align:left}
+*{box-sizing:border-box}aside{display:grid;justify-items:end;gap:8px}
+button,a{font:inherit;color:inherit;white-space:nowrap;cursor:pointer;border:none;background:none;text-decoration:none;padding:0}
+section,aside>div{border:1px solid #d6cab2;box-shadow:0 3px 20px #0c231d30;background:#fffbef}
+section{max-height:65dvh;overflow:auto;width:min(305px,85vw);padding:16px 18px;border-radius:9px}
+header,aside>div{display:flex;align-items:center;justify-content:space-between}
+header b{font:600 19px "Noto Serif SC",SimSun,serif}
+#exit{font-size:13px;color:#87402a}
+p{color:#50665f;margin-block:12px}
+.step,.all{display:block;padding:6px 9px;border-radius:4px}
+.step:hover,.step[aria-current]{background:#e7ecdf;color:#753418}
+.all{color:#923f29;margin-top:10px;border-top:1px solid #e4deca}
+aside>div{border-radius:20px;overflow:hidden}
+aside>div>*{padding:7px 14px}
+aside>div a{background:#234a40;color:white}
+button:hover,a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #c5672a;outline-offset:-3px}
+@media(max-width:650px){:host{font-size:13px;bottom:max(9px,env(safe-area-inset-bottom));right:9px}aside>div>*{padding:6px 10px}}
+:host([data-stage]){bottom:auto;top:94px}
+@media(max-width:650px){:host([data-stage]){top:67px}}
+:host([data-stage]) aside>div{grid-row:1}
+:host([data-museum]){right:auto;left:15px;bottom:auto;top:calc(50% + 80px)}
+:host([data-museum]) aside{justify-items:start}
+:host([data-museum][data-popup]){top:auto;bottom:12px}
+
+
+:host([data-court]){left:3%;right:auto;top:96px}
+:host([data-court]) aside{justify-items:start}
+:host([data-off]){display:none}
+@media(max-width:720px){:host([data-court]){top:68px;left:4%}}
+@media(max-height:560px) and (orientation:landscape){:host([data-court]){top:53px}}
+@media(max-width:560px){:host([data-court]){top:116px}}
+@media(max-width:560px) and (orientation:landscape){:host([data-court]){top:99px}}
+@media(max-width:720px) and (orientation:portrait){
+ :host([data-film]){position:relative;flex:none;top:auto;right:auto;margin:6px 10px 6px auto;height:35px;width:min(305px,85vw);pointer-events:none}
+ :host([data-film]) :is(aside>div,section){pointer-events:auto}
+}
+@media(max-height:560px){:host([data-stage]) section{max-height:calc(100dvh - 160px)}}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b19">
+<title>山水演武场｜卷间武韵</title>
+<link rel="stylesheet" href="lingnan/player.css?v=touch2"></head>
+<body><main>
+<header>
+<a class="brand" href="theatre.html?item=nanquan"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4l-8 8 8 8"/></svg>山水演武场</a>
+<div class="heading"><h1></h1><i></i><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="switch" aria-label="切换武术项目和观演场景"></select></div>
+<div class="actions"><a id="raw" href="watch.html">观看原片 ↗</a><button id="expand" title="沉浸观看" aria-label="沉浸观看"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><span>沉浸观看</span></button></div>
+</header>
+<div class="room">
+<canvas aria-label="三维演武场，拖动可小幅转动视角，滚轮调节远近"></canvas>
+<video id="packed" hidden playsinline muted preload="auto"></video>
+<video id="baked" hidden playsinline muted preload="none"></video>
+<div id="boot"><b>山水演武场</b>正在载入演示画面…</div>
+<div role="status" id="tip"></div><button hidden id="exit">退出沉浸</button>
+</div>
+<footer>
+<div id="seek"><input id="scrub" type="range" aria-label="演示进度" min="0" max="360" value="0" step="1" style="--pct:0%"></div>
+<div id="marks" aria-label="定格六个关键动作"></div>
+<div class="row">
+<button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z"/></svg></button><span id="clock"><span>00:00</span><em> / 00:15</em></span>
+<div class="modes" role="group" aria-label="播放速度"><button data-rate=".25">¼×</button><button data-rate=".5">½×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+<button id="loop" aria-label="循环播放" title="循环播放" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 11V9a4 4 0 0 1 4-4h13l-3-3M17 8l3-3M21 13v2a4 4 0 0 1-4 4H4l3 3M7 16l-3 3"/></svg></button>
+<button id="mute" aria-label="开启原声" title="开启原声"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="M16 9l6 6m0-6l-6 6"/></svg></button>
+<span id="track">拖动环视 · 滚轮缩放 · 点击动作定格</span>
+<button id="reset" aria-label="视角复位" title="视角复位"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>视角复位</span></button>
+<button id="quality">切至流畅版</button>
+</div>
+<small>卷间武韵　·　AI 数字人演示　·　艺术配景不代表发源地</small>
+</footer></main>
+<script src="museum/three.js"></script><script src="lingnan/start.js?v=route2"></script><script src="js/tour.js"></script></body></html>

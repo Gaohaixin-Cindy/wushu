@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中国武术数字博物馆 · 卷间武韵</title><meta name="theme-color" content="#102e28">
+<link rel="stylesheet" href="museum/museum.css"></head>
+<body>
+<header>
+<button id="back" title="返回上一步">← <span>上一步</span></button>
+<a class="brand" href="index.html"><i>武</i><b>中国武术数字博物馆</b></a>
+<nav><button id="free" class="active">自由探索</button><button id="routes">主题导览</button></nav>
+<div id="tools"><a href="workshop.html#library">二维典藏</a><button id="help" aria-label="操作指南">?</button><button id="full" title="切换全屏" aria-label="切换全屏">⛶</button></div>
+</header>
+<main>
+<section id="view">
+<canvas id="world" tabindex="0" aria-label="三维空间，拖动环顾，滚轮缩放，点击展柜或地面"></canvas>
+<div id="marks"></div>
+<div id="loading">正在入馆…</div>
+<div id="visit">
+<div id="subnav"></div>
+<div id="foot"></div>
+<div id="pad"><button id="auto">▷　自动漫游</button><button id="home" aria-label="复位视角" title="复位视角">◎</button></div>
+<div id="mini"><button id="toggleMap">展馆舆图 <span>−</span></button>
+<div class="plan"><button data-room="5">武学藏书阁</button>
+<div><button data-room="1">金戈初鸣</button><button data-room="2">剑影千年</button><button data-room="3">弓开如月</button></div>
+<button data-room="0" class="pool">庭院</button>
+<button data-room="4">导引养形</button><button data-room="6">武艺长廊</button></div></div>
+<div id="zoom"><button data-zoom="1" aria-label="放大">＋</button><button data-zoom="-1" aria-label="缩小">−</button></div>
+</div>
+<div id="detail" hidden></div>
+</section>
+<aside id="info" hidden></aside>
+</main>
+<dialog id="popup"><div id="content"></div><button class="close" aria-label="关闭">×</button></dialog>
+<div id="toast" role="status"></div>
+<script src="museum/three.js"></script><script src="museum/catalog.js"></script>
+<script src="museum/surface.js"></script><script src="museum/images.js"></script><script src="museum/objects.js"></script>
+<script src="museum/notes.js"></script><script src="museum/space.js"></script><script src="museum/visit.js"></script>
+<script src="js/tour.js"></script></body></html>

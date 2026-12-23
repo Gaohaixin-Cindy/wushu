@@ -5,7 +5,7 @@
  window.inkStore={read,save}
  window.inkCollect=(id,k='bag')=>{const s=read();s[k]=[...new Set([...(s[k]||[]),id])];if(save(s)){
  const n=document.createElement('div');n.style='position:fixed;bottom:12%;left:50%;transform:translateX(-50%);background:#234d41;color:white;z-index:999;padding:10px 20px;border-radius:10px';n.textContent=tr(k==='bag'?'已收入武藏囊|Collected|収集しました':'已记入手札|Logged|記録しました');document.body.append(n);setTimeout(()=>n.remove(),1800)}}
- const page=location.pathname.split('/').pop().split('.')[0]||'index'
+ const page=location.pathname.split('/').pop().split('.')[0].replace(/^theatre-list$/,'theatre')||'index'
  if(page!=='index'){
  const trail=document.createElement('div');trail.id='way23';trail.dataset.i18nIgnore='';if(page!=='workshop')trail.className='belowHeader'
  const areas={history:'武脉溯源',practice:'武身习练',theatre:'习武观影',watch:'习武观影',about:'项目说明',today:'今日宜练',reflection:'武礼存思'}
@@ -14,7 +14,7 @@
  const parent=page==='workshop'?parents[location.hash.slice(1).split('/')[0]]||'history':page==='watch'?'theatre':page
  const prev=window.navigation?.entries?.()[window.navigation.currentEntry.index-1]
  const back=prev?.url?new URL(prev.url).origin===location.origin:!window.navigation&&((document.referrer&&new URL(document.referrer).origin===location.origin)||history.length>1)
- trail.innerHTML='<button type="button">← '+(back?'上一步':page==='workshop'||page==='watch'?'返回'+areas[parent]:'返回导览')+'</button><span>'+areas[parent]+'</span>'+(parent==='practice'&&page!=='workshop'?'<a href="workshop.html#mirror">古人邀你入画 ↗</a>':'')+'<a href="index.html#volumes">全站导览 ☰</a>'
+ trail.innerHTML='<button type="button">← '+(back?'上一步':page==='workshop'||page==='watch'?'返回'+areas[parent]:'返回导览')+'</button><span>'+areas[parent]+'</span>'+(parent==='practice'&&page!=='workshop'?'<a href="workshop.html#mirror">古人邀你入画 ↗</a>':'')+'<a href="index.html#guide">全站导览 ☰</a>'
  if(!back&&!['workshop','watch'].includes(page))trail.firstChild.hidden=true
  trail.firstChild.classList.toggle('float23',scrollY>330);trail.firstChild.onclick=()=>{if(back)history.back();else location.href=page==='workshop'||page==='watch'?parent+'.html':'index.html#volumes'}
  }

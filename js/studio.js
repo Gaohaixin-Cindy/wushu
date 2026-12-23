@@ -33,7 +33,7 @@ function detail(id){
  extra=b('定位「'+a.key+'」','mark')+'<p>'+note+'</p>'+link('看'+db[mid].name,db[mid].url)+(id==='T03'?link('看鸟戏',db.F05.url):'')+'<p><small>维基文库贡献者 · 网页转录，保留注文与导航。<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA</a></small></p>'
  }else if(a.video)left='<video src="'+a.video+'" controls playsinline poster="'+a.img+'"></video>'
  else if(a.img)left='<div class="viewer"><img id="leaf" draggable="false" src="'+a.img+'" alt="'+a.name+'"></div>'+b('−','out')+b('＋','in')
- dlg.querySelector('article').innerHTML='<div class="split"><div>'+left+'</div><div><small>'+a.type+'　'+(a.date||'')+'</small><h2>'+a.name+'</h2>'+esc(a.original)+(a.intro?'<p class="collection-intro" style="line-height:1.95;margin:1em 0;text-align:justify">'+esc(a.intro)+'</p><p style="font-size:.9em;color:#536861">'+esc(a.source)+'</p>'+ (a.ask?'<p style="border-left:3px solid #b76a39;padding-left:1em">边看边想　'+esc(a.ask)+'</p>':''):'<p>'+a.source+'</p><p>'+(a.ask||'')+'</p>')+extra+(['文物','古画'].includes(a.type)?'':'<div class="row">'+link(a.type==='定格'?'定位原片':a.video?'进入演示':'查看出处',a.url)+bag(id)+'</div>')+'</div></div>'
+ dlg.querySelector('article').innerHTML='<div class="split"><div>'+left+'</div><div><small>'+a.type+'　'+(a.date||'')+'</small><h2>'+a.name+'</h2>'+esc(a.original)+(a.type==='文物'?'<p><a class="btn primary" href="museum.html#'+id+'">三维观赏 ↗</a></p>':'')+(a.intro?'<p class="collection-intro" style="line-height:1.95;margin:1em 0;text-align:justify">'+esc(a.intro)+'</p><p style="font-size:.9em;color:#536861">'+esc(a.source)+'</p>'+ (a.ask?'<p style="border-left:3px solid #b76a39;padding-left:1em">边看边想　'+esc(a.ask)+'</p>':''):'<p>'+a.source+'</p><p>'+(a.ask||'')+'</p>')+extra+(['文物','古画'].includes(a.type)?'':'<div class="row">'+link(a.type==='定格'?'定位原片':a.video?'进入演示':'查看出处',a.url)+bag(id)+'</div>')+'</div></div>'
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0
  if(m)add('read',id)
  if(a.type==='文物')add('seen',id)
@@ -52,7 +52,7 @@ function detail(id){
  }}
 }
 function focusMark(){const p=$('.paper');p.scrollTop=p.querySelector('mark').getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-70}
-dlg.onclose=()=>{dlg.querySelector('article').replaceChildren();if(tab==='log')journal()}
+dlg.onclose=()=>{if(dlg.open)return;dlg.querySelector('article').replaceChildren();if(tab==='log')journal()}
 let tab,group=0,ticket,filter='',search='',game=0,swords=[]
 function daily(){
  const tags=['习一式','读一卷','识一器','解一画']
@@ -76,8 +76,8 @@ function results(){
  const mix=false,all=entries.filter(a=>(!filter||(filter==='藏囊'?list('bag').includes(a.id):a.type===filter))&&[a.name,a.date,a.original,a.source].join(' ').toLowerCase().includes(search.toLowerCase()))
  $('#shelf').innerHTML=all.map(a=>card(a.id,mix?'pick':'')).join('')||'暂无材料，试试“全部”。'
 }
-function library(){
- stage.innerHTML=head('数字典藏','从一页书，读到一件器','<p>两部影印选页、五份转录与二十六件馆藏。故宫图片附馆藏来源，克利夫兰艺术博物馆图片为 CC0，中文题名供检索。</p>')+shelf(false);results()
+function library(x){
+ stage.innerHTML=head('数字典藏','从一页书，读到一件器','<p><a class="btn primary" href="museum.html">进入三维博物馆 ↗</a>　两部影印选页、五份转录与二十六件馆藏。故宫图片附馆藏来源，克利夫兰艺术博物馆图片为 CC0，中文题名供检索。</p>')+shelf(false);results();if(x&&db[x])detail(x)
 }
 
 function record(title,text,ids,note='',kind='武谱',still=''){
@@ -90,7 +90,20 @@ function showWork(r){
  $('[data-a=png]').onclick=()=>exportPng(r).catch(()=>alert('导出失败，请通过本地服务器或网站打开后再试。'))
 
 }
+// On file URLs drawing even same-folder images taints a canvas. Use packaged print-size copies.
+let printArt
+function getPrintArt(){
+ if(!printArt)printArt=new Promise((resolve,reject)=>{
+  const el=document.createElement('script')
+  el.src='js/card-art.js'
+  el.onload=()=>resolve(window.WushuPrintArt)
+  el.onerror=()=>{printArt=null;reject(Error('card-art'))}
+  document.head.append(el)
+ })
+ return printArt
+}
 async function exportPng(r){
+ const local=location.protocol==='file:'?await getPrintArt():null
  const c=document.createElement('canvas');c.width=1080;c.height=1760
  const x=c.getContext('2d');x.fillStyle='#faf3e2';x.fillRect(0,0,1080,1760);x.strokeStyle='#ae8353';[32,40].forEach(i=>x.strokeRect(i,i,1080-i*2,1760-i*2))
  let y=115
@@ -98,7 +111,8 @@ async function exportPng(r){
  lines('卷 间 武 韵　 /　'+r.kind,30,'#a44224');y+=38;lines(r.title,48)
  const w=900/r.ids.length
  for(const [i,id] of r.ids.entries()){
- const a=db[id],src=r.still&&a.video?r.still:a.img
+ const a=db[id],key=r.still&&a.video?r.still:a.img
+ const src=local?local[key]||local[a.img]:key
  if(src){const im=new Image();im.src=src;await im.decode();let z=Math.min((w-14)/im.width,300/im.height);x.drawImage(im,90+i*w+(w-im.width*z)/2,y+150-im.height*z/2,im.width*z,im.height*z)}
  else{x.fillStyle='#a44224';x.font='48px SimSun';x.fillText(a.type,90+i*w+w/2-48,y+160)}
  }
@@ -114,7 +128,7 @@ function journal(){
 }
 
 const blades=['dp230567','1915.232','1992.393'],ge=['1983.2','1972.155']
-function quiz(){
+function quiz(x){if(x==='ge')game=1
  const gameTitles=['见微知著','真假兵器','跨越千年的剑']
  stage.innerHTML=head('文物猜猜看','第'+(game+1)+'关 · '+gameTitles[game])+'<div class="row">'+gameTitles.map((t,i)=>b(t,'game:'+i,i===game?'on':'')).join('')+'</div><div class="panel">'+[
  '<div class="crop">'+art({name:'局部'},db['1915.232'].img)+'</div><p>留意轮廓。这是哪一类器物？</p>'+['剑','刀','戈','佩饰'].map((t,i)=>b(t,'guess:'+i)).join(' '),
@@ -241,7 +255,7 @@ function statsView(){
 }
 function traceView(id){
  if(!traces[id])id='B01'
- stage.innerHTML=head('习武观影　 /　轨迹观测','一招一迹')+'<div class="row"><select id="clip" aria-label="动作">'+mov.map(a=>'<option value="'+a.id+'" '+(a.id===id?'selected':'')+'>'+a.id+' · '+a.title+'</option>').join('')+'</select>'+['手腕','手肘','肩部'].map((t,i)=>b(t,'joint:'+i)).join('')+'</div><div class="panel"><div class="film"><video controls playsinline preload="metadata" src="'+db[id].video+'"></video><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div><p><strong style="color:#ae3826">● 左侧</strong>　<strong style="color:#226290">● 右侧</strong>　<span id="seconds"></span>　'+b('全程轨迹','full')+'</p><p>按人物自身左右标示。播放或拖动进度条可查看最近两秒。MediaPipe Pose Landmarker Lite 约每秒取 4 帧，可见度低于 0.55 时断线。画面坐标未抵消镜头移动，遮挡、转身和动画造型可能造成误识。</p>'+dl('六个上肢点的采样数据','traces.json')+'　'+link('完整演示',db[id].url)+'</div><h2>六个观察点</h2><div class="grid">'+gallery(groupOf(id))+'</div>'+method
+ stage.innerHTML=head('习武观影　 /　轨迹观测','一招一迹')+'<div class="row"><a class="btn" href="ink.html#brush">以身为笔 · 画双腕轨迹 ↗</a></div>'+'<div class="row"><select id="clip" aria-label="动作">'+mov.map(a=>'<option value="'+a.id+'" '+(a.id===id?'selected':'')+'>'+a.id+' · '+a.title+'</option>').join('')+'</select>'+['手腕','手肘','肩部'].map((t,i)=>b(t,'joint:'+i)).join('')+'</div><div class="panel"><div class="film"><video controls playsinline preload="metadata" src="'+db[id].video.replace("assets/video/vid_ai_", "court/video/vid_ai_")+'"></video><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg></div><p><strong style="color:#ae3826">● 左侧</strong>　<strong style="color:#226290">● 右侧</strong>　<span id="seconds"></span>　'+b('全程轨迹','full')+'</p><p>按人物自身左右标示。播放或拖动进度条可查看最近两秒。MediaPipe Pose Landmarker Lite 约每秒取 4 帧，可见度低于 0.55 时断线。画面坐标未抵消镜头移动，遮挡、转身和动画造型可能造成误识。</p>'+dl('六个上肢点的采样数据','traces.json')+'　'+link('完整演示',db[id].url)+'</div><h2>六个观察点</h2><div class="grid">'+gallery(groupOf(id))+'</div>'+method
  const v=stage.querySelector('video'),g=$('.film svg'),data=traces[id];let joint=0,full=true
  $('#clip').onchange=e=>location.hash='trace/'+e.target.value
  function drawPath(){

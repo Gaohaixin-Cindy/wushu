@@ -81,7 +81,7 @@ function booklet(m,idx,animal){
 function refresh(){
  session?.abort();session=new AbortController();const signal=session.signal;
  const on=(node,type,fn)=>node?.addEventListener(type,fn,{signal});
- const m=mov.find(x=>x.video===film.getAttribute('src'));root.replaceChildren();if(!m)return;
+ const path=film.getAttribute('src')?.replace('court/video/vid_ai_', 'assets/video/vid_ai_');const m=mov.find(x=>x.video===path);root.replaceChildren();if(!m)return;
  const rows=frames.filter(x=>x.id===m.id),idx=Number(m.id.slice(1))-1,animal=m.id.startsWith('F')?animals[idx]:null;
  const tone=animal?.[1]||'#214f43';root.style.setProperty('--tone',tone);
  if(practice)booklet(m,idx,animal);

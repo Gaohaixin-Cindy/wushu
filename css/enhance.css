@@ -4,3 +4,10 @@
 @media(min-width:640px){.sm\:block{display:block}}@media(max-width:1150px){.brand-long{display:none}.desktop-nav{gap:14px!important}.brand-title{font-size:21px!important}.lang-switch button{padding:6px 8px}}@media(max-width:900px){.archive-panel{grid-template-columns:1fr!important}.research-banner{grid-template-columns:1fr}.header-inner{padding-block:14px!important}.desktop-nav{display:none!important}.menu-button{display:block!important;margin-left:auto}.lang-switch{order:3}.image-stage img{height:340px!important}.image-stage{min-height:350px!important}.case-grid{grid-template-columns:1fr}}@media(max-width:640px){.journey-grid{grid-template-columns:1fr}.research-banner,.journey-home,.about-section{padding:23px}.brand-subtitle{font-size:11px!important}.brand-title{font-size:18px!important}.brand-mark{width:38px!important;height:44px!important;font-size:28px!important}.lang-switch{width:100%;justify-content:center}.portal-cover{height:180px}.closing-card blockquote{font-size:23px!important}.image-stage img{height:290px!important}.image-stage{min-height:300px!important}.about-main{padding-top:30px}.theme-card blockquote{min-height:0}.header-inner{gap:8px!important}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 /* Fixed navigation may wrap in translated and mobile layouts. */
 html{scroll-padding-top:calc(var(--site-header-height,140px) + 24px)}main{padding-top:var(--site-header-height,140px)!important}.about-main{padding-top:calc(var(--site-header-height,140px) + 38px)!important}
+
+/* Match the homepage seal while keeping each chapter's controls intact. */
+.site-header .brand-mark{background:#a63e24;color:#fff8e1;border:1px solid #efd8b9;outline:1px solid #a63e24;outline-offset:1px;transform:rotate(-3deg);border-radius:3px 5px 2px 5px;font-family:KaiTi,STKaiti,serif;font-weight:400}
+.site-header{background:#fcfbf6f7}
+.site-header .desktop-nav a[aria-current="page"]{color:#923d23}
+#way23 a:last-child{font-weight:600}
+body .g-actions a[href^="#"]:after{content:"↓"}

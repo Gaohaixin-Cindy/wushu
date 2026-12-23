@@ -1,123 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="卷间武韵：依托古籍典籍、数字人视频与导引动作交互，追寻属于中国人的身体文化记忆。">
-  <meta name="theme-color" content="#2C4A40">
-  <title>卷间武韵：追寻属于中国人的身体文化记忆</title>
-
-  <!-- Tailwind CSS：单文件开发版通过 CDN 加载，需要网络。
-       页面核心布局另有下方 CSS 兜底，CDN 不可用时仍可阅读。
-       正式上线时可把编译后的 Tailwind CSS 内联到本文件。 -->
-
-  <!-- 字体：思源宋体 / 思源黑体对应的 Noto CJK 字体系列。
-       无网络时使用已安装的思源字体，再回退到系统宋体、黑体。
-       若需要完全离线，可用 @font-face 指向 assets/fonts/ 中的本地字体。 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#2C4A40;--bamboo:#E2EDE9;--rust:#A85A38;--text:#222222;--muted:#555555;--paper:#F7F8F7;--line:rgba(44,74,64,.16)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--text);font-family:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}button{font:inherit}svg{display:block}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--rust);outline-offset:6px}.serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif}.shell{width:min(1320px,calc(100% - 96px));margin-inline:auto}.skip-link{position:fixed;left:20px;top:-70px;z-index:100;background:white;padding:10px 20px}.skip-link:focus{top:12px}
-    /* 固定导航：桌面横向，小屏幕切换为可展开菜单。 */
-    .site-header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid var(--line);background:rgba(247,248,247,.96);backdrop-filter:blur(12px)}.header-inner{min-height:92px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{display:flex;align-items:center;gap:14px}.brand-mark{width:42px;height:46px;border:1px solid var(--ink);color:var(--ink);display:grid;place-items:center;font-size:25px;border-radius:3px}.brand-title{font-size:20px;letter-spacing:.14em;color:var(--ink);font-weight:600}.brand-subtitle{font-size:12px;color:var(--muted);letter-spacing:.1em}.desktop-nav{display:flex;gap:32px;align-items:center;white-space:nowrap;font-size:15px;color:var(--ink)}.desktop-nav a{position:relative;padding:12px 0}.desktop-nav a::after{content:"";height:1px;background:var(--rust);position:absolute;bottom:4px;left:0;right:100%;transition:right .2s}.desktop-nav a:hover::after{right:0}.menu-button{display:none;border:1px solid var(--line);background:transparent;padding:6px 12px;border-radius:6px;color:var(--ink)}.mobile-nav{padding:10px 24px 18px;border-top:1px solid var(--line)}.mobile-nav a{display:block;padding:10px;color:var(--ink)}[hidden]{display:none!important}
-    /* 首屏背景：内联静态山形，独立于图片资源；没有粒子、闪光或自动动画。 */
-    main{padding-top:92px}.hero{position:relative;isolation:isolate;min-height:610px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#eef2ef 0%,#F7F8F7 100%)}.landscape{position:absolute;inset:auto 0 0;width:100%;height:82%;z-index:-2;pointer-events:none}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(247,248,247,.32),rgba(247,248,247,.08),rgba(247,248,247,.32));pointer-events:none}.hero-content{text-align:center;position:relative;padding:78px 0 90px}.eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--rust);font-size:13px;letter-spacing:.25em}.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:var(--rust);opacity:.55}.hero h1{margin:26px 0 0;color:var(--ink);font-weight:500;line-height:1.4}.hero-title{display:block;font-size:clamp(48px,6vw,82px);letter-spacing:.19em;padding-left:.19em}.hero-subtitle{display:block;font-size:clamp(20px,2.1vw,29px);letter-spacing:.12em;margin-top:17px}.hero-slogan{font-size:16px;color:var(--muted);letter-spacing:.28em;margin:25px 0 0}.hero-divider{width:1px;height:34px;background:var(--rust);opacity:.55;margin:26px auto} .hero-description{max-width:620px;margin:0 auto;color:var(--text);font-size:15px;line-height:2.1}.hero-note{position:absolute;bottom:28px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px;font-size:12px;letter-spacing:.13em;color:var(--ink)}.hero-note i{height:3px;width:3px;border-radius:50%;background:var(--rust)}
-    /* 典籍图片替换位置 A：此浅淡边景仅作氛围衬托；删去 img 不影响布局。
-       如需换图，请修改下方 HTML 中 src，使用 assets/image/ 相对路径。 */
-    .archive-image{position:absolute;width:340px;height:230px;object-fit:contain;right:-65px;bottom:65px;opacity:.08;mix-blend-mode:multiply;transform:rotate(-8deg);pointer-events:none;z-index:-1}
-    /* 四个入口：桌面四列 / 平板两列 / 手机一列。 */
-    .portals{padding:62px 0 76px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.section-heading h2{font-size:27px;font-weight:500;letter-spacing:.12em;color:var(--ink);margin:0}.section-heading p{margin:0;color:var(--muted);font-size:14px}.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.portal-card{position:relative;display:flex;flex-direction:column;min-height:330px;padding:29px 27px 24px;background:var(--bamboo);border:1px solid rgba(44,74,64,.22);box-shadow:0 4px 16px rgba(44,74,64,.07);border-radius:12px;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.portal-card:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(44,74,64,.13);border-color:rgba(44,74,64,.38)}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.card-icon{width:44px;height:44px;color:var(--ink);stroke-width:1.35}.card-tag{color:var(--muted);font-size:12px;letter-spacing:.16em;border-bottom:1px solid var(--line);padding-bottom:3px}.portal-card h3{color:var(--ink);font-size:25px;letter-spacing:.13em;font-weight:600;margin:0 0 6px}.card-subtitle{font-size:14px;color:var(--ink);font-weight:500;margin:0 0 13px;line-height:1.8;min-height:25px} .card-description{font-size:14px;color:var(--text);line-height:1.95;margin:0 0 24px}.card-bottom{display:flex;align-items:center;gap:8px;margin-top:auto;border-top:1px solid var(--line);padding-top:14px;color:var(--rust);font-size:13px;letter-spacing:.08em}.card-bottom::before{content:"";display:block;width:17px;height:1px;background:var(--rust)}
-    /* 页脚与可访问的占位提示。后续链接完成时删除 data-placeholder 即可。 */
-    .site-footer{border-top:1px solid var(--line);padding:28px 0 30px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}.footer-brand{font-size:19px;color:var(--ink);letter-spacing:.16em;white-space:nowrap}.footer-copy{font-size:12px;color:var(--muted);max-width:760px;text-align:right;margin:0;line-height:2}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);z-index:80;background:var(--ink);color:white;border-radius:8px;padding:12px 22px;font-size:14px;box-shadow:0 8px 28px #0002;width:max-content;max-width:calc(100% - 32px);text-align:center}
-    /* 色彩与字重强化：不改变字号、间距、栅格或页面结构。 */
-    .desktop-nav,.mobile-nav{font-weight:600}
-    .desktop-nav a:hover,.desktop-nav a:focus-visible,.mobile-nav a:hover,.mobile-nav a:focus-visible{color:var(--rust)}
-    .hero-title{font-weight:700}
-    .hero-subtitle,.section-heading h2{font-weight:600}
-    .portal-card:hover .card-icon,.portal-card:focus-visible .card-icon{color:var(--rust)}
-    /* 远山仅增强淡墨层次，仍保持静态；分隔圆点沿用赭石红。 */
-    .landscape path:nth-child(1){opacity:.04}
-    .landscape path:nth-child(2){opacity:.055}
-    .landscape path:nth-child(3){opacity:.065}
-    .landscape path:nth-child(4){opacity:.16}
-    /* 宣纸质感：内嵌静态纹理，透明度仅 2.5%，无需下载图片。
-       纹理置于文字下层，不接收点击，不播放动画。 */
-    .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%232C4A40' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
-    @media(min-width:1280px){.header-inner{gap:38px}.brand-title{font-size:21px}}
-    @media(max-width:1100px){.shell{width:calc(100% - 48px)}.desktop-nav{gap:20px}.brand-title{font-size:16px;letter-spacing:.04em}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-card{min-height:300px}}
-    @media(max-width:760px){.header-inner{min-height:80px}.brand-title{font-size:17px}.brand-long{display:none}.brand-subtitle{font-size:11px;letter-spacing:.03em}.brand-mark{width:35px;height:40px;font-size:23px}.desktop-nav{display:none}.menu-button{display:block}main{padding-top:80px}.hero{min-height:560px}.hero-content{padding:62px 0 90px}.hero-subtitle{font-size:20px;max-width:300px;margin:18px auto 0;line-height:1.9}.hero-description{font-size:14px;max-width:440px}.hero-slogan{font-size:14px;letter-spacing:.13em}.archive-image{right:-170px;opacity:.055}.section-heading{align-items:start;flex-direction:column;gap:8px}.portals{padding:40px 0 48px}.footer-inner{align-items:start;flex-direction:column;gap:10px}.footer-copy{text-align:left}.eyebrow{font-size:12px}}
-    @media(max-width:520px){.shell{width:calc(100% - 36px)}.cards-grid{grid-template-columns:1fr;gap:16px}.portal-card{min-height:285px;padding:26px}.hero-title{font-size:48px}.card-top{margin-bottom:18px}.section-heading h2{font-size:24px}.hero-note{gap:12px;font-size:11px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.portal-card:hover{transform:none}}
-  </style>
-<link rel="stylesheet" href="css/enhance.css">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/action-flow.css"><link rel="stylesheet" href="css/daily.css"></head>
-<link rel="stylesheet" href="guide23.css?v=plan24"><body class="antialiased">
-  <a class="skip-link" href="#main-content">跳转到主要内容</a>
-  <!-- 顶部固定导航。所有子页面入口均为 href="#"，后续替换为实际文件名。 -->
-  <header class="site-header" id="site-header">
-    <div class="shell header-inner">
-      <a href="#" class="brand" aria-label="卷间武韵：首页">
-        <span class="brand-mark serif" aria-hidden="true">武</span>
-        <div><div class="brand-title serif">卷间武韵<span class="brand-long">：追寻属于中国人的身体文化记忆</span></div><div class="brand-subtitle">一场跨越书卷的身体修行</div></div>
-      </a>
-      <nav class="desktop-nav" aria-label="主导航">
-        <a href="history.html">武脉溯源</a>
-        <a href="theatre.html">习武观影</a>
-        <a href="practice.html">武身习练</a>
-        <a href="reflection.html">武礼存思</a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div><button type="button" class="menu-button" id="menu-toggle" aria-controls="mobile-nav" aria-expanded="false">菜单</button>
-    </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-      <a href="history.html">武脉溯源</a><a href="theatre.html">习武观影</a><a href="practice.html">武身习练</a><a href="reflection.html">武礼存思</a>
-    </nav>
-  </header>
-
-  <main id="main-content"><section class="shell guide home-guide">
-  <div class="folio vol0"><div class="folio-copy"><small>中国武术 · 数字人文导览</small><h1 class="serif">卷间武韵</h1><h2 class="serif">追寻属于中国人的身体文化记忆</h2><p>古画里的一个姿势，到了今天会怎样动起来？从汉代帛画走到数字展厅，看一段演武，试一次导引，把自己的发现留在手札里。</p><div class="g-actions"><a href="today.html"><span data-i18n-ignore data-tr="今日宜练|Daily scroll|今日の導引">今日宜练</span></a><a href="workshop.html#map" data-i18n-ignore data-tr="山河有武|Atlas|地図">山河有武</a><a href="workshop.html#mirror" data-i18n-ignore data-tr="古人邀你入画|Pose studio|姿勢体験">古人邀你入画</a><a href="#volumes">全站导览 ↓</a><a href="workshop.html#stats"><span data-i18n-ignore data-tr="动作分析|Movement data|動作分析">动作分析</span></a><a href="#route">初访路线</a></div></div>
-  <div class="paint"></div></div><p class="g-credit">封面为 AI 创作插画</p>
-  <div data-i18n-ignore class="ink" id="invitation"></div><div class="g-head" id="volumes"><h2 class="serif">选择一卷，开始探索</h2><p>四卷可独立体验。全站共 53 道研习题，答题后可读解析、收藏知识，回到手札复习。</p></div><div id="paths23" data-i18n-ignore><div><b>壹　寻来处</b><a href="workshop.html#map">山河有武</a><a href="workshop.html#library">典籍文物</a><a href="workshop.html#graph">知识图谱</a><a href="workshop.html#quiz">文物猜猜看</a></div><div><b>贰　看身法</b><a href="theatre.html">套路展映</a><a href="workshop.html#stats">动作分析</a><a href="workshop.html#trace">轨迹观测</a></div><div><b>叁　试一式</b><a href="today.html">今日宜练</a><a href="practice.html">分步习练</a><a href="workshop.html#mirror">古人邀你入画</a></div><div><b>肆　留所见</b><a href="workshop.html#draw">今日武缘</a><a href="reflection.html">武礼存思</a><a href="workshop.html#log">武学足迹</a></div></div><div class="g-grid"><a class="vol1" href="history.html"><span class="paint"></span><article><small>卷一 · 史料</small><strong class="serif">武脉溯源</strong><p>沿时间线读古图，在古今对照台寻找姿态线索，再动手给文物排年代。</p></article></a><a class="vol2" href="theatre.html"><span class="paint"></span><article><small>卷二 · 展演</small><strong class="serif">习武观影</strong><p>看八段数字人展演，定格一个瞬间，再同屏慢放长拳与南拳。</p></article></a><a class="vol3" href="practice.html"><span class="paint"></span><article><small>卷三 · 导引</small><strong class="serif">武身习练</strong><p>读五禽古图，看虎、鹿、熊、猿、鸟的独立动画。任选八段锦一式，定格画面与自己的姿态对照。</p></article></a><a class="vol4" href="reflection.html"><span class="paint"></span><article><small>卷四 · 手札</small><strong class="serif">武礼存思</strong><p>读经典、辨武德，查阅五份文献，回看答题记录，保存一张自己的结语卡。</p></article></a></div></section><section class="shell"><div class="research-banner"><h2 class="serif">古籍如何记录身体？<br>数字技术又能呈现什么、遗漏什么？</h2><p>从一幅古图、一段影像，到你自己的观察与判断。我们把材料、解释和证据边界放在一起，探索身体文化如何被记录、理解与传承。</p></div><div class="journey-home" id="route"><h2 class="serif">第一次来？跟着一份材料走</h2><p>以《万寿仙书》虎戏图为起点，完成一次读图、比较与思考。</p><div class="journey-grid"><a href="history.html?record=wanshou&amp;journey=1"><strong>读图 · 找到线索</strong><span>看虎戏图与配套文字，辨认材料能够说明什么。</span></a><a href="practice.html?group=wuqin&amp;action=tiger&amp;journey=1#knowledge-region"><strong>观演 · 作出判断</strong><span>结合讲解回答问题，区分姿态相似与直接传承。</span></a><a href="reflection.html?journey=1#closing"><strong>存思 · 留下理解</strong><span>写下你的结语，保存成一张个人文字卡。</span></a></div></div></section><div data-i18n-ignore class="ink" id="album"></div></main>
-  <p class="translation-note" id="translation-note" hidden></p><footer class="site-footer"><div class="shell footer-inner"><span class="footer-brand serif">卷间武韵</span><p class="footer-copy">本项目为数字人文课程作业，太极拳等武术项目已列入国家级非物质文化遗产名录；<br>视频、图像仅供文化体验学习，不作为专业教学依据。</p><nav class="footer-links" aria-label="项目资料"><a href="about.html">项目说明与资料来源</a><a href="about.html#case">阅读一个材料分析案例</a></nav></div></footer>
-  <div class="toast" id="placeholder-notice" role="status" aria-live="polite" hidden></div>
-  <script>
-    // 原生 JavaScript：移动端菜单与首页占位入口提示，无框架、无数据上传。
-    const menuButton = document.getElementById('menu-toggle');
-    const mobileNav = document.getElementById('mobile-nav');
-    const notice = document.getElementById('placeholder-notice');
-    let noticeTimer;
-    function closeMenu() {
-      mobileNav.hidden = true;
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.textContent = '菜单';
-    }
-    menuButton.addEventListener('click', () => {
-      const open = menuButton.getAttribute('aria-expanded') !== 'true';
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.textContent = open ? '收起' : '菜单';
-      mobileNav.hidden = !open;
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !mobileNav.hidden) { closeMenu(); menuButton.focus(); }
-    });
-    window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
-    // 后续接入子页面：替换 href="#"，并删除对应的 data-placeholder 属性即可。
-    document.querySelectorAll('[data-placeholder]').forEach(link => {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        const fromMobile = mobileNav.contains(link);
-        closeMenu();
-        if (fromMobile) menuButton.focus();
-        clearTimeout(noticeTimer);
-        notice.textContent = `「${link.dataset.placeholder}」即将开放，敬请期待。`;
-        notice.hidden = false;
-        noticeTimer = setTimeout(() => { notice.hidden = true; }, 2800);
-      });
-    });
-  </script>
-<script src="js/enhance.js"></script>
-<script src="js/locales.js?v=cartoon1"></script>
-<script>Object.assign(window.WUSHU_LOCALES,{"卷间武韵": ["Wushu in the Pages", "巻間武韻"], "追寻属于中国人的身体文化记忆": ["Exploring Chinese embodied cultural memory", "中国の身体文化の記憶をたどる"], "中国武术 · 数字人文导览": ["Chinese martial arts · Visitor guide", "中国武術・デジタル展示ガイド"], "古画里的一个姿势，到了今天会怎样动起来？从汉代帛画走到数字展厅，看一段演武，试一次导引，把自己的发现留在手札里。": ["How might a pose on ancient silk move today? Follow it from the Han dynasty to a digital gallery. Watch, try daoyin and keep a journal of your discoveries.", "古い絹絵の姿勢が今、どう動き出すのでしょう。漢代の絵からデジタル展示へ。演武を観て、導引を体験し、発見を手帳に残しましょう。"], "四卷导览": ["Explore the four chapters", "四巻のご案内"], "初访路线": ["First visit", "初めての方へ"], "选择一卷，开始探索": ["Choose where to begin", "気になる巻から始めよう"], "四卷可独立体验。全站共 53 道研习题，答题后可读解析、收藏知识，回到手札复习。": ["Explore in any order. Across 53 tasks, read explanations, bookmark findings and revisit your answers in the journal.", "どの巻からでも楽しめます。全53問の解説を読み、学びを保存し、手帳で復習できます。"], "封面为 AI 创作插画": ["AI-generated cover illustrations", "表紙はAIによる創作画"], "卷一 · 史料": ["I · Sources", "巻一・史料"], "武脉溯源": ["History & Sources", "武術の歴史と史料"], "沿时间线读古图，在古今对照台寻找姿态线索，再动手给文物排年代。": ["Read a timeline, compare poses across time and arrange artefacts by date.", "年表をたどり、古今の姿勢を比較し、文物を年代順に並べます。"], "卷二 · 展演": ["II · Performance", "巻二・演武"], "习武观影": ["Digital Performances", "デジタル演武"], "看八段数字人展演，定格一个瞬间，再同屏慢放长拳与南拳。": ["Watch eight AI films, freeze a moment and compare two styles in slow motion.", "AI演武全8本を観て、静止画や二画面のスロー再生で比べます。"], "卷三 · 导引": ["III · Daoyin", "巻三・導引"], "武身习练": ["Guided Practice", "養生導引を学ぶ"], "读五禽古图，看虎、鹿、熊、猿、鸟的独立动画。任选八段锦一式，定格画面与自己的姿态对照。": ["Explore five animal illustrations and animations. Freeze a Baduanjin pose and compare it with your own.", "五禽の古図と動物別のアニメを見て、八段錦の一場面と自分の姿勢を比べます。"], "卷四 · 手札": ["IV · Journal", "巻四・手帳"], "武礼存思": ["Culture & Reflections", "武術文化と思索"], "读经典、辨武德，查阅五份文献，回看答题记录，保存一张自己的结语卡。": ["Read five sources, reflect on ethics, review answers and save a personal card.", "五つの資料から武徳を考え、解答を振り返り、結びのカードを保存。"]})</script><script src="js/i18n.js"></script>
-<script src="js/action-flow.js?v=23"></script><script src="js/daily-data.js?v=plan24"></script><script src="js/daily.js?v=plan24"></script><script src="js/bridge.js?v=plan24"></script></body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>卷间武韵 · 追寻属于中国人的身体文化记忆</title>
+<meta name="description" content="从典籍与文物出发，漫游中国武术数字博物馆，在山水演武场看八项套路，亲手绘出动作的水墨轨迹。">
+<meta name="theme-color" content="#f8f6ee">
+<link rel="preload" href="assets/home/autumn-duet.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/daily.css">
+<link rel="stylesheet" href="css/home.css?v=tourfilm1">
+</head>
+<body data-i18n-ignore>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="filmPlay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.6 17 12 10 16.4Z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2zm7-2v15m6-12v15"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="cloudline" viewBox="0 0 64 24"><path d="M1 19h42c13 0 10-14 1-13-4-9-20-6-20 3-7-2-11 0-12 5H4m15 0h22c6 0 6-6 1-5m-13 2c0-6 8-7 10-3M33 23h15q10 0 11-8h4"/></symbol>
+</svg>
+<a class="skip" href="#main" data-t="跳到主要内容|Skip to content|本文へ">跳到主要内容</a>
+<header id="mast"><div class="wrap bar">
+ <a class="mark" href="index.html"><b>武</b><span>卷间武韵</span></a>
+ <nav id="primary" aria-label="主导航">
+  <a class="here" aria-current="page" href="#main" data-t="首页|Home|ホーム">首页</a>
+  <a href="history.html" data-t="武脉溯源|Origins|武の源流">武脉溯源</a>
+  <a href="theatre.html" data-t="习武观影|Performances|演武鑑賞">习武观影</a>
+  <a href="practice.html" data-t="武身习练|Practice|身体練習">武身习练</a>
+  <a href="reflection.html" data-t="武礼存思|Reflections|武礼と思索">武礼存思</a>
+  <a href="about.html" data-t="项目说明|About|本企画について">项目说明</a>
+ </nav>
+ <div class="actions">
+  <details class="language">
+   <summary><svg><use href="#globe"/></svg><span id="currentLang">中文</span><i></i></summary>
+   <div class="lang-switch"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
+  </details>
+  <a href="#volumes" class="directory" data-open><svg><use href="#map"/></svg><span data-t="全站导览|Site guide|ご案内">全站导览</span></a>
+ </div>
+</div></header>
+<main id="main">
+ <section class="cover" aria-labelledby="title">
+  <div class="wrap">
+   <p class="rubric"><i></i><span data-t="中国武术 · 数字人文|CHINESE MARTIAL ARTS · DIGITAL HUMANITIES|中国武術 · デジタル人文学">中国武术 · 数字人文</span></p>
+   <div class="heading"><h1 id="title">卷间武韵</h1><span class="seal" aria-hidden="true">文<br>武</span></div>
+   <p class="sub" data-t="追寻属于中国人的身体文化记忆|Exploring the memory of movement in Chinese culture|中国の身体文化の記憶をたどる">追寻属于中国人的身体文化记忆</p>
+   <div class="lead"><a class="main-link" href="#route"><span data-t="选择参观路线|Choose a tour|コースを選ぶ">选择参观路线</span><svg><use href="#arrow"/></svg></a><a class="alt" href="#volumes"><svg><use href="#book"/></svg><span data-t="四卷总览|All chapters|全四巻">四卷总览</span></a></div>
+  </div>
+  <div class="duet" aria-hidden="true"><canvas></canvas></div>
+  <button class="tour-play" type="button" aria-haspopup="dialog" aria-controls="tourFilm"><svg aria-hidden="true"><use href="#filmPlay"/></svg><span data-t="视频导览|Video tour|動画ガイド">视频导览</span><small>02:00</small></button>
+  <button type="button" class="motion" hidden aria-label="暂停背景动画">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/><path d="M7 4.8 15 10 7 15.2Z"/></svg>
+  </button>
+ </section>
+ <div class="wrap content">
+  <section id="highlights">
+   <div class="section-head"><h2><svg><use href="#cloudline"/></svg><span data-t="特色体验|Highlights|おすすめの体験">特色体验</span></h2><i></i><a href="#volumes" data-open><span data-t="查看全部功能|Explore all features|すべての機能">查看全部功能</span><svg><use href="#arrow"/></svg></a></div>
+   <div class="features">
+    <a href="museum.html"><img src="assets/home/museum.webp" alt=""><div><h3 data-t="3D 武术博物馆|3D Wushu Museum|3D 武術博物館">3D 武术博物馆</h3><p data-t="漫游六座展厅，旋转细看古代兵器|Explore six galleries and turn ancient weapons in 3D.|六つの展示室で古代の武器を回して鑑賞">漫游六座展厅，旋转细看古代兵器</p></div><b><svg><use href="#up"/></svg></b></a>
+    <a href="theatre.html"><img src="assets/home/theatre.webp" alt=""><div><h3 data-t="3D 山水演武场|3D Wushu Arena|3D 山水演武場">3D 山水演武场</h3><p data-t="选拳谱、挑兵器，在四季山庭看八项套路|Choose a form or a weapon and watch eight routines.|季節を変え、拳法と武器の八種目を観賞">选拳谱、挑兵器，在四季山庭看八项套路</p></div><b><svg><use href="#up"/></svg></b></a>
+    <a href="ink.html"><img src="assets/home/animals.webp" alt=""><div><h3 data-t="体感画卷|Ink in Motion|身体で描く絵巻">体感画卷</h3><p data-t="以身为笔，隔空开弓，唤醒画中五禽|Paint with your wrists, draw a bow and awaken five animals.|手首で描き、弓を引き、五禽を呼び覚ます">以身为笔，隔空开弓，唤醒画中五禽</p></div><b><svg><use href="#up"/></svg></b></a>
+   </div>
+  </section>
+  <section id="route">
+   <div class="section-head"><h2><svg><use href="#cloudline"/></svg><span data-t="参观路线|Guided tours|おすすめコース">参观路线</span></h2><i></i><button class="tour-play" type="button" aria-haspopup="dialog" aria-controls="tourFilm"><svg aria-hidden="true"><use href="#filmPlay"/></svg><span data-t="两分钟看懂本站|Watch the 2-minute tour|2分でわかるサイト案内">两分钟看懂本站</span></button></div>
+   <div class="itinerary"><div id="tours" role="group" aria-label="选择参观路线"></div><div id="stops" aria-live="polite"></div></div>
+  </section>
+  <section id="volumes">
+   <div class="section-head"><h2><svg><use href="#cloudline"/></svg><span data-t="四卷总览|All chapters|全四巻">四卷总览</span></h2><i></i><a href="#volumes" data-open><span data-t="查找功能|Find a feature|機能を探す">查找功能</span><svg><use href="#arrow"/></svg></a></div>
+   <div id="chapters"></div>
+  </section>
+  <section id="invitation" class="ink"></section>
+  <section id="album" class="ink"></section>
+ </div>
+</main>
+<footer><div class="wrap">
+ <div><a class="mark" href="#main"><b>武</b>卷间武韵</a><p data-t="数字人文课程作品。封面与部分场景为 AI 创作，动作演示仅供文化体验。|Digital humanities coursework. The cover and selected scenes use AI artwork. Demonstrations are for cultural exploration.|デジタル人文学の授業作品。表紙と一部の風景は AI による創作です。演武は文化体験用です。">数字人文课程作品。封面与部分场景为 AI 创作，动作演示仅供文化体验。</p></div>
+ <nav><a href="about.html" data-t="项目说明|About|企画概要">项目说明</a><a href="about.html#case" data-t="研究案例|Case study|事例研究">研究案例</a><a href="about.html#sources" data-t="资料来源|Sources|資料出典">资料来源</a><a href="#main" data-t="回到顶部 ↑|Back to top ↑|上へ ↑">回到顶部 ↑</a></nav>
+</div></footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="finder"><div class="guide-title"><h2 id="guideTitle" data-t="全站导览|Site guide|サイト案内">全站导览</h2><button class="tour-play" type="button" aria-haspopup="dialog" aria-controls="tourFilm"><svg aria-hidden="true"><use href="#filmPlay"/></svg><span data-t="视频导览|Video tour|動画ガイド">视频导览</span><small>02:00</small></button><button type="button" id="close" aria-label="关闭 / Close">×</button></div>
+ <div class="search"><svg><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="搜索功能 / Search" autocomplete="off" maxlength="70"></div>
+ <nav id="shortcuts"></nav></div>
+ <div id="results"></div>
+</dialog>
+<dialog id="tourFilm" aria-labelledby="filmTitle">
+ <div class="film-bar">
+  <h2 id="filmTitle" data-t="两分钟看懂本站|Video tour · Chinese captions|動画ガイド・中国語字幕">两分钟看懂本站</h2>
+  <a id="filmVisit" href="#route"><span>选择参观路线</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <button id="filmClose" type="button" autofocus aria-label="关闭视频 / Close video / 動画を閉じる">×</button>
+ </div>
+ <video id="filmPlayer" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="filmTitle"></video>
+ <p id="filmError" role="status" hidden><span data-t="暂时无法播放。|Playback unavailable. |再生できません。">暂时无法播放。</span><a href="assets/video/site-tour.mp4" target="_blank" rel="noopener" data-t="单独打开视频 ↗|Open video ↗|動画を開く ↗">单独打开视频 ↗</a></p>
+ <div id="filmChapters" role="group" aria-label="跳转至视频章节 / Video chapters / 動画の章"></div>
+</dialog>
+<script>window.WUSHU_LOCALES={"卷间武韵 · 追寻属于中国人的身体文化记忆":["Wushu in the Pages · Chinese Martial Arts","巻間武韻 · 中国武術"]}</script>
+<script src="js/i18n.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/find.js"></script>
+<script src="js/home.js?v=tourfilm1"></script>
+<script src="js/autumn.js"></script>
+<script src="js/daily-data.js"></script>
+<script src="js/daily.js"></script>
+</body></html>

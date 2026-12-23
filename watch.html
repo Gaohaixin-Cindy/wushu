@@ -16,7 +16,7 @@
        若需要完全离线，可用 @font-face 指向 assets/fonts/ 中的本地字体。 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root{--ink:#2C4A40;--bamboo:#E2EDE9;--rust:#A85A38;--text:#222222;--muted:#555555;--paper:#F7F8F7;--line:rgba(44,74,64,.16)}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--text);font-family:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}button{font:inherit}svg{display:block}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--rust);outline-offset:6px}.serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif}.shell{width:min(1320px,calc(100% - 96px));margin-inline:auto}.skip-link{position:fixed;left:20px;top:-70px;z-index:100;background:white;padding:10px 20px}.skip-link:focus{top:12px}
@@ -74,7 +74,7 @@
 @media(max-width:1050px){.watch-sidebar .style-introduction{max-width:76ch}.focus-tags{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.focus-tags{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="css/enhance.css">
+<link rel="stylesheet" href="css/enhance.css?v=guide3">
 <link rel="stylesheet" href="css/study.css"><script src="js/clips.js"></script>
 <style>
 .poster{aspect-ratio:5/4;background:#ebf0eb}
@@ -154,7 +154,7 @@ document.title=item.name+'｜当代武术数字展演 · 卷间武韵';
 setText('watch-title',item.name+' · 数字展演');setText('watch-summary',item.summary);renderIntroduction(item);setText('watch-tag',item.tag);setText('watch-category',item.category);setText('watch-duration','约 '+Math.round(item.duration)+' 秒');
 ['拳术','器械'].forEach(category=>{const group=document.createElement('optgroup');group.label=category;showcase.filter(x=>x.category===category).forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;group.append(o);});$('object-select').append(group);});$('object-select').value=item.id;$('object-select').addEventListener('change',()=>{location.href='watch.html?id='+encodeURIComponent($('object-select').value);});
 const itemIndex=showcase.findIndex(x=>x.id===item.id);const prev=showcase[(itemIndex-1+showcase.length)%showcase.length],next=showcase[(itemIndex+1)%showcase.length];$('previous-item').href='watch.html?id='+prev.id;setText('previous-item','← '+prev.name);$('next-item').href='watch.html?id='+next.id;setText('next-item',next.name+' →');
-const video=$('performance-video');video.style.aspectRatio=item.width+'/'+item.height;video.poster=item.poster;video.src=item.src;$('direct-video').href=item.src;
+const video=$('performance-video');video.style.aspectRatio=item.width+'/'+item.height;video.poster=item.poster;video.src=item.src.replace('assets/video/vid_ai_', 'court/video/vid_ai_');$('direct-video').href=item.src;
 let ready=false,loopEnabled=false,loopStart=0,loopEnd=3;
 function displayTime(t){return '00:'+String(Math.floor(Math.max(0,t))).padStart(2,'0');}
 function duration(){return Number.isFinite(video.duration)&&video.duration>0?video.duration:item.duration;}
@@ -224,5 +224,5 @@ window.addEventListener('pagehide',()=>video.pause());
 <script src="js/enhance.js"></script>
 <script src="js/locales.js?v=cartoon1"></script>
 <script>Object.assign(window.WUSHU_LOCALES,{"研习题": ["Study tasks", "研習問題"]})</script><script>Object.assign(window.WUSHU_LOCALES,{"卷间武韵": ["Wushu in the Pages", "巻間武韻"], "追寻属于中国人的身体文化记忆": ["Exploring Chinese embodied cultural memory", "中国の身体文化の記憶をたどる"], "武脉溯源": ["History & Sources", "武術の歴史と史料"], "习武观影": ["Digital Performances", "デジタル演武"], "武身习练": ["Guided Practice", "養生導引を学ぶ"], "武礼存思": ["Culture & Reflections", "武術文化と思索"]})</script><script src="js/flow-data.js"></script><script src="js/i18n.js"></script><script src="js/study.js?v=scroll2"></script>
-<script src="js/action-flow.js?v=23"></script><script src="js/bridge.js?v=plan24"></script></body>
+<script src="js/action-flow.js?v=24"></script><script src="js/bridge.js?v=guide3"></script><script src="js/tour.js"></script></body>
 </html>

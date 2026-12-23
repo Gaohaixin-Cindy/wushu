@@ -16,7 +16,7 @@
        若需要完全离线，可用 @font-face 指向 assets/fonts/ 中的本地字体。 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root{--ink:#2C4A40;--bamboo:#E2EDE9;--rust:#A85A38;--text:#222222;--muted:#555555;--paper:#F7F8F7;--line:rgba(44,74,64,.16)}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}body{margin:0;background:var(--paper);color:var(--text);font-family:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}button{font:inherit}svg{display:block}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--rust);outline-offset:6px}.serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif}.shell{width:min(1320px,calc(100% - 96px));margin-inline:auto}.skip-link{position:fixed;left:20px;top:-70px;z-index:100;background:white;padding:10px 20px}.skip-link:focus{top:12px}
@@ -51,7 +51,7 @@
     @media(max-width:520px){.shell{width:calc(100% - 36px)}.cards-grid{grid-template-columns:1fr;gap:16px}.portal-card{min-height:285px;padding:26px}.hero-title{font-size:48px}.card-top{margin-bottom:18px}.section-heading h2{font-size:24px}.hero-note{gap:12px;font-size:11px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.portal-card:hover{transform:none}}
   </style>
-<link rel="stylesheet" href="css/enhance.css">
+<link rel="stylesheet" href="css/enhance.css?v=guide3">
 <link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/action-flow.css"><link rel="stylesheet" href="css/daily.css"></head>
 <link rel="stylesheet" href="guide23.css?v=plan24"><body class="antialiased">
   <a class="skip-link" href="#main-content">跳转到主要内容</a>
@@ -115,4 +115,4 @@
 <script src="js/enhance.js"></script>
 <script src="js/locales.js?v=cartoon1"></script>
 <script>Object.assign(window.WUSHU_LOCALES,{"卷间武韵": ["Wushu in the Pages", "巻間武韻"], "追寻属于中国人的身体文化记忆": ["Exploring Chinese embodied cultural memory", "中国の身体文化の記憶をたどる"], "中国武术 · 数字人文导览": ["Chinese martial arts · Visitor guide", "中国武術・デジタル展示ガイド"], "古画里的一个姿势，到了今天会怎样动起来？从汉代帛画走到数字展厅，看一段演武，试一次导引，把自己的发现留在手札里。": ["How might a pose on ancient silk move today? Follow it from the Han dynasty to a digital gallery. Watch, try daoyin and keep a journal of your discoveries.", "古い絹絵の姿勢が今、どう動き出すのでしょう。漢代の絵からデジタル展示へ。演武を観て、導引を体験し、発見を手帳に残しましょう。"], "四卷导览": ["Explore the four chapters", "四巻のご案内"], "初访路线": ["First visit", "初めての方へ"], "选择一卷，开始探索": ["Choose where to begin", "気になる巻から始めよう"], "四卷可独立体验。全站共 53 道研习题，答题后可读解析、收藏知识，回到手札复习。": ["Explore in any order. Across 53 tasks, read explanations, bookmark findings and revisit your answers in the journal.", "どの巻からでも楽しめます。全53問の解説を読み、学びを保存し、手帳で復習できます。"], "封面为 AI 创作插画": ["AI-generated cover illustrations", "表紙はAIによる創作画"], "卷一 · 史料": ["I · Sources", "巻一・史料"], "武脉溯源": ["History & Sources", "武術の歴史と史料"], "沿时间线读古图，在古今对照台寻找姿态线索，再动手给文物排年代。": ["Read a timeline, compare poses across time and arrange artefacts by date.", "年表をたどり、古今の姿勢を比較し、文物を年代順に並べます。"], "卷二 · 展演": ["II · Performance", "巻二・演武"], "习武观影": ["Digital Performances", "デジタル演武"], "看八段数字人展演，定格一个瞬间，再同屏慢放长拳与南拳。": ["Watch eight AI films, freeze a moment and compare two styles in slow motion.", "AI演武全8本を観て、静止画や二画面のスロー再生で比べます。"], "卷三 · 导引": ["III · Daoyin", "巻三・導引"], "武身习练": ["Guided Practice", "養生導引を学ぶ"], "读五禽古图，看虎、鹿、熊、猿、鸟的独立动画。任选八段锦一式，定格画面与自己的姿态对照。": ["Explore five animal illustrations and animations. Freeze a Baduanjin pose and compare it with your own.", "五禽の古図と動物別のアニメを見て、八段錦の一場面と自分の姿勢を比べます。"], "卷四 · 手札": ["IV · Journal", "巻四・手帳"], "武礼存思": ["Culture & Reflections", "武術文化と思索"], "读经典、辨武德，查阅五份文献，回看答题记录，保存一张自己的结语卡。": ["Read five sources, reflect on ethics, review answers and save a personal card.", "五つの資料から武徳を考え、解答を振り返り、結びのカードを保存。"]})</script><script src="js/i18n.js"></script>
-<script src="js/daily-data.js?v=plan24"></script><script src="js/daily-art.js"></script><script src="js/daily.js?v=plan24"></script><script src="js/bridge.js?v=plan24"></script></body></html>
+<script src="js/daily-data.js?v=plan24"></script><script src="js/daily-art.js"></script><script src="js/daily.js?v=plan24"></script><script src="js/bridge.js?v=guide3"></script></body></html>
