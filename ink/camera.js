@@ -1,18 +1,19 @@
 // No frames leave the browser. HTTPS uses the existing MediaPipe installation.
 // For a double-clicked HTML file, package the same local binaries as blob URLs.
 window.InkCamera=(()=>{
+ let hand,handLoading,handStamp=-1,handTick=0,taskSource
  let model,loading,urls=[],stream,serial=0,prev,stamp=-1,readAt=0
  const video=document.querySelector('#video')
  function url(bytes,type){
   const path=URL.createObjectURL(new Blob([bytes],{type}));urls.push(path);return path
  }
- async function fileModel(){
+ async function fileModel(hands=false){
   if(!window.inkLocal)await new Promise((ok,fail)=>{
    const tag=document.createElement('script');tag.src='ink/offline.js'
    tag.onload=ok;tag.onerror=fail;document.head.append(tag)
   })
   async function unpack(key){
-   const bin=atob(window.inkLocal[key]),a=new Uint8Array(bin.length)
+   const bin=atob(key==="hands"?taskSource:window.inkLocal[key]),a=new Uint8Array(bin.length)
    for(let i=0;i<a.length;i++)a[i]=bin.charCodeAt(i)
    const data=new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))
    return new Uint8Array(await new Response(data).arrayBuffer())
@@ -22,17 +23,30 @@ window.InkCamera=(()=>{
   const fs=await v.FilesetResolver.forVisionTasks('vision')
   fs.wasmLoaderPath=url(await unpack(fs.wasmLoaderPath.split('/').pop()),js)
   fs.wasmBinaryPath=url(await unpack(fs.wasmBinaryPath.split('/').pop()),'application/wasm')
-  const options={modelAssetBuffer:await unpack('pose.task')}
+  const options={modelAssetBuffer:await unpack(hands?'hands':'pose.task')}
   delete window.inkLocal
   return [v,fs,options]
  }
- async function create(){
+ async function create(hands=false){
+  if(hands&&!taskSource)await new Promise((ok,fail)=>{
+   const tag=document.createElement("script");tag.src="ink/visit/hand.js";
+   tag.onload=()=>{tag.remove();taskSource=window.inkHandTask;delete window.inkHandTask;taskSource?ok():fail(Error("hand model"))};
+   tag.onerror=()=>{tag.remove();fail(Error("hand download"))};document.head.append(tag)
+  })
   let v,fs,options
-  if(location.protocol==='file:'){[v,fs,options]=await fileModel()}
+  if(location.protocol==='file:'){[v,fs,options]=await fileModel(hands)}
   else{
    v=await import('../vision/vision_bundle.mjs')
    fs=await v.FilesetResolver.forVisionTasks('vision')
-   options={modelAssetPath:'vision/pose.task'}
+   if(hands){
+    const bytes=Uint8Array.from(atob(taskSource),s=>s.charCodeAt(0))
+    options={modelAssetBuffer:new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+   }else options={modelAssetPath:'vision/pose.task'}
+  }
+  if(hands){
+   const task=await v.GestureRecognizer.createFromOptions(fs,{baseOptions:{...options,delegate:'CPU'},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.55,minHandPresenceConfidence:.5,minTrackingConfidence:.5})
+   taskSource=null
+   return task
   }
   return v.PoseLandmarker.createFromOptions(fs,{baseOptions:options,runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.50,minPosePresenceConfidence:.50,minTrackingConfidence:.52})
  }
@@ -41,7 +55,7 @@ window.InkCamera=(()=>{
   if(stream){for(const t of stream.getTracks())t.stop();stream=null}
   video.pause();video.srcObject=null
  }
- async function open(onlost){
+ async function open(onlost,hands=false){
   stop()
   if(!navigator.mediaDevices?.getUserMedia)throw Error('unsupported')
   const id=serial
@@ -51,6 +65,7 @@ window.InkCamera=(()=>{
   s.getVideoTracks()[0].onended=()=>{if(id===serial)onlost()}
   await video.play()
   if(id!==serial)return false
+  if(hands){await prepareHands();return id===serial}
   if(!model){
    loading=loading||create().finally(()=>{loading=null;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]})
    model=await loading
@@ -82,5 +97,18 @@ window.InkCamera=(()=>{
   if(![11,12,15,16].every(i=>p[i])||Math.hypot(p[11].x-p[12].x,p[11].y-p[12].y)<54){prev=null;return null}
   prev=p;return p
  }
- return {open,stop,paint,read}
+ async function prepareHands(){
+  handStamp=-1;handTick=0
+  if(!hand){
+   handLoading=handLoading||create(true).finally(()=>{handLoading=null;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]})
+   hand=await handLoading
+  }
+ }
+ function readHand(now){
+  if(!stream||!hand||video.readyState<2||handStamp===video.currentTime||now-handTick<47)return
+  handStamp=video.currentTime;handTick=now
+  const result=hand.recognizeForVideo(video,performance.now()),top=result.gestures[0]?.[0]
+  return {detected:!!result.landmarks[0],pose:top?.categoryName==='Closed_Fist'&&top.score>=.60?'fist':top?.categoryName==='Open_Palm'&&top.score>=.54?'palm':null}
+ }
+ return {open,stop,paint,read,prepareHands,readHand}
 })()

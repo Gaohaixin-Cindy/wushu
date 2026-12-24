@@ -113,7 +113,7 @@
       next.textContent=rec?'下一式':'跳至下一式'
       if(rec){
         $('.fa-task').textContent=e.question
-        notify(count()===5?'五禽已入画。点选任一禽回看，或保存本次研习图。':e.name+'已入画。'+e.measure+'约 '+rec.value+' 倍肩宽。',1)
+        if(count()<5)notify(e.name+'已入画。'+e.measure+'约 '+rec.value+' 倍肩宽。',1)
       }else guide()
     }
     function select(i){
@@ -155,7 +155,7 @@
       if(showing||!p)return
       elapsed+=dt
       if(records[at]){
-        age+=dt
+        if(count()<5)age+=dt
         if(complete&&age>2.35&&count()<5&&api.source==='demo')advance()
         return
       }
@@ -274,13 +274,14 @@
         }
       }
     }
-    function draw(g,p){
+    function draw(g,p,dt=0){
+      if(count()===5)age+=dt
       if(p && count()<5){
         g.save();g.globalAlpha=.8;api.body(g,p);g.restore()
       }
       if(!p&&!records[at]&&api.source==='camera'){hold=0;if(phase===1&&at===2){phase=0;baseline=null;guide()}}
       paint(g)
-      if(count()===5) title(g)
+      // Live visitors see the clue in the centre. The scholarly export keeps its own title.
     }
     function title(g){
       g.save();g.translate(621,375);g.textAlign='center'
@@ -317,7 +318,7 @@
       api.save(canvas,'五禽研习图-'+names[api.source]+'.png')
     }
     reset()
-    return {step,draw,reset,demo,destroy(){el.remove()}}
+    return {step,draw,reset,demo,finished:()=>count()===5,settling:()=>age<1.46,destroy(){el.remove()}}
   }
 })()
 

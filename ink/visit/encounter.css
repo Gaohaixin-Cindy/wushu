@@ -1,0 +1,50 @@
+/* Two lines of ink and the two hand seals only appear after the fifth animal. */
+#encounter{position:absolute;inset:0;container-type:inline-size;font-family:var(--song);isolation:isolate;text-align:center;--paper:#fdf4d9;--kai:STKaiti,KaiTi,serif;--brush:STXingkai,"华文行楷",var(--kai)}
+#encounter svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#encounter:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 31% 48% at 50% 49%,#fff9e9f2 5%,#fff4dce8 41%,transparent 95%);z-index:-1}
+.qiyu-hint,.qiyu-hands{left:50%;position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.qiyu-hint{top:29%;font:600 2.36cqw/1.8 var(--song);letter-spacing:.075em;animation:unfold-ink 1.25s .42s both}
+.qiyu-hint p{margin:0;text-shadow:0 1px 8px #ffffef}
+.qiyu-hint strong{font:400 3.56cqw/1.83 var(--brush);color:#843b20}
+.qiyu-cloud{display:flex;align-items:center;justify-content:center;gap:1cqw;color:#a07b46;margin-bottom:1.4cqw}
+.qiyu-cloud svg{width:5.8cqw;height:2cqw;stroke-width:2}
+.qiyu-cloud i{width:7cqw;height:1px;background:linear-gradient(90deg,transparent,#ac803e)}
+.qiyu-cloud i:last-child{transform:scaleX(-1)}
+.qiyu-hands{display:flex;top:58.8%;align-items:center;gap:1.3cqw;animation:unfold-ink .74s .74s both}
+.qiyu-hands button,#return-scroll{display:inline-flex;align-items:center;gap:.7cqw;justify-content:center;background:#fff9e9e8;box-shadow:inset 0 0 0 2px #fff9e9,0 3px 14px #683c1612;border:1px solid #ae7d42;border-radius:4px;font:600 clamp(13px,1.83cqw,20px)/1 var(--song);letter-spacing:.075em;min-height:34px;padding:.95cqw 1.4cqw;transition:background-color .18s,color .18s;color:#224838;touch-action:manipulation}
+.qiyu-hands svg{width:clamp(17px,2.86cqw,32px);height:clamp(17px,2.86cqw,32px);color:#964628}
+.qiyu-hands button:hover,.qiyu-hands button[aria-pressed=true],#return-scroll:hover{background:#214539;color:#fff6de;box-shadow:inset 0 0 0 1px #214539,inset 0 0 0 2px #ebc075}
+.qiyu-hands button:hover svg,.qiyu-hands button[aria-pressed=true] svg{color:#ffdf96}
+.qiyu-view{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 47%,#fffaebde 3%,#fffaeb65 41%,transparent 69%),url('../ridge.webp') center center/100% 100%;animation:receive-ink .35s ease-out both}
+.qiyu-mount{position:absolute;inset:1% 0 17%}
+.qiyu-mount canvas{width:100%;height:100%;cursor:grab;display:block;touch-action:pan-y}
+.qiyu-mount canvas:active{cursor:grabbing}
+.qiyu-mount img{height:80%;margin:5% auto 0;mix-blend-mode:multiply}
+.qiyu-name{position:absolute;top:24%;left:24%;writing-mode:vertical-rl;display:flex;align-items:center;gap:1.1cqw;pointer-events:none}
+.qiyu-name b{font:400 5.8cqw/1.15 var(--brush);letter-spacing:.15em;color:#133e30;text-shadow:0 0 10px #fffaea}
+.qiyu-name em{background:#9c4228;border:1px solid #893715;border-radius:3px;box-shadow:inset 0 0 0 1px #ffedc6;color:var(--paper);font:400 clamp(11px,1.8cqw,20px)/1.15 var(--kai);letter-spacing:.14em;padding:.55cqw .27cqw;transform:rotate(-5deg)}
+.qiyu-quote{position:absolute;left:50%;top:79.9%;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 0 7px #fff9ee,0 0 16px #fff9ee;color:#123328;font:600 clamp(12px,2.3cqw,25px)/1.2 var(--kai);letter-spacing:.05em;background:linear-gradient(90deg,transparent,#fff7e3c2 10% 90%,transparent);padding:.7cqw 3cqw;pointer-events:none}
+#return-scroll{position:absolute;top:3.5%;left:2.2%;min-height:30px;font-size:clamp(12px,1.47cqw,18px)}
+#encounter:not([data-guest=""]) .qiyu-hands{top:auto;bottom:4%;animation:none}
+#encounter:not([data-guest=""]) .qiyu-hands button{padding:.72cqw 1.32cqw;font-size:clamp(12px,1.55cqw,18px)}
+#encounter:not([data-guest=""]) .qiyu-hands svg{width:clamp(17px,2.21cqw,25px);height:clamp(17px,2.21cqw,25px)}
+@keyframes unfold-ink{from{opacity:0;transform:translate(-50%,.9em)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes receive-ink{from{opacity:0}to{opacity:1}}
+@container(max-width:610px){
+ #encounter:before{background:radial-gradient(ellipse 39% 44% at center,#fffbecf7 14%,#fff9e7e0 55%,transparent 89%)}
+ .qiyu-hint{top:24%;font-size:clamp(11px,3.23cqw,16px);letter-spacing:.016em;text-shadow:0 0 2px #fffaed}
+ .qiyu-hint strong{font-size:4.73cqw}.qiyu-hands{top:58%;gap:2.5cqw}
+ .qiyu-hands button{padding:4px 9px;min-height:32px;gap:5px}
+ .qiyu-name{left:14.8%;top:22%;gap:.75cqw}.qiyu-name em{font-size:clamp(10px,2.57cqw,13px);letter-spacing:.07em}.qiyu-quote{top:75.2%;letter-spacing:0}
+ #encounter:not([data-guest=""]) .qiyu-hands{bottom:2.6%}
+ #encounter:not([data-guest=""]) .qiyu-hands button{min-height:29px;padding:4px 8px}
+ .qiyu-mount{inset:1% 0 22%}
+}
+@container(max-width:340px){
+ .qiyu-name{top:24%;left:12%}.qiyu-name b{font-size:5.4cqw}
+ .qiyu-quote{top:73.7%;font-size:11px}
+ .qiyu-mount{inset:0 0 24%}
+ #return-scroll{min-height:26px;padding:3px 5px;font-size:11px}
+ .qiyu-hands{gap:5px}.qiyu-hands button{min-height:29px}
+}
+@media(prefers-reduced-motion:reduce){#encounter *{animation:none!important;transition:none!important}}

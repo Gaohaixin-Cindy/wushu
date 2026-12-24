@@ -16,6 +16,33 @@ const board=document.createElement('canvas');board.width=1280;board.height=800
 const land=c=>c.drawImage(board,0,0)
 let source='demo',active='',mode,ready=false,paused=false,resting=false,loading=false,session=0,t=0,p=null,prevTime=0,lastPose=0,detected=0,manual,request,blink
 const hands=new Map()
+let visit=null,handState='off'
+function handUI(state){
+ handState=state
+ sourceBar()
+ if(visit)visit.camera(state)
+}
+function endVisit(){
+ if(!visit)return
+ ++session;cam.stop();handState='off';loading=false;resting=false
+ visit.destroy();visit=null
+}
+function startVisit(){
+ visit=window.InkEncounter({status,toast,resume:()=>setPaused(false)})
+ p=null;hands.clear();canvas.classList.remove('move');canvas.tabIndex=-1
+ if(source!=='camera'){handUI('off');return}
+ const id=++session
+ handUI('loading')
+ cam.prepareHands().then(()=>{if(id===session)handUI('live')}).catch(e=>{if(id===session)lost(e)})
+}
+async function toggleHand(){
+ if(handState!=='off'){stop();return}
+ const id=++session;setPaused(false);handUI('loading')
+ try{
+  const open=await cam.open(()=>{if(id===session)lost()},true)
+  if(id===session&&open)handUI('live')
+ }catch(e){if(id===session)lost(e)}
+}
 function toast(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(blink);blink=setTimeout(()=>$('#toast').hidden=true,3400)}
 function status(s,progress=0){
  if($('#hint').textContent!==s)$('#hint').textContent=s
@@ -31,9 +58,9 @@ function save(c,name){
 const dialog=$('#info')
 function modal(title,html){
  $('#infoTitle').textContent=title;$('#infoBody').innerHTML=html
- dialog.showModal();dialog.scrollTop=0;return $('#infoBody')
+ visit?.pause(true);dialog.showModal();dialog.scrollTop=0;return $('#infoBody')
 }
-dialog.addEventListener('close',()=>{$('#infoBody').replaceChildren();lastPose=0})
+dialog.addEventListener('close',()=>{visit?.pause(paused);$('#infoBody').replaceChildren();lastPose=0})
 $('#close').onclick=()=>dialog.close()
 dialog.addEventListener('click',e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()})
 $('#help').onclick=()=>modal('体感画卷 · 玩法与数据', '<p><b>看演示</b>　用预设动作了解玩法。演示或手动体验生成的图会标明来源。</p><p><b>手动体验</b>　拖两个腕点，或触碰画面让最近的一只手移过去。五禽的熊戏还可以拖动肩心。选择腕点后可用方向键微调。</p><p><b>开启摄像头</b>　允许使用摄像头，让双肩、双肘、手腕都进入画面。面向镜头站好或坐稳，保持周围空旷，全程徒手，按舒适幅度活动。</p><p>本机的 MediaPipe 估计单人姿态，画面作镜像显示。透视、遮挡和衣物会影响读数。动作触发与双腕图仅供探索，不作专业评判。</p><p>只在点击后使用摄像头，不录音、不上传，切至后台会关闭摄像头，回到本页后可继续本轮。点击暂停会冻结画面和计时，关闭摄像头可保留当前作品。切换输入、玩法或重来会清空本轮，请先保存作品。</p><div class="row"><a class="btn" href="workshop.html#mirror">古今姿态对照</a><a class="btn" href="workshop.html#trace">动作轨迹库</a></div>')
@@ -75,18 +102,19 @@ function body(c,o){
 }
 const api={resume(){if(paused&&!resting)setPaused(false)},item:new URLSearchParams(location.search).get('item'),get source(){return source},panel,land,image,animal:image,body,pose,status,toast,save,modal}
 function reset(){
+ endVisit();sourceBar()
  t=0;p=null;lastPose=0;prevTime=0;detected=0;picked='l';hands.clear()
  manual={l:[552,453],r:[728,453],cx:640,shift:0}
  if(active==='brush'){manual.l=[452,470];manual.r=[828,470]}
  status('请跟随提示体验。');mode.reset();setPaused(false)
 }
 function setPaused(value){
- paused=value;prevTime=0;lastPose=0
+ paused=value;visit?.pause(value);prevTime=0;lastPose=0
  const el=$('#pause');el.setAttribute('aria-label',paused?'继续':'暂停');el.title=paused?'继续':'暂停'
  el.querySelector('path').setAttribute('d',paused?'M6 3l15 9L6 21Z':'M6 4h4v16H6zm8 0h4v16h-4z')
 }
 function sourceBar(){
- const on=(source==='camera'&&!resting)||loading
+ const on=visit?handState!=='off':(source==='camera'&&!resting)||loading
  $('#cameraBox').hidden=!on
  $('#pause').disabled=resting
  panel.querySelectorAll('[data-recipe],#clear,.fa-list button,.fa-next').forEach(b=>{
@@ -97,7 +125,14 @@ function sourceBar(){
  $('#source').textContent=loading?'正在开启':resting?'体感已停':({demo:'动作演示',camera:'实时体感',mouse:'手动体验'})[source]
  for(const k of ['demo','mouse','camera'])$('#'+k).setAttribute('aria-pressed',k===source&&!resting)
  $('#sourceNote').textContent=loading?'仅在本机识别，不录音。':resting?'摄像头已关闭。本轮已保留，点「继续体感」可接着练。':source==='demo'?'正在播放预设动作。切换输入会重新开始。':source==='camera'?'仅本机识别。关闭摄像头保留本轮，切换输入会清空。':active==='beasts'?'可拖动双腕和肩心，切换输入会重新开始。':'拖动绿、红两个腕点，支持双指操作。'
- canvas.classList.toggle('move',source==='mouse');canvas.tabIndex=source==='mouse'?0:-1
+ canvas.classList.toggle('move',!visit&&source==='mouse');canvas.tabIndex=!visit&&source==='mouse'?0:-1
+ if(visit){
+  $('#camera span').textContent=handState==='loading'?'取消开启':on?'关闭摄像头':'开启摄像头'
+  $('#camera').setAttribute('aria-pressed',String(on))
+  for(const k of ['demo','mouse'])$('#'+k).setAttribute('aria-pressed',String(!on&&k===source))
+  $('#sourceNote').textContent=on?'只识别单手，无需全身入镜。影像仅在本机处理。':'五禽已集齐，开启摄像头可用手势探索。'
+  $('#source').textContent=handState==='live'?'单手识别':({demo:'动作演示',camera:'体感完成',mouse:'手动体验'})[source]
+ }
 }
 function switchInput(next){
  session++;loading=false;resting=false;cam.stop()
@@ -105,6 +140,7 @@ function switchInput(next){
 }
 // Hold only the drawing and pose metrics when visitors leave to read an original page.
 function stop(){
+ if(visit){++session;cam.stop();handUI('off');return}
  if(!loading&&(source!=='camera'||resting))return
  session++;loading=false;cam.stop()
  if(source==='camera'){
@@ -120,6 +156,7 @@ function lost(reason){
 }
 $('#camera').onclick=async()=>{
  if(!ready)return
+ if(visit){await toggleHand();return}
  if(loading||source==='camera'&&!resting){stop();return}
  const id=++session;loading=true;sourceBar();$('#cameraNote').textContent='请允许使用摄像头，首次载入模型需要几秒。'
  try{
@@ -131,15 +168,16 @@ $('#camera').onclick=async()=>{
   else reset()
  }catch(e){if(id===session){console.warn(e);lost(e)}}
 }
-$('#mouse').onclick=()=>{if(ready&&(source!=='mouse'||loading))switchInput('mouse')}
+$('#mouse').onclick=()=>{if(ready&&(source!=='mouse'||loading||visit))switchInput('mouse')}
 $('#demo').onclick=()=>{if(ready)switchInput('demo')}
 $('#pause').onclick=()=>{if(ready&&!resting)setPaused(!paused)}
-$('#reset').onclick=()=>{if(resting)switchInput('demo');else if(ready)reset()}
+$('#reset').onclick=()=>{if(resting||visit&&source==='camera')switchInput('demo');else if(ready)reset()}
 function select(){
  const req=location.hash.slice(1),k=Object.hasOwn(meta,req)?req:'brush'
  if(req&&req!==k)history.replaceState(history.state,'','#'+k)
  if(active===k)return
  if(dialog.open)dialog.close()
+ if(visit){endVisit();source='demo'}
  mode?.destroy?.();panel.replaceChildren()
  if(resting){resting=false;source='demo'}
  active=k
@@ -160,7 +198,7 @@ function move(part,x,y){
  else manual[part]=[clamp(x,22,1258),clamp(y,22,778)]
 }
 canvas.onpointerdown=e=>{
- if(source!=='mouse'||paused)return
+ if(visit||source!=='mouse'||paused)return
  const [x,y]=pointer(e),dist=k=>Math.hypot(x-manual[k][0],y-manual[k][1])
  const centre=Math.hypot(x-manual.cx,y-315)
  let v=active==='beasts'&&centre<55&&centre<Math.min(dist('l'),dist('r'))?'centre':dist('l')<=dist('r')?'l':'r'
@@ -170,7 +208,7 @@ canvas.onpointerdown=e=>{
 canvas.onpointermove=e=>{const v=hands.get(e.pointerId);if(v&&source==='mouse'&&!paused)move(v,...pointer(e))}
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>hands.delete(e.pointerId)
 canvas.onkeydown=e=>{
- if(source!=='mouse'||paused)return
+ if(visit||source!=='mouse'||paused)return
  if(e.key===' '){e.preventDefault();picked=picked==='l'?'r':picked==='r'&&active==='beasts'?'centre':'l';toast(picked==='l'?'已选左腕':picked==='r'?'已选右腕':'已选肩心');return}
  const d={ArrowUp:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1]}[e.key]
  if(d){e.preventDefault();const [x,y]=manual[picked]||[manual.cx,315];move(picked,x+d[0]*15,y+d[1]*15)}
@@ -186,6 +224,13 @@ function frame(now){
  request=requestAnimationFrame(frame)
  if(!ready||paused||resting||loading||dialog.open||document.hidden||now-prevTime<30)return
  const dt=prevTime?Math.min(.15,(now-prevTime)/1000):.033;prevTime=now;t+=dt
+ if(visit){
+  if(handState==='live'){
+   try{visit.read(cam.readHand(now),now)}catch(err){lost(err)}
+  }
+  if(mode.settling()){ctx.save();land(ctx);mode.draw(ctx,null,dt);ctx.restore()}
+  return
+ }
  let fresh=true
  if(source==='camera'){
   let candidate
@@ -202,7 +247,8 @@ function frame(now){
  if(active==='bow'&&source==='camera')cam.paint(ctx);else land(ctx)
  if(source==='mouse'&&active==='bow')body(ctx,p)
  mode.draw(ctx,p,dt)
- if(source==='mouse')handles(ctx,p)
+ if(mode.finished?.())startVisit()
+ else if(source==='mouse')handles(ctx,p)
  ctx.restore()
 }
 Promise.all(Object.keys(window.inkArt).map(k=>image(k).decode())).then(()=>{
