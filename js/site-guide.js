@@ -227,17 +227,25 @@ h3 svg{width:15px;color:var(--red)}
 #filmPlayer{width:100%;aspect-ratio:16/9;display:block;max-height:67dvh;background:#000}
 #filmError{padding:8px 15px}
 #filmError a{text-decoration:underline}
-#filmChapters{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:12px}
+#filmChapters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;padding:12px}
 #filmChapters button{border-radius:6px;padding:8px 4px;background:#29433a;font-size:14px}
 #filmChapters button:hover,#filmChapters button[aria-current=true]{background:#eed19b;color:#173c32}
 #filmChapters small{display:block;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:920px),(max-height:630px){
+ #filmChapters{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px}
+ #filmPlayer{max-height:calc(94dvh - 185px)}
+ #filmChapters button{font-size:13px;padding:5px 2px;overflow-wrap:anywhere}
+}
+@media(max-width:365px){
+ #filmChapters button{font-size:12px;letter-spacing:0}
+}
 @media(max-width:730px){
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .finder{padding:16px 16px 0}#results{padding:8px 16px 20px}.recent,.where{padding:11px 16px 0}
  .tiles a{padding:10px}.tiles b{font-size:14px}.tiles small{font-size:12px}
  .links{gap:0 13px}.links a{font-size:13px;min-height:30px}.links a svg,#play small{display:none}
  .heading{gap:9px}#play{font-size:14px}
- #filmChapters{grid-template-columns:repeat(3,1fr);padding:8px}
+ #filmChapters{grid-template-columns:repeat(4,minmax(0,1fr));padding:8px}
  #filmTitle{font-size:15px}
  #tourFilm .heading{padding:6px 9px 6px 12px}
  .search{margin:8px 0} h3 a{font-size:18px}
@@ -250,7 +258,7 @@ h3 svg{width:15px;color:var(--red)}
  .links:lang(zh) a,.links:lang(ja) a{justify-content:center}
 }
 @media(max-width:365px){.heading h2{font-size:18px}#play svg{display:none}.close{width:30px}}
-@media(max-height:455px){.finder{position:static}#filmPlayer{max-height:52dvh}#tourFilm{width:min(92vw,680px)}#filmChapters{grid-template-columns:repeat(6,1fr);padding:5px}#filmChapters button{padding:4px 2px;font-size:12px}}
+@media(max-height:455px){.finder{position:static}#filmPlayer{max-height:min(52dvh,calc(94dvh - 153px))}#tourFilm{width:min(92vw,680px)}#filmChapters{padding:5px}#filmChapters button{padding:4px 2px;font-size:12px}}
 </style>
 <dialog id="guide" aria-labelledby="guideTitle">
  <div class="finder">
@@ -263,7 +271,7 @@ h3 svg{width:15px;color:var(--red)}
 <dialog id="tourFilm" aria-labelledby="filmTitle">
  <div class="heading"><h2 id="filmTitle"></h2><a id="filmVisit" href="index.html#route"><span></span>${arrow}</a><button class="close" id="filmClose" type="button">${cross}</button></div>
  <video id="filmPlayer" controls playsinline preload="none" aria-labelledby="filmTitle"></video>
- <p id="filmError" role="status" hidden><a href="assets/video/site-tour.mp4?v=scene6" target="_blank" rel="noopener"></a></p>
+ <p id="filmError" role="status" hidden><a href="assets/video/site-tour.mp4?v=film9" target="_blank" rel="noopener"></a></p>
  <div id="filmChapters" role="group"></div>
 </dialog>`
 
@@ -555,19 +563,21 @@ function modal(){
 for(const panel of [dlg,film])new MutationObserver(modal).observe(panel,{attributes:true,attributeFilter:['open']})
 
 const pointers=[
- [0,'首页导览|Overview|サイト案内','index.html#route','选择参观路线|Choose a tour|コースを選ぶ'],
- [6,'一招入卷|Challenge|一手に挑戦','challenge.html','挑战一招|Try a pose|挑戦へ'],
- [21.75,'3D 博物馆|3D Museum|3D 博物館','museum.html','去博物馆|Visit museum|博物館へ'],
- [43.75,'3D 观武|3D Arena|3D 演武場','theatre.html','去演武场|Visit arena|演武場へ'],
- [67.25,'体感画卷|Ink in Motion|体感絵巻','ink.html#brush','去体验|Try it|体験する'],
- [92.75,'今日宜练|Daily plan|今日の導引','today.html','定制习练计划|Make a plan|予定を作る']
+ [0,'首页挑战|Challenge|挑戦','index.html#main','挑一招|Pick a pose|型を選ぶ'],
+ [15,'双图战帖|Photo card|比較カード','challenge.html?id=W01-1','试试长拳|Try Long Fist|長拳に挑戦'],
+ [38,'封号图鉴|Titles|称号図鑑','index.html#honors','看封号|View titles|称号を見る'],
+ [60,'博物馆|Museum|博物館','museum.html','去博物馆|Visit museum|博物館へ'],
+ [75,'山水观武|3D Arena|演武場','theatre.html','去演武场|Visit arena|演武場へ'],
+ [89,'体感画卷|Ink art|体感絵巻','ink.html#brush','去画一笔|Try it|体験する'],
+ [105,'今日宜练|Daily plan|今日の導引','today.html','去选一式|Make a plan|予定を作る'],
+ [116,'回到首页|Home|ホーム','index.html#main','回到首页|Go home|ホームへ']
 ]
 const parts=$('#filmChapters'),visit=$('#filmVisit')
 let activePart=-1
 function updateFilm(){
  let n=0
  while(n+1<pointers.length&&pointers[n+1][0]<=player.currentTime)n++
- if(player.currentTime>=115.75||player.ended)n=0
+
  if(activePart===n)return
  activePart=n
  for(const [i,b] of Array.from(parts.children).entries())b.setAttribute('aria-current',i===n?'true':'false')
