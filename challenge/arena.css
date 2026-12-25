@@ -1,15 +1,15 @@
 :root{--pine:#143e34;--seal:#983c23;--gold:#b88a47;--line:#d6cdba;--paper:#fcf9f0;--song:"Source Han Serif SC","Noto Serif SC","STSong",SimSun,serif;--kai:"STXingkai",STKaiti,KaiTi,var(--song)}
 *{box-sizing:border-box}
-body{margin:0;color:var(--pine);font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;background:#f8f5e9;min-height:100vh;padding-bottom:60px}
-body:before{content:"";position:absolute;inset:0 0 auto;height:clamp(330px,46vw,655px);background:linear-gradient(0deg,#f8f5e9,transparent 52%),url(../assets/home/sword-mist.webp) center 80%/cover;opacity:.19;z-index:-1}
+body.pose-page{margin:0;color:var(--pine);font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;background:#f8f5e9;min-height:100vh;padding-bottom:60px}
+body.pose-page:before{content:"";position:absolute;inset:0 0 auto;height:clamp(330px,46vw,655px);background:linear-gradient(0deg,#f8f5e9,transparent 52%),url(../assets/home/sword-mist.webp) center 80%/cover;opacity:.19;z-index:-1}
 body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
-a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}select{font-size:14px}button:disabled{cursor:default;opacity:.6}
+:where(.pose-page,.pose-ui) a{color:inherit;text-decoration:none}:where(.pose-page,.pose-ui) :is(button,select){font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}select{font-size:14px}button:disabled{cursor:default;opacity:.6}
 button,a{touch-action:manipulation;transition:background-color .2s,color .2s}
-a:hover,button:hover{color:var(--seal)}
+ :where(.pose-page,.pose-ui) :is(a,button):hover{color:var(--seal)}
 :focus-visible{outline:3px solid #bf7935;outline-offset:3px}
-h1,h2,p{margin:0}h1,h2{font-family:var(--song)}
-svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:where(.pose-page,.pose-ui) :is(h1,h2,p){margin:0}:where(.pose-page,.pose-ui) :is(h1,h2){font-family:var(--song)}
+:where(.pose-page,.pose-ui) svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .row{display:flex;align-items:center;gap:10px}
 .shell{width:min(90%,1270px);margin-inline:auto}
 .mast{border-bottom:1px solid #113c311f;background:#fcfbf5f5;position:sticky;top:0;z-index:10}
@@ -19,11 +19,11 @@ svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;fill:none;strok
 .mast nav a:first-child,.notes button{color:var(--seal)}
 .logo{font:28px/1 var(--kai);letter-spacing:.07em;white-space:nowrap}
 .logo b{background:#a63e24;color:#fff7e9;font:23px/1 KaiTi,var(--song);border:1px solid #edd1aa;padding:5px 3px;outline:1px solid #ac4129;outline-offset:1px;transform:rotate(-4deg);border-radius:3px 5px 2px}
-.directory{padding:7px 14px;border:1px solid #546b5d;border-radius:5px;margin-left:9px}
+.mast .directory{padding:7px 14px;border:1px solid #546b5d;border-radius:5px;margin-left:9px}
 .intro{margin:24px 0 18px;align-items:flex-end}
 .kicker{font:600 13px/1.6 var(--song);color:var(--seal);letter-spacing:.16em}
 .kicker:before{content:"";display:inline-block;width:32px;border-bottom:1px solid #b6723e;vertical-align:middle;margin-right:12px}
-h1{font:normal clamp(46px,4.4vw,70px)/1.1 var(--kai);letter-spacing:.075em;margin-top:5px}
+.pose-page h1{font:normal clamp(46px,4.4vw,70px)/1.1 var(--kai);letter-spacing:.075em;margin-top:5px}
 .pair{gap:20px}.pair>*{padding:6px 0}.pair #random{color:var(--seal)}
 #styles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;border:1px solid #c6b999;border-radius:7px;background:var(--paper);overflow:hidden}
 #styles button{position:relative;padding:11px 4px 15px;font:600 clamp(16px,1.25vw,20px)/1.5 var(--song);letter-spacing:.09em;overflow-wrap:anywhere}
@@ -115,14 +115,14 @@ html:lang(en) #actorName{writing-mode:horizontal-tb;font:italic 19px Georgia;let
 #breakdown i{height:5px;background:#e5dfcf}
 #breakdown b{height:100%;display:block;background:#337766}
 #suggest{margin:17px 0 6px;font:600 16px/1.55 var(--song)}
-#best,.consent{font-size:13px;color:#586058}
+#best{font-size:13px;color:#586058}
 .decisions{margin:18px 0 9px;flex-wrap:wrap;gap:8px}
 .decisions button{padding:9px 15px;border:1px solid var(--pine);border-radius:5px}
-.consent{display:inline-flex;align-items:center;gap:5px}
+
 #after{margin-top:18px}
 html:lang(en) #styles button{font:500 14px/1.4 system-ui;letter-spacing:0}
 html:lang(en) #styles small{font:12px/1.5 system-ui;letter-spacing:0}
-html:lang(en) h1{font:500 45px/1.1 Georgia;letter-spacing:0}
+html:lang(en) .pose-page h1{font:500 45px/1.1 Georgia;letter-spacing:0}
 html:lang(en) .rankline h2,html:lang(en) #galleryHeading{font:500 25px/1.15 Georgia}
 html:lang(en) #tiers strong{letter-spacing:0;font:600 16px/1.3 Georgia}
 html:lang(en) #welcome{gap:4px}
@@ -132,8 +132,8 @@ html:lang(en) #welcome h2{font-size:24px}
 #welcome{gap:7px}#start{padding:10px 18px;margin-top:0}.notes{font-size:13px}
 }
 @media(max-width:740px){
-.mast>.shell{height:55px}.logo{font-size:20px;gap:6px}.logo b{font-size:18px;padding:4px 2px}.directory{padding:6px 8px;font-size:13px;margin-left:0;gap:5px}.directory svg{width:16px}#clanguage{max-width:66px}
-.intro{margin:12px 0;align-items:center}.kicker{font-size:11px;letter-spacing:.06em}.kicker:before{width:14px;margin-right:6px}h1,html:lang(en) h1{font-size:34px}.pair{flex-direction:column;align-items:flex-end;gap:0;font-size:13px}.pair>*{padding:3px 0}
+.mast>.shell{height:55px}.logo{font-size:20px;gap:6px}.logo b{font-size:18px;padding:4px 2px}.mast .directory{padding:6px 8px;font-size:13px;margin-left:0;gap:5px}.mast .directory svg{width:16px}#clanguage{max-width:66px}
+.intro{margin:12px 0;align-items:center}.kicker{font-size:11px;letter-spacing:.06em}.kicker:before{width:14px;margin-right:6px}.pose-page h1,html:lang(en) .pose-page h1{font-size:34px}.pair{flex-direction:column;align-items:flex-end;gap:0;font-size:13px}.pair>*{padding:3px 0}
 #styles{grid-template-columns:repeat(3,minmax(0,1fr))}#styles button{font-size:15px;padding:7px 2px 11px}#styles button:nth-child(-n+3){border-bottom:1px solid #e7dec9}
 #styles small{font-size:12px}#styles button[aria-pressed=true]:after{bottom:4px;width:4px;height:4px}
 #selectedPose{display:none}.select-line{gap:3px;min-height:0;padding:9px 0}#scope{font-size:12px;text-align:center;width:100%}
@@ -193,4 +193,95 @@ html:lang(en) #welcome p{font-size:13px}
  body.playing .demo .frame{height:clamp(150px,25dvh,230px)}
  body.playing #guidePose:not([hidden])~button,body.playing #guidePose:not([hidden])~#demoTag{display:none}
  #training{scroll-margin-top:58px}
+}
+
+/* The same pose controls run on the homepage and the standalone challenge. */
+.pose-ui{font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:var(--pine)}
+.pose-ui>svg{width:0;height:0;overflow:hidden}
+.pose-ui .select-line{min-height:48px;padding:6px 0}
+.pose-ui .pair{font-size:14px;line-height:1.45}
+.pose-ui .pair svg{width:17px}
+.pose-ui .under{padding:13px 17px;column-gap:12px}
+.pose-ui .notes{padding-block:10px 12px}
+#welcome{background:linear-gradient(90deg,#fff9e740,#fff9e778 45%,#fff9e726),url(../ink/ridge.webp) center 57% / cover}
+#start{font-weight:600;background:#a53c21;letter-spacing:.065em;box-shadow:0 5px 14px #74331530,inset 0 0 0 1px #92381b}
+#start:hover{background:#8d301c}
+
+/* Awards are secondary to the two pictures. The gallery keeps its large 3D stage. */
+#result.scored{width:min(95%,960px);background:#fcfaf2;max-height:94dvh}
+#comparison{background:linear-gradient(0deg,#fcfaf2,transparent 96%),linear-gradient(90deg,#fff9ebbb,#fff9ebaa),url(../ink/ridge.webp) center 44%/cover;padding:22px 28px 0}
+#resultPose{font-size:17px;letter-spacing:.075em;margin:0 32px 12px 0}
+.pose-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pose-pair figure{margin:0;display:flex;flex-direction:column-reverse;background:#f5f0e2;border:1px solid #cbb997;border-radius:6px;overflow:hidden}
+.pose-pair figcaption{padding:6px;text-align:center;font:600 16px/1.4 var(--song);letter-spacing:.08em}
+.pose-pair figure+figure{background:#e5ede4;border-color:#95aa96}
+.shot{position:relative;background:#e8e3d7;aspect-ratio:16/9;width:100%;max-height:35dvh}
+.shot>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+#comparison.portrait .pose-pair{grid-template-columns:1.55fr 1fr}
+#comparison.portrait .shot{aspect-ratio:auto;height:clamp(155px,33dvh,307px)}
+.scored #outcome{display:grid;grid-template-columns:minmax(110px,16%) minmax(0,1fr) minmax(245px,35%);align-items:center;padding:16px 28px 18px;gap:14px 17px}
+.scored #illustration{border:0;background:none;padding:0}
+.scored #guests{height:clamp(115px,18dvh,148px)}
+.scored #guests:before{max-width:88%;background:radial-gradient(closest-side,#ffe7a990,#fff1ce50 87%,transparent)}
+.scored :is(#actorName,#speech,#turnBar){display:none}
+.scored #marks{padding:0}
+.scored #awardedBy{color:var(--seal);font:600 14px/1.5 var(--song);letter-spacing:.05em}
+.scored .rankline{justify-content:flex-start;gap:4px 18px;margin:4px 0}
+.scored #rank{font-size:clamp(25px,3.1vw,34px)}
+html:lang(en) .scored #rank{font-size:21px}
+.scored #score{font:normal 23px/1.3 Georgia,serif}
+.scored #suggest{font:600 15px/1.55 var(--song);margin:6px 0 3px}
+.scored #best{color:#626b60}
+.scored #breakdown{padding-left:24px;border-left:1px solid #d9cfba;min-width:0}
+.scored #breakdown>div{font-size:14px;gap:8px;grid-template-columns:auto 1fr 58px}
+.scored #breakdown>div:last-child{margin:0}
+.scored #breakdown span{font-family:Georgia,serif;font-size:15px}
+#resultActions{grid-column:1/-1;border-top:1px solid var(--line);padding-top:15px;display:grid;grid-template-columns:auto 1fr;gap:7px 12px}
+#resultActions .decisions{margin:0}
+#resultActions .privacy{font-size:13px;color:#626b60;grid-column:1/-1;grid-row:2}
+#resultActions #after{margin:0;justify-content:flex-end;gap:5px 16px}
+#resultActions #download{background:var(--pine);color:#fff9e8;font-weight:600}
+#resultActions #download:hover{background:#23644f}
+#resultActions button:not(.main-btn):hover{background:#edeadf;color:var(--pine)}
+@media(max-width:840px){
+ .scored #outcome{padding:14px 18px;gap:12px;grid-template-columns:115px 1fr 225px}
+ .scored #breakdown{padding-left:14px}
+ #comparison{padding:16px 18px 0}
+ #resultActions{display:flex;flex-direction:column;gap:7px}
+ #resultActions #after{justify-content:flex-start}
+}
+@media(max-width:740px){
+ .pose-ui .pair{flex-direction:row;justify-content:space-between;align-items:center;width:100%;font-size:13px}
+ .pose-ui .select-line{padding-block:4px;min-height:36px}
+ .pose-ui .under{padding:8px 11px}
+ .pose-ui .notes>div{order:-1}
+ .pose-ui .notes{padding:5px 0 11px;font-size:12px}
+ .pose-ui .notes button{font-size:14px}
+ #comparison{padding:14px 12px 0}
+ #resultPose{margin-bottom:10px;font-size:15px}
+ .pose-pair{gap:7px}
+ .pose-pair figcaption{font-size:13px;padding:5px 2px}
+ .shot{max-height:none;aspect-ratio:1.5}
+ #comparison.portrait .pose-pair{grid-template-columns:1.4fr 1fr}
+ #comparison.portrait .shot{height:clamp(130px,38vw,205px)}
+ .scored #outcome{grid-template-columns:clamp(76px,24vw,126px) minmax(0,1fr);gap:12px 9px;padding:14px}
+ .scored #guests{height:clamp(90px,26vw,124px)}
+ .scored #breakdown{grid-column:1/-1;padding:0;border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px}
+ .scored #breakdown>div{font-size:12px;margin:0;grid-template-columns:1fr auto;gap:2px}
+ .scored #breakdown i{grid-column:1/-1;grid-row:2;height:4px}
+ .scored #breakdown span{font-size:13px}
+ .scored #awardedBy,.scored #best{font-size:12px}
+ .scored .rankline{gap:3px 8px}
+ .scored #rank{font-size:clamp(20px,6vw,28px)}
+ .scored #score{font-size:18px}
+ .scored #suggest{font-size:13px;margin:4px 0 2px}
+ #resultActions{padding-top:12px}
+ #resultActions .decisions{gap:6px}
+ #resultActions button{font-size:13px;letter-spacing:0;padding:8px 6px;flex:auto}
+ #resultActions .privacy{font-size:12px}
+ #resultActions #after a{font-size:12px}
+}
+@media(max-width:380px){
+ #resultActions .decisions{display:grid;grid-template-columns:1fr 1fr}
+ #resultActions #download{grid-column:1/-1}
 }

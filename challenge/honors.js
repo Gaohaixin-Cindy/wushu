@@ -83,6 +83,8 @@ window.PoseHonors=(()=>{
  })
  $('turnBack').onclick=()=>stage?.turn(0)
  function display(tier,preview){
+   dialog.classList.toggle('scored',!preview)
+   for(const id of ['comparison','breakdown','resultActions'])$(id).hidden=preview
    $('marks').hidden=preview
    $('gallery').hidden=!preview
    const title=preview?'galleryHeading':'rank'

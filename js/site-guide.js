@@ -309,7 +309,7 @@ function describe(href){
   active=hash==='#album'?'practice.html?group=wuqin&action=tiger#album':'practice.html?group='+q.get('group')+'#practice-panel'
   if(q.has('action')&&hash!=='#album')detail=details.find(x=>U(x[1]).searchParams.get('action')===q.get('action'))?.[0]
  }
- if(file==='challenge.html'&&q.has('id'))detail=details.find(x=>x[1]==='challenge.html?id='+q.get('id'))?.[0]||window.WushuPoses?.find(p=>p.id===q.get('id'))?.name
+ if((file==='challenge.html'||file==='index.html')&&q.has('id'))detail=details.find(x=>x[1]==='challenge.html?id='+q.get('id'))?.[0]||window.WushuPoses?.find(p=>p.id===q.get('id'))?.name
  if(file==='watch.html'||file==='lingnan.html'||file==='shanshui.html'||file==='theatre.html'&&q.has('item')){
   const slug=q.get('item')||q.get('id')||(file==='lingnan.html'?'nanquan':'changquan')
   detail=details.find(x=>x[1]==='shanshui.html?item='+slug)?.[0]
@@ -405,7 +405,7 @@ function label(){
   b.querySelector('span').textContent=tr(title)
  }
 }
-const snapshot=()=>[...document.querySelectorAll('video')].filter(v=>!v.paused&&!v.ended&&!v.srcObject&&!v.closest('#challenge-preview'))
+const snapshot=()=>[...document.querySelectorAll('video')].filter(v=>!v.paused&&!v.ended&&!v.srcObject)
 let paused=[],leaving=false
 function link(target,name){
  const a=document.createElement('a')
@@ -492,6 +492,17 @@ function visitLink(e){
  const target=U(destination)
  const same=target.pathname===location.pathname&&target.search===location.search
  const close=()=>{if(film.open)film.close();if(dlg.open)dlg.close()}
+ if(pageName==='index'&&target.pathname.endsWith('/challenge.html')&&!prev&&!target.hash&&!target.searchParams.has('tour')&&el('#poseArena')){
+  const id=target.searchParams.get('id')
+  const pose=[...document.querySelectorAll('#styles [data-pose]')].find(b=>b.dataset.pose===id)
+  if(!id||pose){
+   e.preventDefault()
+   close()
+   pose?.click()
+   el('#main').scrollIntoView()
+   return
+  }
+ }
  if(same&&prev?.museum&&pageName==='museum'&&window.wuVisitAgain){
   e.preventDefault()
   close()

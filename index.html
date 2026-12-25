@@ -4,17 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>卷间武韵 · 追寻属于中国人的身体文化记忆</title>
-<meta name="description" content="从典籍与文物出发，漫游中国武术数字博物馆，在山水演武场看八项套路，亲手绘出动作的水墨轨迹。">
+<meta name="description" content="跟着六式示范挑战你的武功等级，用镜头定格姿势，带走双图战帖。还可以体验体感画卷、山水演武与三维博物馆。">
 <meta name="theme-color" content="#f8f6ee">
 <link rel="preload" href="assets/home/autumn-duet.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/daily.css">
 <link rel="stylesheet" href="css/home.css?v=tourfilm1">
-<link rel="stylesheet" href="challenge/front.css?v=six3">
-<script defer src="challenge/poses.js?v=six3"></script>
-<script defer src="challenge/front.js?v=six3"></script>
+<link rel="stylesheet" href="challenge/arena.css?v=pair7">
+<link rel="stylesheet" href="challenge/front.css?v=scroll8">
+<script defer src="challenge/front.js?v=scroll8"></script>
 </head>
 <body data-i18n-ignore>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="badge-W01-1" viewBox="0 0 48 48">
+  <path fill="currentColor" stroke="none" d="M2 12Q15 11 23 22Q23 17 27 18L33 20L29 21Q34 15 46 13L39 18L41 18L33 23L36 23Q31 27 25 26L18 34L12 37L16 30L6 33L18 25Q12 24 8 20L13 21L5 16L10 18Z"/>
+  <path d="M6 38q12 3 16-4t9-2q2 4-2 4t-1-2M21 39h13q6 0 8-5"/>
+ </symbol>
+ <symbol id="badge-W07-1" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="18"/>
+  <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M24 6a18 18 0 0 0 0 36a9 9 0 0 0 0-18a9 9 0 0 1 0-18M24 30a3 3 0 1 1 0 6a3 3 0 1 1 0-6"/>
+  <circle cx="24" cy="15" r="3" fill="currentColor" stroke="none"/>
+ </symbol>
+ <symbol id="badge-W05-1" viewBox="0 0 48 48">
+  <path d="M11 33Q6 28 6 20v-6q0-5 4-5t4 4v5q0 5-4 5q-3 0-4-3M14 14V9q0-4 4-4t4 4v8M22 10q0-4 4-4t4 4v7M30 14q0-4 4-4t4 4v4M13 35l-.5-4 23 1-1 9H13z"/>
+  <path d="M34 32q6-3 6-9q0-5-4-5H22q-5 0-5 4t5 4h5q-2 2-1 5M17 36h14"/>
+ </symbol>
+ <symbol id="badge-B01" viewBox="0 0 48 48">
+  <path d="M12 23a12 12 0 0 1 24 0M24 4v3M10 10l3 3m25-3-3 3M5 20h3m32 0h3"/>
+  <path d="M3 33h25c7 0 7-8 1-8q-3-7-9-2q-4-2-6 3q-5-1-6 3H5m11 1h10m-16 8h26q8-2 5-9-2-4-6-3M20 42h10"/>
+ </symbol>
+ <symbol id="badge-B02" viewBox="0 0 48 48">
+  <path d="M5 12Q10 15 12 12Q15 7 23 10Q30 11 33 16Q39 21 38 28Q37 35 34 37Q32 39 36 43M5 12l9 22 22 9M9 39l32-32m-7 1 7-1-1 7M9 34l-3 8 8-3m12-28 11 11"/>
+  <path d="M34 8l6 6 1-7z" fill="currentColor"/>
+ </symbol>
+ <symbol id="badge-SALUTE" viewBox="0 0 48 48">
+  <path d="M3 34l8-8q1-6 6-12l7-8q3-2 4 2l-8 11 10-8q4-3 6 1l1 3q4 0 4 5 4 1 2 5l-7 9q-4 5-10 3l-8 6M11 27l9 10M33 13l-6 6m10-3-6 7m10-3-6 7"/>
+  <path d="M19 26l5-5q3-3 6 1l5 6q1 3-3 4l-6-4q-3 5-7 4"/>
+ </symbol>
  <symbol id="filmPlay" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.6 17 12 10 16.4Z"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -45,10 +70,11 @@
 <main id="main">
  <section class="cover" aria-labelledby="title">
   <div class="wrap">
-   <p class="rubric"><i></i><span data-t="中国武术 · 数字人文|CHINESE MARTIAL ARTS · DIGITAL HUMANITIES|中国武術 · デジタル人文学">中国武术 · 数字人文</span></p>
-   <div class="heading"><h1 id="title">卷间武韵</h1><span class="seal" aria-hidden="true">文<br>武</span></div>
-   <p class="sub" data-t="追寻属于中国人的身体文化记忆|Exploring the memory of movement in Chinese culture|中国の身体文化の記憶をたどる">追寻属于中国人的身体文化记忆</p>
-   <div class="lead"><a class="main-link" href="challenge.html"><span data-t="挑战一招|Try a pose|一手に挑戦">挑战一招</span><svg><use href="#arrow"/></svg></a><a class="alt" href="#route"><svg><use href="#map"/></svg><span data-t="选择参观路线|Choose a tour|コースを選ぶ">选择参观路线</span></a></div>
+   <div class="challenge-title">
+    <h1 id="title"><span data-t="少侠，|Ready for |いざ、">少侠，</span><em><span data-t="敢接一招|a challenge|一手勝負">敢接一招</span><svg class="sweep" aria-hidden="true" viewBox="0 0 320 30" preserveAspectRatio="none"><path d="M3 22Q88 4 224 6Q282 5 318 10L290 11L305 14L242 14Q159 12 27 25L63 19L12 24L31 19Z"/><path d="M12 17Q60 4 213 3Q84 6 12 17M51 27Q131 14 255 17Q147 17 51 27M265 5L301 6L314 8Z"/></svg></em><span data-t="吗？|?|！">吗？</span></h1>
+    <span class="challenge-seal" aria-hidden="true">一招<br>入卷</span>
+   </div>
+   <p class="inviting"><svg aria-hidden="true"><use href="#cloudline"/></svg><span data-t="选一式，定住半秒，测测你的武功等级。|Choose a pose and hold for half a second to reveal your rank.|型を選び、約半秒キープして武術レベルをチェック。">选一式，定住半秒，测测你的武功等级。</span></p>
   </div>
   <div class="duet" aria-hidden="true"><canvas></canvas></div>
   <button class="tour-play" type="button" aria-haspopup="dialog" aria-controls="tourFilm"><svg aria-hidden="true"><use href="#filmPlay"/></svg><span data-t="视频导览|Video tour|動画ガイド">视频导览</span><small>02:00</small></button>
@@ -57,21 +83,8 @@
   </button>
  </section>
  <div class="wrap content">
-  <section id="challenge-preview" aria-label="一招入卷">
-   <div class="try-scene">
-    <video muted playsinline autoplay loop preload="metadata" aria-hidden="true" src="challenge/clips/W01-1.mp4?v=six3"></video>
-    <div class="try-step"><button type="button" id="prev-pose" aria-label="上一个示范"><svg><use href="#arrow"/></svg></button>
-     <a href="challenge.html?id=W01-1" id="featured-pose">长拳 · 双臂平展</a>
-     <button id="next-pose" type="button" aria-label="下一个示范"><svg><use href="#arrow"/></svg></button>
-     <button id="pause-pose" type="button" aria-label="暂停示范"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M7 5v14l11-7z"/></svg></button>
-    </div>
-   </div>
-   <div class="try-copy">
-    <div class="try-kicker" data-t="体感挑战　·　徒手六式|UPPER BODY · 6 POSES|体感チャレンジ　·　素手の六つの型">体感挑战　·　徒手六式</div>
-    <h2 data-t="一招入卷|Strike a pose|一手入巻">一招入卷</h2>
-    <p data-t="只看上半身，坐着也能玩。照图抬手，停半秒。|Just your upper body. Sit or stand, match the guide and pause for half a second.|上半身だけで、座ったままでも。図に合わせて腕を上げ、約0.5秒キープ。">只看上半身，坐着也能玩。照图抬手，停半秒。</p>
-    <div class="try-cta"><a id="try-current" class="main-link" href="challenge.html?id=W01-1"><span data-t="试试这招|Try this pose|この技に挑戦">试试这招</span><svg><use href="#arrow"/></svg></a><a href="challenge.html?random=1" class="try-random"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q3 0 5-4m2-4q2-4 5-4h3m-3-3 3 3-3 3"/></svg><span data-t="随机抽一式|Surprise me|おまかせ">随机抽一式</span></a></div>
-   </div>
+  <section id="challenge-preview" aria-labelledby="title">
+   <div id="poseArena" class="pose-ui"></div>
   </section>
   <section id="highlights">
    <div class="section-head"><h2><svg><use href="#cloudline"/></svg><span data-t="特色体验|Highlights|おすすめの体験">特色体验</span></h2><i></i><a href="#volumes" data-open><span data-t="查看全部功能|Explore all features|すべての機能">查看全部功能</span><svg><use href="#arrow"/></svg></a></div>
@@ -105,10 +118,20 @@
 </div></footer>
 <script>window.WUSHU_LOCALES={"卷间武韵 · 追寻属于中国人的身体文化记忆":["Wushu in the Pages · Chinese Martial Arts","巻間武韻 · 中国武術"]}</script>
 <script src="js/i18n.js"></script>
+<script src="challenge/layout.js?v=pair7"></script>
+<script src="challenge/poses.js?v=six3"></script>
+<script src="challenge/engine.js?v=six3"></script>
+<script src="ink/camera.js?v=six3"></script>
+<script src="challenge/history.js?v=six3"></script>
+<script src="challenge/language.js?v=six3"></script>
+<script src="challenge/honors.js?v=pair7"></script>
+<script src="challenge/card.js?v=pair7"></script>
+<script src="challenge/arena.js?v=scroll8"></script>
+
 <script src="js/tour.js?v=six3"></script>
 
 <script src="js/find.js?v=six3"></script>
-<script src="js/site-guide.js?v=scene6"></script>
+<script src="js/site-guide.js?v=pair7"></script>
 <script src="js/home.js?v=guide4"></script>
 <script src="js/autumn.js"></script>
 <script src="js/daily-data.js"></script>

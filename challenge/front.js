@@ -1,35 +1,22 @@
-(()=>{
- const pick=s=>document.querySelector(s),v=pick('.try-scene video'),play=pick('#pause-pose')
- const list=window.WushuPoses.filter(p=>p.video)
- let n=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches
- const lang=()=>({en:2,ja:3}[document.documentElement.lang]||1)
- function titles(){
-   const pose=list[n],i=lang()-2
-   const names=i<0?[pose.title,pose.name]:pose.tr.slice(0,2).map(t=>t.split('|')[i])
-   pick('#featured-pose').textContent=names.join(' · ')
-   pick('#prev-pose').setAttribute('aria-label',['','上一个示范','Previous pose','前のお手本'][lang()])
-   pick('#next-pose').setAttribute('aria-label',['','下一个示范','Next pose','次のお手本'][lang()])
-   play.setAttribute('aria-label',(still?['','播放示范','Play','再生']:['','暂停示范','Pause','一時停止'])[lang()])
-   play.classList.toggle('off',still)
+(() => {
+ // The ink ring is part of the waiting screen only. It disappears before the camera comes on.
+ const welcome=document.getElementById('welcome')
+ if(welcome){
+   welcome.insertAdjacentHTML('afterbegin',`
+    <svg class="ink-orbit" viewBox="0 0 340 340" aria-hidden="true" fill="currentColor" stroke="none">
+      <path d="M295 258C240 351 88 338 32 236C-20 138 49 15 160 13C260 9 335 78 321 193C332 89 254 16 164 21C52 26 2 144 41 229C81 318 221 353 295 258Z"/>
+      <path d="M24 117C75-27 276-22 320 109C276-16 80-23 24 117M38 250C100 351 239 359 304 245C232 361 82 322 38 250M301 249C409 16 81-93 17 132C83-92 405 24 301 249M23 203C11 121 64 17 184 25C85 24 6 106 23 203Z"/>
+      <path d="M28 211Q20 179 24 140M21 209Q27 237 48 261M291 73Q335 129 315 203M66 286Q121 333 211 316" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="315" cy="211" r="3"/><circle cx="312" cy="221" r="1.6"/><circle cx="24" cy="224" r="1.6"/>
+    </svg>
+   `)
+   document.querySelector('#challenge-preview .panels').insertAdjacentHTML('beforeend','<span class="meet-seal" aria-hidden="true">武</span>')
  }
- function motion(){v.autoplay=!still;if(still)v.pause();else v.play().catch(()=>{});titles()}
- function show(next){
-   n=(next+list.length)%list.length
-   const id=list[n].id
-   v.src='challenge/clips/'+id+'.mp4?v=six3'
-   if(still)v.currentTime=2
-   for (const a of [pick('#featured-pose'),pick('#try-current')]) a.href='challenge.html?id='+id
-   motion()
- }
- if(still)v.currentTime=2
- play.onclick=()=>{still=!still;motion()}
- pick('#prev-pose').onclick=()=>show(n-1)
- pick('#next-pose').onclick=()=>show(n+1)
- new MutationObserver(titles).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
- motion()
- const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else motion()})
- io.observe(v)
+ // Lazy-load the illustration for the daily recommendation below the challenge.
+ const crane=document.querySelector('.crane img')
+ if(!crane)return
  const art=document.createElement('script')
- art.onload=()=>{pick('.crane img').src=window.dailyInk}
- art.src='js/daily-art.js';document.head.append(art)
+ art.onload=()=>{crane.src=window.dailyInk}
+ art.src='js/daily-art.js'
+ document.head.append(art)
 })()

@@ -2,6 +2,7 @@
 'use strict'
 const {lang,t,phrase}=InkWords
 const $=id=>document.getElementById(id)
+const home=!!$('challenge-preview')
 const video=$('video'),clip=$('demo'),cam=InkCamera,ctx=$('overlay').getContext('2d')
 const poses=window.WushuPoses
 const rawNames={W01:'changquan',W05:'nanquan',W07:'taijiquan'}
@@ -13,7 +14,7 @@ const chooseRandom=()=>poses.filter(p=>p!==pose)[Math.floor(Math.random()*(poses
 function write(id,s){const n=$(id);if(n.textContent!==s)n.textContent=s}
 function staticWords(){
   document.querySelectorAll('[data-w]').forEach(n=>n.textContent=t(n.dataset.w))
-  $('clanguage').value=WushuI18n.language
+  if($('clanguage'))$('clanguage').value=WushuI18n.language
 }
 function createLink(root,label,url){
  const a=document.createElement('a');a.href=url;a.textContent=label;root.append(a)
@@ -37,6 +38,17 @@ function related(id){
 function ledger(){
  const n=PoseRecords.all().length
  write('record',t('已试 |Tried |挑戦済み ')+n+' / '+poses.length+t(' 式| poses| 式'))
+ if(!home)return
+ for(const button of $('styles').children){
+   const rec=PoseRecords.get(button.dataset.pose)
+   const stamp=button.querySelector('.pose-stamp')
+   stamp.hidden=!rec
+   if(rec){
+     const label=t('已练 · 最高 |Tried · Best |挑戦済み · 最高 ')+rec.best+t(' 分|| 点')
+     stamp.setAttribute('aria-label',label)
+     button.title=label
+   }else button.removeAttribute('title')
+ }
 }
 function selectButtons(){
  const nav=$('styles')
@@ -47,6 +59,17 @@ function selectButtons(){
    sub.textContent='0'+(i+1)+'  ·  '+text.title
    name.textContent=text.name
    b.append(sub,name)
+   if(home){
+     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
+     const use=document.createElementNS(icon.namespaceURI,'use')
+     use.setAttribute('href','#badge-'+p.id)
+     icon.classList.add('pose-icon');icon.setAttribute('aria-hidden','true');icon.append(use)
+     const stamp=document.createElement('i')
+     stamp.className='pose-stamp';stamp.setAttribute('role','img')
+     stamp.textContent=t('已练|✓|済')
+     stamp.hidden=true
+     b.prepend(icon);b.append(stamp)
+   }
    b.dataset.pose=p.id
    b.setAttribute('aria-pressed',p===pose)
    b.onclick=()=>{
@@ -63,10 +86,11 @@ function status(head,tip){
  write('liveTip',tip||head)
 }
 function resetPanel(){
+ $('welcome').removeAttribute('data-error')
  write('readyTitle',t('轮到你出招了|Your turn|あなたの番'))
- write('readyTip',t('正对镜头，让肩、肘和手腕都入镜。|Sit or stand. Show both shoulders, elbows and wrists.|座ったままでもOK。両肩・肘・手首を映します。'))
+ write('readyTip',t('坐着也能玩，让肩、肘、手腕都入镜。|Sit or stand. Show both shoulders, elbows and wrists.|座ったままでもOK。両肩・肘・手首を映します。'))
  const rec=PoseRecords.get(pose.id)
- status(rec?t('本式最高 |Best |最高 ')+rec.best+t(' 分|| 点'):t('准备定格|Get ready|準備'),t('倒数 3 秒，跟着示范摆好双臂，停半秒就能计分|After the countdown, hold the pose for half a second.|3秒後、図の姿勢を少しキープ'))
+ status(rec?t('本式最高 |Best |最高 ')+rec.best+t(' 分|| 点'):t('我的定格|My snapshot|私のポーズ'),t('倒数 3 秒，自动定格，和示范并排看。|Hold still after the countdown for a side-by-side photo.|3秒後に静止すると自動撮影。お手本と見比べられます。'))
 }
 let demoMode='scene'
 const guideImage=()=> 'challenge/frames/guide-'+pose.id+'.webp'
@@ -166,12 +190,18 @@ function select(p,replace=false){
  if(playing)stop()
  pose=p;engine=WushuEngine.create(pose)
  const url=new URL(location.href)
- url.searchParams.set('id',pose.id);url.searchParams.delete('random')
+ if(home&&!replace)url.hash=''
+ if(home&&pose===poses[0])url.searchParams.delete('id')
+ else url.searchParams.set('id',pose.id)
+ url.searchParams.delete('random')
  if(url.href!==location.href)history[replace?'replaceState':'pushState']({pose:pose.id},'',url)
  selectButtons()
  const labels=lang(pose)
- document.title=t('一招入卷|Strike a pose|一手入巻')+' · '+labels.title+' · '+labels.name
- write('scope',scope());write('actionName',labels.name);write('cue',labels.cue)
+ if(!home){
+   document.title=t('一招入卷|Strike a pose|一手入巻')+' · '+labels.title+' · '+labels.name
+   write('scope',scope())
+ }
+ write('actionName',labels.name);write('cue',labels.cue)
  resetPanel();ledger();related('links')
  const index=poses.indexOf(pose)
  write('selectedPose',t('第'+'一二三四五六'[index]+'式　·　|Pose '+(index+1)+'　·　|第'+(index+1)+'式　·　')+labels.title)
@@ -189,7 +219,8 @@ function fromURL(){
  const q=new URL(location.href).searchParams
  return q.get('random')==='1'?poses[Math.floor(Math.random()*poses.length)]:(poses.find(p=>p.id===q.get('id'))||poses[0])
 }
-$('clanguage').onchange=()=>{if(playing)stop();WushuI18n.setLanguage($('clanguage').value);staticWords();select(pose,true)}
+if($('clanguage'))$('clanguage').onchange=()=>WushuI18n.setLanguage($('clanguage').value)
+new MutationObserver(()=>{interrupt();staticWords();select(pose,true)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 $('random').onclick=()=>select(chooseRandom())
 $('why').onclick=()=>{
  if(playing)stop()
@@ -231,6 +262,7 @@ function stop(){
 }
 function error(e){
  stop()
+ $('welcome').dataset.error=''
  write('readyTitle',t('镜头暂未开启|Camera unavailable|カメラを利用できません'))
  let reason=t('暂时无法读取镜头，请检查设备或刷新后再试|Check your camera or reload to try again.|カメラを確認し再度お試しください。')
  if(e.name==='NotAllowedError')reason=t('请在浏览器中允许使用摄像头，再试一次。|Allow camera access in your browser to try again.|ブラウザのカメラを許可してください。')
@@ -274,7 +306,8 @@ function onFrame(now,lm){
   }
   const v=engine.update(lm,aspect,now)
   if(v.status==='done'){
-   const photo=document.createElement('canvas')
+   // Freeze the mirrored source before stopping the stream. Keep the tracking overlay out of the photo.
+   const photo=$('resultPhoto')
    photo.width=video.videoWidth;photo.height=video.videoHeight
    const g=photo.getContext('2d')
    g.translate(photo.width,0);g.scale(-1,1);g.drawImage(video,0,0)
@@ -292,7 +325,7 @@ async function begin(){
  view(demoMode==='play'?'scene':demoMode)
  $('welcome').hidden=true;$('capturing').hidden=false;$('mirror').classList.add('live');document.body.classList.add('playing')
  status(t('准备镜头|Preparing camera|カメラ準備中'),t('首次加载识别模型需要几秒钟|First start may take a moment|初回は数秒かかります'))
- if(innerWidth<=740||$('feedback').getBoundingClientRect().bottom>innerHeight)$('training').scrollIntoView({block:'start'})
+ if(innerWidth<=740||$('training').getBoundingClientRect().top<0||$('feedback').getBoundingClientRect().bottom>innerHeight)$('training').scrollIntoView({block:'start',behavior:'instant'})
  try{
    if(!await cam.open(()=>error(Error('stream')))||token!==session)return
    step='count';started=lastFrameAt=performance.now()
@@ -317,11 +350,17 @@ function previewHash(){
  if(match)openTitles(match[1])
 }
 addEventListener('hashchange',previewHash)
-const cardText=()=>t('保存战帖|Save card|画像を保存')
+const cardText=()=>t('保存双图战帖|Save both photos|比較画像を保存')
 function showResult(v,photo){
  const {score,parts}=v,log=PoseRecords.record(pose.id,score)
  const tier=PoseHonors.at(score),rank=t(tier.rank),label=lang(pose)
- summary={...v,pose,photo,rank,label,tier}
+ const reference=$('resultDemo')
+ $('comparison').classList.toggle('portrait',photo.height>photo.width)
+ reference.src=guideImage()
+ reference.alt=label.name+' · '+t('示范动作|Reference pose|お手本')
+ photo.setAttribute('aria-label',label.name+' · '+t('我的定格照|My captured pose|自分の写真'))
+ summary={...v,pose,photo,reference,rank,label,tier}
+ write('awardedBy',t(tier.name)+t(' 授予你| awards you|からの称号'))
  write('resultPose',label.title+' · '+label.name)
  write('rank',rank);write('score',score+' / 100')
  $('breakdown').replaceChildren(...parts.map(part=>{
@@ -331,14 +370,17 @@ function showResult(v,photo){
  }))
  write('suggest',phrase(v.hint))
  write('best',log.saved?t('第 |Try |挑戦 ')+log.attempts+t(' 次　·　本式最高 |　·　Best | 回　·　最高 ')+log.best:t('未能保存记录|Not saved|記録は保存されません'))
- $('usePhoto').checked=false;write('download',cardText());$('download').disabled=false
+ write('download',cardText());$('download').disabled=false
  related('after');ledger();resetPanel()
  PoseHonors.result(tier)
 }
 function cleanup(){
  PoseHonors.clear()
- if(summary?.photo)summary.photo.width=0
- summary=null;$('usePhoto').checked=false
+ if(summary?.photo){
+   summary.photo.width=0;summary.photo.height=0
+   $('resultDemo').removeAttribute('src')
+ }
+ summary=null
  if(location.hash.startsWith('#honors')){
    const url=new URL(location.href);url.hash='';history.replaceState(history.state,'',url)
  }
@@ -348,27 +390,51 @@ $('retry').onclick=()=>{$('result').close();begin()}
 $('another').onclick=()=>{$('result').close();select(chooseRandom())}
 $('dismiss').onclick=()=>$('result').close()
 $('download').onclick=async()=>{
- const current=summary,btn=$('download'),consent=$('usePhoto').checked
- btn.disabled=true;$('usePhoto').checked=false
+ const current=summary,btn=$('download')
+ if(!current||!current.photo.width||btn.disabled)return
+ btn.disabled=true;write('download',t('正在生成…|Preparing…|作成中…'))
  try{
-  if(!window.InkPaper)await script('challenge/paper.js')
-  if(current&&summary===current)await PoseCard.save(current,consent)
-  write('download',cardText())
- }catch{write('download',t('重试保存|Try again|再保存'))}
- finally{btn.disabled=false}
+  const offline=location.protocol==='file:'
+  await Promise.all([
+    window.InkPaper||script('challenge/paper.js'),
+    !offline||window.PoseOfflineFrames||script('challenge/guide-pack.js?v=pair7')
+  ])
+  if(current!==summary)return
+  const frame=new Image()
+  frame.src=offline?window.PoseOfflineFrames[current.pose.id]:current.reference.src
+  await frame.decode()
+  if(current!==summary||!$('result').open)return
+  await PoseCard.save({...current,reference:frame})
+  if(current===summary)write('download',cardText())
+ }catch(e){if(current===summary)write('download',t('重试保存|Try again|再保存'))}
+ finally{if(current===summary)btn.disabled=false}
 }
 function interrupt(){
  if(playing)stop()
  if($('result').open){cleanup();$('result').close()}
  if($('explain').open)$('explain').close()
 }
-addEventListener('popstate',()=>{interrupt();select(fromURL(),true)})
+addEventListener('popstate',()=>{interrupt();select(fromURL(),true);previewHash()})
 document.addEventListener('wu-guide-toggle',ev=>{if(ev.detail?.open)interrupt()})
+if(home){
+ // Scrolling past the embedded game should not leave a camera running down the page.
+ new IntersectionObserver(([entry])=>{
+   if(playing&&!entry.isIntersecting){
+     const rect=$('mirror').getBoundingClientRect()
+     if(rect.bottom<=0||rect.top>=innerHeight)stop()
+   }
+ }).observe($('mirror'))
+}
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&playing)stop()
  PoseHonors.pause(document.hidden)
 })
 addEventListener('pagehide',interrupt)
 addEventListener('pageshow',()=>{ledger();if(!playing)resetPanel()})
+if(home)addEventListener('storage',e=>{
+ if(e.key && e.key!=='wushu.challenges.v3')return
+ ledger()
+ if(!playing&&!summary&&!$('welcome').hasAttribute('data-error'))resetPanel()
+})
 staticWords();select(fromURL(),true);previewHash()
 })()
