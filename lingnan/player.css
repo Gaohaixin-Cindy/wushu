@@ -119,3 +119,24 @@ body:is([data-routine="qiangshu"],[data-routine="daoshu"]) main{justify-content:
 }
 @media(max-width:355px){header .brand{font-size:0;gap:0}header .brand svg{width:22px;height:19px}}
 
+header .actions #challengePose{display:inline-flex;border:1px solid #e5bd7f99;background:#e2b98012;color:var(--g);border-radius:5px;font-weight:500;letter-spacing:.05em;padding:0 12px;min-height:37px}
+header .actions #challengePose:hover{color:#15352b;background:#f0cf94}
+@media(max-width:1290px){
+ header .heading{position:relative;left:auto;transform:none}
+ header .actions{gap:15px}
+}
+@media(max-width:910px){header .actions #expand span{display:none}}
+@media(max-width:770px){
+ header .actions{gap:9px}
+ header .actions #challengePose{font-size:13px;min-height:34px;letter-spacing:0;padding:0 8px}
+ header .actions a#raw{font-size:0;gap:0;letter-spacing:0}
+ header .actions a#raw::after{content:"原片 ↗";font-size:13px}
+}
+@media(max-width:540px){
+ header .brand{font-size:0;gap:0}
+ header .heading{letter-spacing:.03em;gap:5px}
+ header .heading svg{margin-left:0}
+ header .actions{gap:6px}
+}
+@media(max-width:395px){header .actions #challengePose{padding:0 5px}header .heading{font-size:13px}header h1{font-size:16px}}
+

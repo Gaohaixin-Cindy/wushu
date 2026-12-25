@@ -81,10 +81,14 @@ window.InkCamera=(()=>{
   if(video.readyState<2)return
   g.save();g.fillStyle='#172e28';g.fillRect(0,0,1280,800);g.translate(1280,0);g.scale(-1,1);g.drawImage(video,...rect());g.restore()
  }
- function read(now){
+ function readRaw(now){
   if(!stream||!model||video.readyState<2||video.currentTime===stamp||now-readAt<32)return undefined
   stamp=video.currentTime;readAt=now
-  const raw=model.detectForVideo(video,performance.now()).landmarks[0]
+  return model.detectForVideo(video,performance.now()).landmarks[0]||null
+ }
+ function read(now){
+  const raw=readRaw(now)
+  if(raw===undefined)return
   if(!raw){prev=null;return null}
   const [x,y,w,h]=rect()
   const p=raw.map((a,i)=>{
@@ -110,5 +114,5 @@ window.InkCamera=(()=>{
   const result=hand.recognizeForVideo(video,performance.now()),top=result.gestures[0]?.[0]
   return {detected:!!result.landmarks[0],pose:top?.categoryName==='Closed_Fist'&&top.score>=.60?'fist':top?.categoryName==='Open_Palm'&&top.score>=.54?'palm':null}
  }
- return {open,stop,paint,read,prepareHands,readHand}
+ return {open,stop,paint,read,readRaw,prepareHands,readHand}
 })()

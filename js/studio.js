@@ -156,7 +156,7 @@ function route(){
  tab=Object.hasOwn(tabs,k)?k:'draw';filter=history.state?.filter||'';search=history.state?.search||''
  const part=[['map','library','graph','quiz'],['stats','trace'],['mirror'],['draw','log']].findIndex(ids=>ids.includes(tab))
  const items=[['map','library','graph','quiz'],['stats','trace'],['mirror'],['draw','log']][part]
- document.querySelectorAll('header a:not(.brand)').forEach((a,i)=>{if(i===part)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ document.querySelectorAll('header a:not(.brand)').forEach((a,i)=>{if([2,1,0,3][i]===part)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  $('nav').innerHTML=(part===2?'<a href="today.html">今日宜练</a><a href="practice.html">分步习练</a>':'')+Object.entries(tabs).filter(([k])=>items.includes(k)).map(([id,t])=>'<a href="#'+id+'" class="'+(tab===id?'on':'')+'">'+t+'</a>').join('')
  ;({draw:daily,library,quiz,log:journal,map:atlas,graph:graphView,stats:statsView,trace:traceView,mirror:x=>window.startMirror(stage,mov,x)})[tab](x);scrollTo(0,0)
 }
@@ -272,6 +272,10 @@ function traceView(id){
 stage.onkeydown=e=>{if(e.target.matches('g[data-a]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
 
 
-handlers.savedPlace=x=>{selected=+x;location.hash='map'};window.onhashchange=route;window.addEventListener('popstate',()=>{if(tab===location.hash.slice(1)&&['map','graph'].includes(tab)){const y=scrollY;route();scrollTo(0,y)}});route()
+handlers.savedPlace=x=>{selected=+x;location.hash='map'}
+window.onhashchange=route
+window.addEventListener('wu-revisit-workshop',route)
+window.addEventListener('popstate',()=>{if(tab===location.hash.slice(1)&&['map','graph'].includes(tab)){const y=scrollY;route();scrollTo(0,y)}})
+route()
 })()
 

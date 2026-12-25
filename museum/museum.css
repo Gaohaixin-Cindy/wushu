@@ -111,3 +111,99 @@ main{flex-direction:column}#info{width:100%;height:51%;padding:16px 20px}#info h
 @media(max-width:385px){#subnav button{font-size:11px;padding:5px 6px}.brand{font-size:14px}#tools{gap:7px}}
 @media(min-width:761px) and (max-width:900px){.brand{font-size:15px}.brand i{font-size:20px}nav,#tools{font-size:13px}}
 
+/* 展厅直达栏与常驻工具。下沿保留一整条可点击区域，标记仅占展柜上方。 */
+#view{--rail:calc(62px + env(safe-area-inset-bottom,0px))}
+#visit{background:linear-gradient(#091c1966,transparent 22%,transparent 54%,#03181269 67%,#041916e0 91%)}
+#subnav{
+ left:0;right:0;top:auto;bottom:0;max-width:none;height:var(--rail);margin:0;gap:0;
+ display:grid;grid-template-columns:repeat(8,1fr);align-items:stretch;
+ padding:0 max(1.3vw,calc((100% - 1180px)/2)) env(safe-area-inset-bottom,0px);
+ background:linear-gradient(90deg,#0b2824f5,#193b34f5 50%,#0b2824f5);
+ border-top:1px solid #edcc8a70;box-shadow:0 -8px 30px #0016101a
+}
+#subnav button,#subnav button.on,#subnav button:hover{
+ position:relative;padding:0 3px;border:0;border-radius:0;letter-spacing:.055em;
+ font:clamp(14px,1.2vw,17px) var(--serif);color:#fff7df;background:none;white-space:nowrap
+}
+#subnav button+button::before{content:"";position:absolute;left:0;top:35%;height:30%;width:1px;background:#eecf9838}
+#subnav button.on,#subnav button:hover,#subnav .indexLink{color:#f2d09a}
+#subnav button.on{background:linear-gradient(#edba681c,#eaba6810);font-weight:bold;box-shadow:inset 0 2px #ecc689}
+#subnav button.on::after{content:"";position:absolute;top:0;left:50%;width:7px;height:7px;background:#edca8c;transform:translate(-50%,-40%) rotate(45deg)}
+#subnav .indexLink{font:14px 'Microsoft YaHei',sans-serif}
+#pad,#mini,#mini.fold{bottom:auto;top:22px}
+#pad{left:3.1%;right:auto;transform:none}
+#pad button{padding:8px 15px}
+#pad #home{padding:8px 10px}
+#mini{right:3.1%;z-index:6}
+#mini.fold{padding:7px 15px;border:1px solid #e4e2cc9e;background:#102c28d9;color:#fff9e9;border-radius:20px}
+#zoom,#mini.fold+#zoom{right:3.1%;top:79px}
+#foot{bottom:calc(var(--rail) + clamp(18px,3.2vh,42px));max-width:min(680px,88%);pointer-events:none}
+#foot p{margin:6px 0 15px}
+#foot .actions{pointer-events:none}
+#marks button.dot{padding:4px 11px;font-size:13px;font-family:var(--serif);border-radius:4px;letter-spacing:.05em}
+#marks button.dot:hover,#marks button.dot:focus-visible{background:var(--rust)}
+#info .try{gap:7px;padding:10px 0;border-block:1px solid #d8ccaf}
+#info .try small{font-size:12px;margin-right:auto}
+#info .try :is(a,button){font-size:13px;padding:6px 10px}
+#info .try .primary{background:#933e26;border-color:#933e26}
+#info .try .primary:hover{background:#79351d}
+#detail .line button{background:#07231f88;padding:6px 12px;border:1px solid #f8dfac70;border-radius:4px}
+#detail .line button:hover{background:#07231f}
+#detail .line{gap:9px}
+#detail .line small{flex:1}
+@media(prefers-reduced-motion:no-preference){
+ #info:not([hidden]),#foot{animation:museumReveal .32s ease-out}
+ @keyframes museumReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
+@media(max-width:1090px) and (min-width:761px){
+ header{gap:14px;padding:0 2vw;white-space:nowrap}
+ #back span{display:none}#back{padding-right:10px}
+ .brand{font-size:17px;gap:8px}.brand i{font-size:20px}
+ #tools,nav{font-size:14px;gap:12px}
+}
+@media(max-width:760px){
+ #view{--rail:calc(92px + env(safe-area-inset-bottom,0px))}
+ #subnav{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);padding-inline:4px}
+ #subnav button,#subnav button.on,#subnav button:hover,#subnav .indexLink{font-size:14px;letter-spacing:.01em;padding-inline:0}
+ #subnav button:nth-child(5)::before{display:none}
+ #subnav button:nth-child(n+5){border-top:1px solid #edc58426}
+ #foot{left:5%;max-width:92%;bottom:calc(var(--rail) + 17px)}
+ #foot h1{margin:2px 0}#foot p{margin:4px 0 12px}
+ #pad,#mini,#mini.fold{top:12px}
+ #pad button{padding:7px 11px}#pad #home{padding:6px 9px}
+ #zoom,#mini.fold+#zoom{top:62px}
+ #mini.fold{padding:4px 11px}
+ #marks button.dot{font-size:12px;padding:4px 8px}
+ .brand{min-width:0}#tools{gap:10px}
+ #detail .line button{padding:4px 9px}
+ #info .try small{display:none}
+ #info .try{justify-content:flex-start}
+}
+@media(max-width:409px){
+ .brand b{font-size:14px;letter-spacing:0}
+ header{padding-inline:11px;column-gap:7px}#back{padding-right:7px}
+ #tools{gap:7px}
+ #subnav button,#subnav button.on,#subnav button:hover,#subnav .indexLink{font-size:13px}
+}
+@media(max-width:365px){
+ .brand i{display:none}
+ #subnav button,#subnav button.on,#subnav button:hover,#subnav .indexLink{font-size:12px}
+}
+@media(max-height:660px){
+ #foot small,#foot p{display:none}
+ #foot h1{font-size:24px;margin:0 0 8px}
+ #foot{bottom:calc(var(--rail) + 12px)}
+ #pad,#mini,#mini.fold{top:9px}
+ #zoom,#mini.fold+#zoom{top:62px}
+}
+@media(max-height:480px){
+ #view{--rail:calc(43px + env(safe-area-inset-bottom,0px))}
+ #subnav{display:flex;overflow:auto;flex-wrap:nowrap;scrollbar-width:none}
+ #subnav button,#subnav button.on,#subnav button:hover,#subnav .indexLink{font-size:12px;min-width:72px;flex:1;padding:0 3px}
+ #foot h1{display:none}#foot{bottom:calc(var(--rail) + 7px)}
+ #foot button{font-size:12px;padding:6px 10px}
+ #mini{max-height:calc(100% - 22px);overflow-y:auto}
+ #marks button.dot{font-size:11px;padding:3px 7px}
+}
+@media(max-height:520px) and (max-width:760px){header{padding-inline:9px;gap:8px}#tools{gap:9px}nav{gap:12px;white-space:nowrap}}
+

@@ -9,6 +9,9 @@
 <link rel="preload" href="assets/home/autumn-duet.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/daily.css">
 <link rel="stylesheet" href="css/home.css?v=tourfilm1">
+<link rel="stylesheet" href="challenge/front.css?v=six3">
+<script defer src="challenge/poses.js?v=six3"></script>
+<script defer src="challenge/front.js?v=six3"></script>
 </head>
 <body data-i18n-ignore>
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -25,9 +28,9 @@
  <a class="mark" href="index.html"><b>武</b><span>卷间武韵</span></a>
  <nav id="primary" aria-label="主导航">
   <a class="here" aria-current="page" href="#main" data-t="首页|Home|ホーム">首页</a>
-  <a href="history.html" data-t="武脉溯源|Origins|武の源流">武脉溯源</a>
-  <a href="theatre.html" data-t="习武观影|Performances|演武鑑賞">习武观影</a>
   <a href="practice.html" data-t="武身习练|Practice|身体練習">武身习练</a>
+  <a href="theatre.html" data-t="习武观影|Performances|演武鑑賞">习武观影</a>
+  <a href="history.html" data-t="武脉溯源|Origins|武の源流">武脉溯源</a>
   <a href="reflection.html" data-t="武礼存思|Reflections|武礼と思索">武礼存思</a>
   <a href="about.html" data-t="项目说明|About|本企画について">项目说明</a>
  </nav>
@@ -36,7 +39,7 @@
    <summary><svg><use href="#globe"/></svg><span id="currentLang">中文</span><i></i></summary>
    <div class="lang-switch"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button></div>
   </details>
-  <a href="#volumes" class="directory" data-open><svg><use href="#map"/></svg><span data-t="全站导览|Site guide|ご案内">全站导览</span></a>
+  <a href="#guide" class="directory" data-open data-site-guide><svg><use href="#map"/></svg><span data-t="全站导览|Site guide|ご案内">全站导览</span></a>
  </div>
 </div></header>
 <main id="main">
@@ -45,7 +48,7 @@
    <p class="rubric"><i></i><span data-t="中国武术 · 数字人文|CHINESE MARTIAL ARTS · DIGITAL HUMANITIES|中国武術 · デジタル人文学">中国武术 · 数字人文</span></p>
    <div class="heading"><h1 id="title">卷间武韵</h1><span class="seal" aria-hidden="true">文<br>武</span></div>
    <p class="sub" data-t="追寻属于中国人的身体文化记忆|Exploring the memory of movement in Chinese culture|中国の身体文化の記憶をたどる">追寻属于中国人的身体文化记忆</p>
-   <div class="lead"><a class="main-link" href="#route"><span data-t="选择参观路线|Choose a tour|コースを選ぶ">选择参观路线</span><svg><use href="#arrow"/></svg></a><a class="alt" href="#volumes"><svg><use href="#book"/></svg><span data-t="四卷总览|All chapters|全四巻">四卷总览</span></a></div>
+   <div class="lead"><a class="main-link" href="challenge.html"><span data-t="挑战一招|Try a pose|一手に挑戦">挑战一招</span><svg><use href="#arrow"/></svg></a><a class="alt" href="#route"><svg><use href="#map"/></svg><span data-t="选择参观路线|Choose a tour|コースを選ぶ">选择参观路线</span></a></div>
   </div>
   <div class="duet" aria-hidden="true"><canvas></canvas></div>
   <button class="tour-play" type="button" aria-haspopup="dialog" aria-controls="tourFilm"><svg aria-hidden="true"><use href="#filmPlay"/></svg><span data-t="视频导览|Video tour|動画ガイド">视频导览</span><small>02:00</small></button>
@@ -54,12 +57,28 @@
   </button>
  </section>
  <div class="wrap content">
+  <section id="challenge-preview" aria-label="一招入卷">
+   <div class="try-scene">
+    <video muted playsinline autoplay loop preload="metadata" aria-hidden="true" src="challenge/clips/W01-1.mp4?v=six3"></video>
+    <div class="try-step"><button type="button" id="prev-pose" aria-label="上一个示范"><svg><use href="#arrow"/></svg></button>
+     <a href="challenge.html?id=W01-1" id="featured-pose">长拳 · 双臂平展</a>
+     <button id="next-pose" type="button" aria-label="下一个示范"><svg><use href="#arrow"/></svg></button>
+     <button id="pause-pose" type="button" aria-label="暂停示范"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M7 5v14l11-7z"/></svg></button>
+    </div>
+   </div>
+   <div class="try-copy">
+    <div class="try-kicker" data-t="体感挑战　·　徒手六式|UPPER BODY · 6 POSES|体感チャレンジ　·　素手の六つの型">体感挑战　·　徒手六式</div>
+    <h2 data-t="一招入卷|Strike a pose|一手入巻">一招入卷</h2>
+    <p data-t="只看上半身，坐着也能玩。照图抬手，停半秒。|Just your upper body. Sit or stand, match the guide and pause for half a second.|上半身だけで、座ったままでも。図に合わせて腕を上げ、約0.5秒キープ。">只看上半身，坐着也能玩。照图抬手，停半秒。</p>
+    <div class="try-cta"><a id="try-current" class="main-link" href="challenge.html?id=W01-1"><span data-t="试试这招|Try this pose|この技に挑戦">试试这招</span><svg><use href="#arrow"/></svg></a><a href="challenge.html?random=1" class="try-random"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q3 0 5-4m2-4q2-4 5-4h3m-3-3 3 3-3 3"/></svg><span data-t="随机抽一式|Surprise me|おまかせ">随机抽一式</span></a></div>
+   </div>
+  </section>
   <section id="highlights">
    <div class="section-head"><h2><svg><use href="#cloudline"/></svg><span data-t="特色体验|Highlights|おすすめの体験">特色体验</span></h2><i></i><a href="#volumes" data-open><span data-t="查看全部功能|Explore all features|すべての機能">查看全部功能</span><svg><use href="#arrow"/></svg></a></div>
    <div class="features">
-    <a href="museum.html"><img src="assets/home/museum.webp" alt=""><div><h3 data-t="3D 武术博物馆|3D Wushu Museum|3D 武術博物館">3D 武术博物馆</h3><p data-t="漫游六座展厅，旋转细看古代兵器|Explore six galleries and turn ancient weapons in 3D.|六つの展示室で古代の武器を回して鑑賞">漫游六座展厅，旋转细看古代兵器</p></div><b><svg><use href="#up"/></svg></b></a>
-    <a href="theatre.html"><img src="assets/home/theatre.webp" alt=""><div><h3 data-t="3D 山水演武场|3D Wushu Arena|3D 山水演武場">3D 山水演武场</h3><p data-t="选拳谱、挑兵器，在四季山庭看八项套路|Choose a form or a weapon and watch eight routines.|季節を変え、拳法と武器の八種目を観賞">选拳谱、挑兵器，在四季山庭看八项套路</p></div><b><svg><use href="#up"/></svg></b></a>
     <a href="ink.html"><img src="assets/home/animals.webp" alt=""><div><h3 data-t="体感画卷|Ink in Motion|身体で描く絵巻">体感画卷</h3><p data-t="以身为笔，隔空开弓，唤醒画中五禽|Paint with your wrists, draw a bow and awaken five animals.|手首で描き、弓を引き、五禽を呼び覚ます">以身为笔，隔空开弓，唤醒画中五禽</p></div><b><svg><use href="#up"/></svg></b></a>
+    <a href="today.html" class="today-tile"><span class="crane"><img alt=""></span><div><h3 data-t="今日宜练|Daily practice|今日の導引">今日宜练</h3><p data-t="回答七问，收下一张专属导引签|Seven answers, one personal practice scroll.|七つの質問で今日の導引札を">回答七问，收下一张专属导引签</p></div><b><svg><use href="#up"/></svg></b></a>
+    <a href="theatre.html"><img src="assets/home/theatre.webp" alt=""><div><h3 data-t="3D 山水演武场|3D Wushu Arena|3D 山水演武場">3D 山水演武场</h3><p data-t="选拳谱、挑兵器，在四季山庭看八项套路|Choose a form or a weapon and watch eight routines.|季節を変え、拳法と武器の八種目を観賞">选拳谱、挑兵器，在四季山庭看八项套路</p></div><b><svg><use href="#up"/></svg></b></a>
    </div>
   </section>
   <section id="route">
@@ -70,6 +89,12 @@
    <div class="section-head"><h2><svg><use href="#cloudline"/></svg><span data-t="四卷总览|All chapters|全四巻">四卷总览</span></h2><i></i><a href="#volumes" data-open><span data-t="查找功能|Find a feature|機能を探す">查找功能</span><svg><use href="#arrow"/></svg></a></div>
    <div id="chapters"></div>
   </section>
+  <section id="museum-invite">
+   <a href="museum.html"><div><small data-t="武脉溯源　·　数字典藏|ORIGINS　/　DIGITAL COLLECTIONS|武の源流　·　デジタル収蔵庫">武脉溯源　·　数字典藏</small>
+   <h2 data-t="3D 武术博物馆|3D Wushu Museum|3D 武術博物館">3D 武术博物馆</h2>
+   <p data-t="从越王剑看起，旋转细赏 27 件三维展品。|Start with the sword of Yue and explore 27 objects in 3D.|越王の剣から、27 点の立体展示を鑑賞。">从越王剑看起，旋转细赏 27 件三维展品。</p>
+   <strong><span data-t="直接进入展厅|Enter gallery|展示室へ">直接进入展厅</span><svg><use href="#arrow"/></svg></strong></div></a>
+  </section>
   <section id="invitation" class="ink"></section>
   <section id="album" class="ink"></section>
  </div>
@@ -78,27 +103,13 @@
  <div><a class="mark" href="#main"><b>武</b>卷间武韵</a><p data-t="数字人文课程作品。封面与部分场景为 AI 创作，动作演示仅供文化体验。|Digital humanities coursework. The cover and selected scenes use AI artwork. Demonstrations are for cultural exploration.|デジタル人文学の授業作品。表紙と一部の風景は AI による創作です。演武は文化体験用です。">数字人文课程作品。封面与部分场景为 AI 创作，动作演示仅供文化体验。</p></div>
  <nav><a href="about.html" data-t="项目说明|About|企画概要">项目说明</a><a href="about.html#case" data-t="研究案例|Case study|事例研究">研究案例</a><a href="about.html#sources" data-t="资料来源|Sources|資料出典">资料来源</a><a href="#main" data-t="回到顶部 ↑|Back to top ↑|上へ ↑">回到顶部 ↑</a></nav>
 </div></footer>
-<dialog id="guide" aria-labelledby="guideTitle">
- <div class="finder"><div class="guide-title"><h2 id="guideTitle" data-t="全站导览|Site guide|サイト案内">全站导览</h2><button class="tour-play" type="button" aria-haspopup="dialog" aria-controls="tourFilm"><svg aria-hidden="true"><use href="#filmPlay"/></svg><span data-t="视频导览|Video tour|動画ガイド">视频导览</span><small>02:00</small></button><button type="button" id="close" aria-label="关闭 / Close">×</button></div>
- <div class="search"><svg><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="搜索功能 / Search" autocomplete="off" maxlength="70"></div>
- <nav id="shortcuts"></nav></div>
- <div id="results"></div>
-</dialog>
-<dialog id="tourFilm" aria-labelledby="filmTitle">
- <div class="film-bar">
-  <h2 id="filmTitle" data-t="两分钟看懂本站|Video tour · Chinese captions|動画ガイド・中国語字幕">两分钟看懂本站</h2>
-  <a id="filmVisit" href="#route"><span>选择参观路线</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  <button id="filmClose" type="button" autofocus aria-label="关闭视频 / Close video / 動画を閉じる">×</button>
- </div>
- <video id="filmPlayer" controls playsinline preload="none" width="1920" height="1080" aria-labelledby="filmTitle"></video>
- <p id="filmError" role="status" hidden><span data-t="暂时无法播放。|Playback unavailable. |再生できません。">暂时无法播放。</span><a href="assets/video/site-tour.mp4" target="_blank" rel="noopener" data-t="单独打开视频 ↗|Open video ↗|動画を開く ↗">单独打开视频 ↗</a></p>
- <div id="filmChapters" role="group" aria-label="跳转至视频章节 / Video chapters / 動画の章"></div>
-</dialog>
 <script>window.WUSHU_LOCALES={"卷间武韵 · 追寻属于中国人的身体文化记忆":["Wushu in the Pages · Chinese Martial Arts","巻間武韻 · 中国武術"]}</script>
 <script src="js/i18n.js"></script>
-<script src="js/tour.js"></script>
-<script src="js/find.js"></script>
-<script src="js/home.js?v=tourfilm1"></script>
+<script src="js/tour.js?v=six3"></script>
+
+<script src="js/find.js?v=six3"></script>
+<script src="js/site-guide.js?v=scene6"></script>
+<script src="js/home.js?v=guide4"></script>
 <script src="js/autumn.js"></script>
 <script src="js/daily-data.js"></script>
 <script src="js/daily.js"></script>

@@ -18,6 +18,15 @@ function mount(){
  document.title=title+' · '+room+'｜卷间武韵'
  find('.brand').href=withTour('theatre.html?item='+key)
  find('#raw').href='watch.html?id='+key
+ const challenges={changquan:'W01-1',nanquan:'W05-1',taijiquan:'W07-1'}
+ if(challenges[key]){
+  const challenge=document.createElement('a')
+  challenge.id='challengePose'
+  challenge.textContent='挑战此招'
+  challenge.title='一招入卷 · '+title
+  challenge.href='challenge.html?id='+challenges[key]
+  find('#raw').before(challenge)
+ }
  find('h1').textContent=title
  find('#name').textContent=room
  find('#boot b').textContent=room

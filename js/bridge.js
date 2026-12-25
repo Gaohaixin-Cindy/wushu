@@ -14,7 +14,7 @@
  const parent=page==='workshop'?parents[location.hash.slice(1).split('/')[0]]||'history':page==='watch'?'theatre':page
  const prev=window.navigation?.entries?.()[window.navigation.currentEntry.index-1]
  const back=prev?.url?new URL(prev.url).origin===location.origin:!window.navigation&&((document.referrer&&new URL(document.referrer).origin===location.origin)||history.length>1)
- trail.innerHTML='<button type="button">← '+(back?'上一步':page==='workshop'||page==='watch'?'返回'+areas[parent]:'返回导览')+'</button><span>'+areas[parent]+'</span>'+(parent==='practice'&&page!=='workshop'?'<a href="workshop.html#mirror">古人邀你入画 ↗</a>':'')+'<a href="index.html#guide">全站导览 ☰</a>'
+ trail.innerHTML='<button type="button">← '+(back?'上一步':page==='workshop'||page==='watch'?'返回'+areas[parent]:'返回导览')+'</button><span>'+areas[parent]+'</span>'+(parent==='practice'&&page!=='workshop'?'<a href="workshop.html#mirror">古人邀你入画 ↗</a>':'')
  if(!back&&!['workshop','watch'].includes(page))trail.firstChild.hidden=true
  trail.firstChild.classList.toggle('float23',scrollY>330);trail.firstChild.onclick=()=>{if(back)history.back();else location.href=page==='workshop'||page==='watch'?parent+'.html':'index.html#volumes'}
  }

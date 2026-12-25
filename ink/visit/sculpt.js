@@ -229,5 +229,5 @@ window.MountainGuests = (() => {
     stroke(pivot,[[0,.75,-.159,0],[0,.65,-.45,.258],[.06,.469,-.722,.227],[.229,.391,-.997,.133],[.365,.47,-1.149,.07],[.411,.587,-1.201,0]],peach,.13);
     return {pivot,head,arms,eyes,h:3.46}
   }
-  return {lulu,nailong,part}
+  return {lulu,nailong,part,geom,bulb,mesh,shell,stroke,suit,eye,smile,color,smooth,ell,union,V}
 })();

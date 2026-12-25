@@ -1,5 +1,5 @@
 'use strict';
-window.startStage = function(canvas, embedded=false) {
+window.startStage = function(canvas, embedded=false, awards=false) {
  const {part}=MountainGuests;
  const R=new T.WebGLRenderer({antialias:true,alpha:true,canvas,powerPreference:'low-power'});
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-5,5,4,-4,.1,60);
@@ -43,19 +43,25 @@ window.startStage = function(canvas, embedded=false) {
    for(let k of [-1,1])shadows.push(spot(g,k*.4,.005,.07,1.38,1.73,.84,'#592e13'))
    return shadows
  }
- const figures=[0,1].map(i=>{
-   const group=part(scene),spin=part(group),actor=part(spin),m=i?MountainGuests.nailong(actor):MountainGuests.lulu(actor);
+ const names=['fist','palm','niuniu','naiwa'],figures=[];
+ function build(i){
+   const make=[MountainGuests.lulu,MountainGuests.nailong,window.makeNiuniu,window.makeNaiwa][i];
+   const group=part(scene),spin=part(group),actor=part(spin),m=make(actor);
    const shadows=makePodium(group);
    const wave=ring(group,1,.017,.014,new T.MeshBasicMaterial({color:0xffef9a,transparent:true,depthWrite:false}));
    const embers=new T.BufferGeometry(),buf=new Float32Array(3*48);
    embers.setAttribute('position',new T.BufferAttribute(buf,3));
    const sparks=new T.Points(embers,new T.PointsMaterial({color:0xffde7e,transparent:true,sizeAttenuation:false,size:4,depthWrite:false}));group.add(sparks);
    return {m,group,spin,actor,shadows,wave,sparks,buf,progress:0,yaw:0,target:0}
- });
+ }
+ // The scroll needs its original two visitors. Award models are created on demand.
+ if(!awards)figures.push(build(0),build(1));
  let running=0,paused=false,w=0,h=0,u=0,dx=0,mode='both',age=0,time=0,prev=0,drag=null,base=0,solo=1;
  function resize(){
    w=canvas.clientWidth;h=canvas.clientHeight;if(!w||!h)return;
-   R.setPixelRatio(min(devicePixelRatio,2,Math.sqrt(2500000/(h*w))));R.setSize(w,h,false);
+   // Supersample the small award portraits, especially the eyes and whisker lines.
+   const pixelRatio=awards&&w<600?max(1.75,devicePixelRatio):devicePixelRatio;
+   R.setPixelRatio(min(pixelRatio,2,Math.sqrt(2500000/(h*w))));R.setSize(w,h,false);
    u=min(.199*h,.157*w);dx=min(w*.240,h*.369);
    solo=min(.199*h,.265*w)/u;
    const unit=mode==='both'?u:solo*u;
@@ -65,15 +71,21 @@ window.startStage = function(canvas, embedded=false) {
      solo=Math.min(.227*h,.228*w)/u;
      base=h*.87;
    }
+   if(awards){
+     solo=Math.min(.238*h,.239*w)/u;
+     base=(h+solo*u*3.04)*.5;
+   }
    container.style.setProperty('--offset',dx+'px');container.style.setProperty('--base',base+'px');container.style.setProperty('--unit',unit+'px');
    cam.left=-w/2/u;cam.right=w/2/u;cam.bottom=(base-h)/u;cam.top=base/u;cam.updateProjectionMatrix();
    figures.forEach(({group},i)=>{group.position.x=mode==='both'?(i?dx:-dx)/u:0;group.scale.setScalar(mode==='both'?1:solo)});
  }
  const observer=new ResizeObserver(resize);observer.observe(canvas);
  function show(next){
+   const id=names.indexOf(next);
+   if(awards&&id>=0&&!figures[id])figures[id]=build(id);
    mode=next;age=0;prev=performance.now();drag=null;resize()
    figures.forEach((a,i)=>{
-     const soloHere=mode===(i?'palm':'fist');a.group.visible=mode==='both'||soloHere;
+     const soloHere=mode===names[i];a.group.visible=mode==='both'||soloHere;
      a.yaw=0;a.target=0;
      a.spin.rotation.y=0;a.group.updateMatrixWorld();
    });
@@ -82,13 +94,28 @@ window.startStage = function(canvas, embedded=false) {
  }
  canvas.addEventListener('pointerdown',e=>{
    if(mode==='ready'||!e.isPrimary||e.button!==0)return
-   let a=figures[mode==='both'?(e.clientX>canvas.getBoundingClientRect().left+w/2?1:0):mode==='fist'?0:1];
+   let a=figures[mode==='both'?(e.clientX>canvas.getBoundingClientRect().left+w/2?1:0):names.indexOf(mode)];
    drag={x:e.clientX,target:a.target,a};canvas.setPointerCapture(e.pointerId)
  });
  canvas.addEventListener('pointermove',e=>{
    if(drag&&e.isPrimary)drag.a.target=drag.target+(e.clientX-drag.x)*2.2/u
  });
  canvas.addEventListener('lostpointercapture',()=>{drag=null});
+ show.turn=delta=>{
+   const a=figures[names.indexOf(mode)];
+   if(!a)return;
+   a.target=delta===0?0:a.target+delta;
+   if(reduced.matches)a.yaw=a.target;
+ };
+ // Read pixels in the same render turn, without preserving the WebGL buffer.
+ show.portrait=()=>{
+   if(mode==='ready'||R.getContext().isContextLost())return null;
+   R.render(scene,cam);
+   const out=document.createElement('canvas');
+   out.width=canvas.width;out.height=canvas.height;
+   out.getContext('2d').drawImage(canvas,0,0);
+   return out;
+ };
  const loop=now=>{
    running=requestAnimationFrame(loop);
    if(!w||!h||mode==='ready'||document.hidden)return
@@ -96,21 +123,24 @@ window.startStage = function(canvas, embedded=false) {
    let dt=min(.22,(now-prev)/1000);
    if(dt<.015||(dt<.030&&!drag&&age>1.8))return;
    prev=now;time+=dt;age+=dt;
-   for(let i=0;i<2;i++){
+   for(let i=0;i<figures.length;i++){
+     if(!figures[i])continue;
      let {m,group,spin,actor,shadows,wave,sparks,buf}=figures[i];if(!group.visible)continue;
      const a=figures[i],t=reducedMotion?5:age,sec=reducedMotion?0:time,active=mode!=='both';
      a.yaw+=(a.target-a.yaw)*(1-exp(-dt*17));
      spin.rotation.y=a.yaw+(active?(i?-.016:0):(i?-.126:.134))+(reducedMotion?0:.029*sin(sec*1.15+i*1.7));
-     const intro=active?smooth(t/.29):1;
+     const intro=active&&!awards?smooth(t/.29):1;
      const squash=active&&!i?sin(PI*smooth((t-.22)/.18))*.10+sin(PI*smooth((t-.938)/.184))*.135:0;
-     const jump=(!i&&active)?max(0,1-((t-.665)/.271)**2)*.251:0;
+     const jump=(!i&&active)?max(0,1-((t-.665)/.271)**2)*(awards ? .143 : .251):0;
      const breath=reducedMotion?0:.006*sin(2.55*sec+i);
-     const scale=max(.001,intro+.056*sin(smooth((t-.17)/.36)*PI));
+     const scale=max(.001,intro+(awards ? .015 : .056)*sin(smooth((t-.17)/.36)*PI));
      actor.scale.set(scale*(1+squash*.48),scale*(1-squash+breath),scale*(1+squash*.48));
-     actor.position.y=jump+(active&&i?.151*sin(PI*smooth(t/.52)):0);
+     actor.position.y=jump+(active&&i===1 ? .151*sin(PI*smooth(t/.52)) : 0);
      for(let s of shadows)s.material.uniforms.amt.value=(s===shadows[0]?.63:.88)*intro*(1-jump*1.45);
      const signal=active?sin(PI*smooth((t-.19)/1.66)):0;
-     if(i){
+     if(i>=2){
+       m.update(sec);
+     }else if(i){
        m.head.position.set(.105,1.987+breath*.76,.224);
        m.head.rotation.set(-.025+.014*sin(sec*2.12),.035*sin(sec*1.21),-.444+.021*sin(sec*2.32)-signal*.050);
        m.arms[0].rotation.z=.031*sin(2.8*sec)+.227*signal*sin((t-.33)*13);
@@ -121,7 +151,7 @@ window.startStage = function(canvas, embedded=false) {
        m.fruit.position.y=1.234+.145*sin(PI*smooth((t-.652)/.52))*(active?1:0)
      }
      const blink=(sec+i*1.451+1.62)%4.45,openness=reducedMotion?1:1-.93*sin(PI*smooth(blink/.16));
-     for(let eye of m.eyes){eye.scale.y=openness;eye.position.y=eye.userData.line*(1-openness)}
+     for(let eye of m.eyes||[]){eye.scale.y=openness;eye.position.y=eye.userData.line*(1-openness)}
      const fraction=active?clamp((t-.12)/1.25):1;
      wave.visible=sparks.visible=fraction<1;
      if(wave.visible){
